@@ -18,7 +18,7 @@
       "settings": {
         "background": "#B5532D",
         "text_color": "#FFF8F0",
-        "tilt": 0
+        "tilt": false
       },
       "blocks": {
         "b1": {
