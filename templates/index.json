@@ -1,22 +1,119 @@
 {
   "sections": {
     "hero": {
-      "type": "hero",
+      "type": "hearth-hero",
       "settings": {
-        "image": "shopify://shop_images/urban-mens-fashion-on-young-adult.jpg",
-        "image_2": "shopify://shop_images/hotdog-pin-man-jean-jacket.jpg",
-        "image_3": "shopify://shop_images/tying-up-boot-laces.jpg",
-        "image_4": "shopify://shop_images/man-dressed-in-monochrome-by-white-wall.jpg",
-        "image_5": "shopify://shop_images/man-in-white-and-light-tan-outfit.jpg",
-        "link_1": "shopify://collections/new-in",
-        "link_2": "shopify://collections/all",
-        "eyebrow": "Drop 04 is live",
-        "heading": "Move\nlouder",
-        "text": "Drop 04: technical layers for the city. Limited run, no restocks.",
-        "button_1": "Shop the drop",
-        "button_2": "Watch film",
-        "scroll_label": "Scroll"
+        "eyebrow": "Furniture for slower living",
+        "eyebrow_2": "Free delivery over $500",
+        "heading": "Rooms you'll never want to leave.",
+        "text": "Solid oak, honest fabrics and quiet shapes, made to be used every day for the next twenty years.",
+        "button_1": "Shop the collection",
+        "link_1": "shopify://collections/all",
+        "button_2": "Book a design call",
+        "link_2": "shopify://pages/contact"
       }
+    },
+    "ticker": {
+      "type": "marquee",
+      "settings": {},
+      "blocks": {
+        "b1": {
+          "type": "text",
+          "settings": {
+            "text": "Solid oak"
+          }
+        },
+        "b2": {
+          "type": "text",
+          "settings": {
+            "text": "Linen and wool"
+          }
+        },
+        "b3": {
+          "type": "text",
+          "settings": {
+            "text": "10 year warranty"
+          }
+        },
+        "b4": {
+          "type": "text",
+          "settings": {
+            "text": "100 night trial"
+          }
+        },
+        "b5": {
+          "type": "text",
+          "settings": {
+            "text": "Made to order"
+          }
+        },
+        "b6": {
+          "type": "text",
+          "settings": {
+            "text": "Free delivery"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6"
+      ]
+    },
+    "rooms": {
+      "type": "room-collage",
+      "settings": {
+        "eyebrow": "Shop by room",
+        "heading": "Start with the room you live in.",
+        "link_label": "All collections"
+      },
+      "blocks": {
+        "b1": {
+          "type": "room",
+          "settings": {
+            "title": "Living room",
+            "count": "Sofas and tables"
+          }
+        },
+        "b2": {
+          "type": "room",
+          "settings": {
+            "title": "Bedroom",
+            "count": "Beds and storage"
+          }
+        },
+        "b3": {
+          "type": "room",
+          "settings": {
+            "title": "Dining",
+            "count": "Tables and chairs"
+          }
+        },
+        "b4": {
+          "type": "room",
+          "settings": {
+            "title": "Workspace",
+            "count": "Desks and shelves"
+          }
+        },
+        "b5": {
+          "type": "room",
+          "settings": {
+            "title": "Entryway",
+            "count": "Benches and mirrors"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ]
     },
     "trust": {
       "type": "trust-bar",
@@ -28,32 +125,32 @@
           "type": "item",
           "settings": {
             "icon": "truck",
-            "title": "Free shipping",
-            "text": "On orders over $100"
+            "title": "Free delivery",
+            "text": "On orders over $500"
           }
         },
         "b2": {
           "type": "item",
           "settings": {
             "icon": "return",
-            "title": "Easy returns",
-            "text": "30 days, no questions"
+            "title": "100 night trial",
+            "text": "Return it if it is not right"
           }
         },
         "b3": {
           "type": "item",
           "settings": {
-            "icon": "lock",
-            "title": "Secure checkout",
-            "text": "All major payment methods"
+            "icon": "shield",
+            "title": "10 year warranty",
+            "text": "On every frame"
           }
         },
         "b4": {
           "type": "item",
           "settings": {
             "icon": "chat",
-            "title": "Real support",
-            "text": "Chat with our team"
+            "title": "Design help",
+            "text": "Talk to a real person"
           }
         }
       },
@@ -64,44 +161,61 @@
         "b4"
       ]
     },
-    "pills": {
-      "type": "collection-pills",
+    "statement": {
+      "type": "rich-text",
       "settings": {
-        "label": "Categories"
+        "eyebrow": "Our idea",
+        "text": "<p>We make fewer things, and we make them properly. Furniture should get better with use, not worse.</p>",
+        "center": true,
+        "button": "Read our story",
+        "link": "shopify://pages/about-us"
       }
     },
-    "tiles": {
-      "type": "collection-tiles",
+    "new": {
+      "type": "product-slider",
       "settings": {
-        "text": "Three lines, one idea: gear that keeps up with the city.",
-        "heading": "Shop by category"
+        "eyebrow": "New in",
+        "heading": "Just arrived",
+        "text": "The latest pieces from the workshop",
+        "collection": "all"
+      }
+    },
+    "sofa": {
+      "type": "sofa-showcase",
+      "settings": {
+        "eyebrow": "The Dune sofa",
+        "heading": "Deep seats, soft edges, built to last.",
+        "text": "A kiln-dried beech frame, high-resilience foam and washable linen covers. Sit down once and you will understand.",
+        "swatch_label": "Fabric",
+        "swatch_1": "#C7B8A3",
+        "swatch_2": "#6B7358",
+        "swatch_3": "#A9694B",
+        "swatch_4": "#3B3A36",
+        "link_label": "See the details"
       },
       "blocks": {
         "b1": {
-          "type": "tile",
+          "type": "feature",
           "settings": {
-            "title": "Men",
-            "text": "Shells, layers and pants cut for riding and walking all day.",
-            "collection": "men",
-            "image": "shopify://shop_images/man-poses-in-light-colored-overcoat.jpg"
+            "label": "Solid beech frame",
+            "top": 62,
+            "left": 30
           }
         },
         "b2": {
-          "type": "tile",
+          "type": "feature",
           "settings": {
-            "title": "Essentials",
-            "text": "Everyday tees, henleys and sets you reach for first.",
-            "collection": "essentials",
-            "image": "shopify://shop_images/man-in-white-and-light-tan-outfit.jpg"
+            "label": "Washable linen cover",
+            "top": 38,
+            "left": 55
           }
         },
         "b3": {
-          "type": "tile",
+          "type": "feature",
           "settings": {
-            "title": "Footwear",
-            "text": "Grippy soles and waterproof uppers for wet streets.",
-            "collection": "footwear",
-            "image": "shopify://shop_images/sneakers-in-front-of-red-wall.jpg"
+            "label": "Oak legs, hand finished",
+            "top": 84,
+            "left": 72
           }
         }
       },
@@ -111,51 +225,48 @@
         "b3"
       ]
     },
-    "trending": {
-      "type": "product-slider",
+    "categories": {
+      "type": "collection-tiles",
       "settings": {
-        "heading": "Trending now",
-        "collection": "best-sellers",
-        "eyebrow": "This week",
-        "text": "The pieces everyone is wearing right now."
-      }
-    },
-    "marquee": {
-      "type": "marquee",
+        "heading": "Every piece, every room",
+        "text": "Browse by type and find the one that fits your space."
+      },
       "blocks": {
         "b1": {
-          "type": "text",
+          "type": "tile",
           "settings": {
-            "text": "Limited run"
+            "title": "Seating",
+            "text": "Sofas, armchairs and benches",
+            "collection": "all",
+            "button": "Shop seating"
           }
         },
         "b2": {
-          "type": "text",
+          "type": "tile",
           "settings": {
-            "text": "No restocks"
+            "title": "Tables",
+            "text": "Dining, coffee and side tables",
+            "collection": "all",
+            "button": "Shop tables"
           }
         },
         "b3": {
-          "type": "text",
+          "type": "tile",
           "settings": {
-            "text": "Drop 04"
-          }
-        },
-        "b4": {
-          "type": "text",
-          "settings": {
-            "text": "Built for the city"
+            "title": "Storage",
+            "text": "Shelves, sideboards and chests",
+            "collection": "all",
+            "button": "Shop storage"
           }
         }
       },
       "block_order": [
         "b1",
         "b2",
-        "b3",
-        "b4"
+        "b3"
       ]
     },
-    "tabs": {
+    "edit": {
       "type": "collection-tabs",
       "settings": {
         "heading": "The edit"
@@ -164,22 +275,59 @@
         "b1": {
           "type": "tab",
           "settings": {
-            "title": "New in",
-            "collection": "new-in"
+            "title": "Best sellers",
+            "collection": "all"
           }
         },
         "b2": {
           "type": "tab",
           "settings": {
-            "title": "Best sellers",
-            "collection": "best-sellers"
+            "title": "New in",
+            "collection": "all"
           }
         },
         "b3": {
           "type": "tab",
           "settings": {
-            "title": "Sale",
-            "collection": "sale"
+            "title": "Under $500",
+            "collection": "all"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    "stats": {
+      "type": "count-stats",
+      "settings": {
+        "heading": "Made to be kept, not replaced."
+      },
+      "blocks": {
+        "b1": {
+          "type": "stat",
+          "settings": {
+            "value": 10,
+            "suffix": " yr",
+            "label": "Warranty on every frame"
+          }
+        },
+        "b2": {
+          "type": "stat",
+          "settings": {
+            "value": 100,
+            "suffix": " nights",
+            "label": "To try it at home"
+          }
+        },
+        "b3": {
+          "type": "stat",
+          "settings": {
+            "value": 24,
+            "suffix": " days",
+            "label": "From order to your door"
           }
         }
       },
@@ -192,53 +340,91 @@
     "spotlight": {
       "type": "product-spotlight",
       "settings": {
-        "product": "urban-shell-jacket",
-        "badge": "Product of the drop"
+        "badge": "Piece of the month"
       }
     },
-    "bento": {
+    "process": {
+      "type": "craft-process",
+      "settings": {
+        "eyebrow": "How it's made",
+        "heading": "Slow work, done properly.",
+        "text": "Every piece passes through the same four steps, in the same workshop, by the same hands."
+      },
+      "blocks": {
+        "b1": {
+          "type": "step",
+          "settings": {
+            "title": "Choose the timber",
+            "text": "We pick kiln-dried oak and beech from certified forests and let it rest before cutting."
+          }
+        },
+        "b2": {
+          "type": "step",
+          "settings": {
+            "title": "Cut and join",
+            "text": "Joints are cut by hand and fitted without shortcuts, so they hold for decades."
+          }
+        },
+        "b3": {
+          "type": "step",
+          "settings": {
+            "title": "Finish by hand",
+            "text": "Each frame is sanded three times and finished with a hard-wax oil."
+          }
+        },
+        "b4": {
+          "type": "step",
+          "settings": {
+            "title": "Check and pack",
+            "text": "Every piece is inspected, wrapped in recycled padding and sent to you."
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ]
+    },
+    "sale": {
       "type": "promo-bento",
       "settings": {
-        "image": "shopify://shop_images/young-man-in-bright-fashion.jpg",
-        "link": "shopify://collections/new-in",
-        "countdown_link": "shopify://collections/sale",
-        "eyebrow": "Built for the city",
-        "heading": "Waterproof.\nPackable.\nReflective.",
-        "link_label": "Explore the tech",
-        "countdown_label": "Next drop",
+        "eyebrow": "Season sale",
+        "heading": "Up to 30% off\nselected pieces",
+        "link_label": "Shop the sale",
+        "countdown_label": "Ends in",
         "end_date": "2027-03-01T18:00:00Z",
-        "countdown_link_label": "Get notified"
+        "countdown_link_label": "See all offers",
+        "link": "shopify://collections/all",
+        "countdown_link": "shopify://collections/all"
       }
     },
     "look": {
       "type": "shop-the-look",
       "settings": {
-        "image": "shopify://shop_images/mens-fashion-stonewash-jeans-and-boots.jpg",
-        "heading": "Shop the look"
+        "heading": "Shop the room"
       },
       "blocks": {
         "b1": {
           "type": "hotspot",
           "settings": {
-            "top": 26,
-            "left": 44,
-            "product": "casual-urban-shirt"
+            "top": "34",
+            "left": "28"
           }
         },
         "b2": {
           "type": "hotspot",
           "settings": {
-            "top": 58,
-            "left": 40,
-            "product": "stonewash-straight-denim"
+            "top": "58",
+            "left": "62"
           }
         },
         "b3": {
           "type": "hotspot",
           "settings": {
-            "top": 86,
-            "left": 52,
-            "product": "trail-lace-boots"
+            "top": "78",
+            "left": "40"
           }
         }
       },
@@ -248,51 +434,92 @@
         "b3"
       ]
     },
-    "video": {
+    "film": {
       "type": "video-banner",
       "settings": {
-        "cover": "shopify://shop_images/fashionable-man-by-textured-wall.jpg",
-        "eyebrow": "The film",
-        "heading": "Night shift",
-        "text": "One night, one city, one jacket."
+        "eyebrow": "The workshop",
+        "heading": "Where it all begins",
+        "text": "A short look at how a Hearth table is made."
       }
     },
-    "tech": {
+    "materials": {
       "type": "icon-cards",
       "settings": {
-        "heading": "Built for bad weather"
+        "heading": "Materials we trust"
       },
       "blocks": {
         "b1": {
           "type": "card",
           "settings": {
-            "icon": "drop",
-            "title": "Waterproof",
-            "text": "<p>Taped seams keep the rain out.</p>"
+            "icon": "leaf",
+            "title": "Solid oak",
+            "text": "<p>Certified timber that gets better with age.</p>"
           }
         },
         "b2": {
           "type": "card",
           "settings": {
-            "icon": "wind",
-            "title": "Breathable",
-            "text": "<p>Vents let the heat out.</p>"
+            "icon": "drop",
+            "title": "Washable linen",
+            "text": "<p>Natural fibre, easy to take off and clean.</p>"
           }
         },
         "b3": {
           "type": "card",
           "settings": {
-            "icon": "sun",
-            "title": "Reflective",
-            "text": "<p>Be seen on night rides.</p>"
+            "icon": "shield",
+            "title": "Hard-wax oil",
+            "text": "<p>A tough finish that is safe for family homes.</p>"
           }
         },
         "b4": {
           "type": "card",
           "settings": {
-            "icon": "bag",
-            "title": "Packable",
-            "text": "<p>Folds into its own pocket.</p>"
+            "icon": "sun",
+            "title": "Wool blends",
+            "text": "<p>Warm, durable and naturally stain resistant.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ]
+    },
+    "designers": {
+      "type": "team",
+      "settings": {
+        "heading": "The people behind the pieces"
+      },
+      "blocks": {
+        "b1": {
+          "type": "person",
+          "settings": {
+            "name": "Lina Haddad",
+            "role": "Lead designer"
+          }
+        },
+        "b2": {
+          "type": "person",
+          "settings": {
+            "name": "Omar Salem",
+            "role": "Master joiner"
+          }
+        },
+        "b3": {
+          "type": "person",
+          "settings": {
+            "name": "Sara Nabil",
+            "role": "Textile studio"
+          }
+        },
+        "b4": {
+          "type": "person",
+          "settings": {
+            "name": "Youssef Adel",
+            "role": "Finishing"
           }
         }
       },
@@ -306,32 +533,31 @@
     "story": {
       "type": "brand-story",
       "settings": {
-        "image": "shopify://shop_images/casual-urban-menswear.jpg",
         "eyebrow": "Our story",
-        "heading": "Made in small runs",
-        "text": "<p>Tell customers who you are and why you make what you make.</p>",
+        "heading": "A small workshop with a long view",
+        "text": "<p>Hearth started with one table and a promise to build things that last. Today we still work in small batches and repair what we sell.</p>",
         "button": "About us"
       },
       "blocks": {
         "b1": {
           "type": "stat",
           "settings": {
-            "value": "[YEAR]",
+            "value": "2014",
             "label": "Founded"
           }
         },
         "b2": {
           "type": "stat",
           "settings": {
-            "value": "[NUMBER]",
-            "label": "Products"
+            "value": "12",
+            "label": "Makers"
           }
         },
         "b3": {
           "type": "stat",
           "settings": {
-            "value": "[NUMBER]",
-            "label": "Countries"
+            "value": "40k+",
+            "label": "Homes furnished"
           }
         }
       },
@@ -341,126 +567,73 @@
         "b3"
       ]
     },
-    "collab": {
+    "consult": {
       "type": "cta-banner",
       "settings": {
         "style": "dark",
-        "image": "shopify://shop_images/stylish-man-outdoors.jpg",
-        "link": "shopify://collections/best-sellers",
-        "eyebrow": "Collab",
-        "heading": "Volt/ × [Partner]",
-        "text": "A limited capsule, out soon.",
-        "button": "See the collab"
+        "eyebrow": "Free design call",
+        "heading": "Not sure where to start?",
+        "text": "Book 20 minutes with a designer. We will help you choose, measure and plan.",
+        "button": "Book a call",
+        "link": "shopify://pages/contact"
       }
     },
     "reviews": {
       "type": "testimonials",
       "settings": {
         "eyebrow": "Reviews",
-        "heading": "What people say",
+        "heading": "What our customers say",
         "score": "4.9",
         "score_text": "Based on 1,200+ reviews",
-        "speed": 8
+        "speed": "8"
       },
       "blocks": {
-        "r1": {
+        "b1": {
           "type": "review",
           "settings": {
-            "rating": 5,
-            "title": "Fits like it was made for me",
-            "quote": "The jacket sits right on the shoulders and the denim softened up after a week. Already ordered a second colour.",
-            "author": "Omar K.",
-            "location": "Cairo",
-            "product_ref": "leather-moto-jacket"
+            "rating": "5",
+            "title": "Worth every penny",
+            "quote": "The sofa is even better than the photos. Deep, comfortable and the cover washes perfectly.",
+            "author": "Mona A.",
+            "location": "Cairo"
           }
         },
-        "r2": {
+        "b2": {
           "type": "review",
           "settings": {
-            "rating": 5,
-            "title": "Heavy, soft, holds its shape",
-            "quote": "Washed it ten times and the collar still looks new. Easily the best tee I own now.",
-            "author": "Youssef A.",
-            "location": "Alexandria",
-            "product_ref": "cobalt-heavy-tee"
-          }
-        },
-        "r3": {
-          "type": "review",
-          "settings": {
-            "rating": 5,
-            "title": "Delivery was crazy fast",
-            "quote": "Ordered on Sunday night, had it Tuesday morning. Packaging felt premium too.",
+            "rating": "5",
+            "title": "Beautifully made",
+            "quote": "Our dining table arrived early and the finish is flawless.",
             "author": "Karim S.",
-            "location": "Giza",
-            "product_ref": "comfort-combo-set"
+            "location": "Alexandria"
           }
         },
-        "r4": {
+        "b3": {
           "type": "review",
           "settings": {
-            "rating": 4,
-            "title": "Size up if you like it loose",
-            "quote": "Great quality and the colour is exactly like the photos. I went one size up for a relaxed fit.",
-            "author": "Ahmed R.",
-            "location": "Mansoura",
-            "product_ref": "urban-everyday-fit"
+            "rating": "5",
+            "title": "Great support",
+            "quote": "The design call saved us from buying the wrong size. Thank you.",
+            "author": "Nour H.",
+            "location": "Giza"
           }
         },
-        "r5": {
+        "b4": {
           "type": "review",
           "settings": {
-            "rating": 5,
-            "title": "Comfortable from day one",
-            "quote": "No break-in time at all. I walk to work in them every day and my feet thank me.",
-            "author": "Mostafa H.",
-            "location": "Cairo",
-            "product_ref": "studio-blue-boots"
-          }
-        },
-        "r6": {
-          "type": "review",
-          "settings": {
-            "rating": 5,
-            "title": "Worth every pound",
-            "quote": "Lightweight, warm enough for evenings and the zip feels solid. Got compliments the first day.",
-            "author": "Hassan M.",
-            "location": "Tanta",
-            "product_ref": "neon-night-coat"
-          }
-        },
-        "r7": {
-          "type": "review",
-          "settings": {
-            "rating": 5,
-            "title": "The 3-pack is a steal",
-            "quote": "Three everyday tees that actually fit well. Neutral colours that go with everything.",
-            "author": "Ali F.",
-            "location": "Cairo",
-            "product_ref": "essential-tee-pack"
-          }
-        },
-        "r8": {
-          "type": "review",
-          "settings": {
-            "rating": 5,
-            "title": "Easy returns, great support",
-            "quote": "Needed a different size and the exchange took two days. Will shop here again.",
-            "author": "Tarek N.",
-            "location": "Port Said",
-            "product_ref": "trail-lace-boots"
+            "rating": "5",
+            "title": "Solid and simple",
+            "quote": "You can feel the quality as soon as you lift it.",
+            "author": "Tarek M.",
+            "location": "Mansoura"
           }
         }
       },
       "block_order": [
-        "r1",
-        "r2",
-        "r3",
-        "r4",
-        "r5",
-        "r6",
-        "r7",
-        "r8"
+        "b1",
+        "b2",
+        "b3",
+        "b4"
       ]
     },
     "press": {
@@ -472,37 +645,37 @@
         "b1": {
           "type": "logo",
           "settings": {
-            "name": "[PUBLICATION]"
+            "name": "Home Journal"
           }
         },
         "b2": {
           "type": "logo",
           "settings": {
-            "name": "[PUBLICATION]"
+            "name": "Design Weekly"
           }
         },
         "b3": {
           "type": "logo",
           "settings": {
-            "name": "[PUBLICATION]"
+            "name": "Living Magazine"
           }
         },
         "b4": {
           "type": "logo",
           "settings": {
-            "name": "[PUBLICATION]"
+            "name": "Studio Review"
           }
         },
         "b5": {
           "type": "logo",
           "settings": {
-            "name": "[PUBLICATION]"
+            "name": "Interior Today"
           }
         },
         "b6": {
           "type": "logo",
           "settings": {
-            "name": "[PUBLICATION]"
+            "name": "The Maker"
           }
         }
       },
@@ -515,62 +688,50 @@
         "b6"
       ]
     },
-    "ugc": {
+    "homes": {
       "type": "ugc-gallery",
       "settings": {
-        "heading": "#VoltCrew",
-        "text": "Real fits from the crew. Tag us to be featured.",
+        "heading": "#HearthHomes",
+        "text": "Real rooms from real customers.",
         "button": "Follow us",
-        "cta_heading": "Tag @volt",
-        "cta_text": "Wear it your way. Best fits get featured here."
+        "cta_heading": "Tag @hearth",
+        "cta_text": "Share your room and we may feature it."
       },
       "blocks": {
         "b1": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/hotdog-pin-man-jean-jacket.jpg",
-            "handle": "#VoltCrew",
-            "product": "leather-moto-jacket"
+            "handle": "#HearthHomes"
           }
         },
         "b2": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/casual-urban-menswear.jpg",
-            "handle": "#VoltCrew",
-            "product": "casual-urban-shirt"
+            "handle": "#HearthHomes"
           }
         },
         "b3": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/casual-mens-fashion.jpg",
-            "handle": "#VoltCrew",
-            "product": "denim-utility-overalls"
+            "handle": "#HearthHomes"
           }
         },
         "b4": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/man-poses-in-light-colored-overcoat.jpg",
-            "handle": "#VoltCrew",
-            "product": "tan-city-overcoat"
+            "handle": "#HearthHomes"
           }
         },
         "b5": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/sunglasses-making-a-splash.jpg",
-            "handle": "#VoltCrew",
-            "product": "shade-sunglasses"
+            "handle": "#HearthHomes"
           }
         },
         "b6": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/man-holding-a-leather-bag-on-a-set-of-stairs.jpg",
-            "handle": "#VoltCrew",
-            "product": "leather-carry-bag"
+            "handle": "#HearthHomes"
           }
         }
       },
@@ -594,36 +755,36 @@
         "b1": {
           "type": "question",
           "settings": {
-            "question": "How long does shipping take?",
-            "answer": "<p>Write your answer here.</p>"
+            "question": "How long does delivery take?",
+            "answer": "<p>Most pieces arrive in 3 to 4 weeks. Made to order items take up to 6 weeks.</p>"
           }
         },
         "b2": {
           "type": "question",
           "settings": {
-            "question": "What is your return policy?",
-            "answer": "<p>Write your answer here.</p>"
+            "question": "Can I return a piece?",
+            "answer": "<p>Yes. You have 100 nights to try it at home and return it if it is not right.</p>"
           }
         },
         "b3": {
           "type": "question",
           "settings": {
-            "question": "How do I find my size?",
-            "answer": "<p>Write your answer here.</p>"
+            "question": "Do you assemble the furniture?",
+            "answer": "<p>White glove delivery includes placing and assembling every piece in your room.</p>"
           }
         },
         "b4": {
           "type": "question",
           "settings": {
-            "question": "Do you ship internationally?",
-            "answer": "<p>Write your answer here.</p>"
+            "question": "What does the warranty cover?",
+            "answer": "<p>Every frame has a 10 year warranty against defects in materials and workmanship.</p>"
           }
         },
         "b5": {
           "type": "question",
           "settings": {
-            "question": "How do I care for my jacket?",
-            "answer": "<p>Write your answer here.</p>"
+            "question": "Can I see fabrics before I order?",
+            "answer": "<p>Yes. We send free swatches so you can check colour and texture at home.</p>"
           }
         }
       },
@@ -635,24 +796,24 @@
         "b5"
       ]
     },
-    "stores": {
+    "showrooms": {
       "type": "stores",
       "settings": {
-        "heading": "Visit us"
+        "heading": "Visit a showroom"
       },
       "blocks": {
         "b1": {
           "type": "store",
           "settings": {
-            "title": "[City] store",
-            "address": "<p>[STORE ADDRESS]<br>Mon–Sat [OPEN]–[CLOSE]</p>"
+            "title": "Cairo showroom",
+            "address": "<p>Add your address here<br>Sat to Thu, 10am to 9pm</p>"
           }
         },
         "b2": {
           "type": "store",
           "settings": {
-            "title": "[City] store",
-            "address": "<p>[STORE ADDRESS]<br>Mon–Sat [OPEN]–[CLOSE]</p>"
+            "title": "Alexandria showroom",
+            "address": "<p>Add your address here<br>Sat to Thu, 10am to 9pm</p>"
           }
         }
       },
@@ -665,30 +826,35 @@
       "type": "newsletter",
       "settings": {
         "heading": "Join the list.",
-        "text": "Early access to drops. No spam."
+        "text": "New pieces, workshop news and 10% off your first order."
       }
     }
   },
   "order": [
     "hero",
+    "ticker",
+    "rooms",
     "trust",
-    "pills",
-    "tiles",
-    "trending",
-    "marquee",
-    "tabs",
+    "statement",
+    "new",
+    "sofa",
+    "categories",
+    "edit",
+    "stats",
     "spotlight",
-    "bento",
+    "process",
+    "sale",
     "look",
-    "video",
-    "tech",
+    "film",
+    "materials",
+    "designers",
     "story",
-    "collab",
+    "consult",
     "reviews",
     "press",
-    "ugc",
+    "homes",
     "faq",
-    "stores",
+    "showrooms",
     "newsletter"
   ]
 }
