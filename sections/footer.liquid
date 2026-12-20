@@ -1,72 +1,82 @@
-{%- liquid
-  assign fs = section.settings.footer_style
-  assign centered = false
-  if fs == 'centered'
-    assign centered = true
-  endif
--%}
-{%- capture brand -%}
-  <div class="flex flex-col gap-5 {% if centered %}items-center{% endif %}">
-    <a href="{{ routes.root_url }}" class="font-heading text-[clamp(48px,7vw,72px)] leading-none font-black tracking-tight uppercase">
-      {%- render 'logo' -%}
-    </a>
-    {%- if section.settings.text != blank -%}
-      <div class="rte max-w-xs text-[15px] text-muted">{{ section.settings.text }}</div>
-    {%- endif -%}
-    {% render 'social-links' %}
+{%- assign s = section.settings -%}
+<footer class="relative mt-auto overflow-hidden bg-fg text-bg" data-footer>
+  {%- comment -%} 1. Invitation band {%- endcomment -%}
+  <div class="container-x grid gap-12 border-b border-bg/15 py-[clamp(56px,9vw,120px)] lg:grid-cols-[1.25fr_1fr] lg:items-end">
+    <div>
+      {%- if s.eyebrow != blank -%}<p class="eyebrow mb-6 text-bg/60">{{ s.eyebrow }}</p>{%- endif -%}
+      <h2 class="max-w-[14ch] font-heading text-[clamp(40px,6.4vw,104px)] leading-[0.98] tracking-tight" data-lines>{{ s.heading }}</h2>
+    </div>
+    <div>
+      {%- if s.text != blank -%}<p class="mb-7 max-w-md text-[17px] leading-relaxed text-bg/70">{{ s.text }}</p>{%- endif -%}
+      {%- if s.show_newsletter -%}
+        {%- assign form_id = 'FooterNewsletter-' | append: section.id -%}
+        {%- form 'customer', id: form_id, class: 'max-w-md' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          {%- if form.posted_successfully? -%}
+            <p class="text-lg" role="status">{{ 'newsletter.success' | t }}</p>
+          {%- else -%}
+            <label for="FooterEmail-{{ section.id }}" class="sr-only">{{ 'newsletter.email' | t }}</label>
+            <div class="group/nl flex items-center border-b border-bg/40 pb-2 transition-colors focus-within:border-bg">
+              <input id="FooterEmail-{{ section.id }}" type="email" name="contact[email]" required autocomplete="email" placeholder="{{ 'newsletter.email' | t }}" class="min-w-0 flex-1 border-0 bg-transparent px-0 py-2 text-lg text-bg shadow-none outline-none placeholder:text-bg/45 focus:ring-0">
+              <button class="flex size-11 shrink-0 items-center justify-center rounded-full bg-bg text-fg transition duration-500 hover:bg-accent hover:text-on-accent" aria-label="{{ 'newsletter.subscribe' | t }}" data-magnetic>
+                {% render 'icon', name: 'arrow-right', class: 'size-5 rtl:rotate-180' %}
+              </button>
+            </div>
+            {%- if form.errors -%}<p class="mt-3 text-sm" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>{%- endif -%}
+          {%- endif -%}
+        {%- endform -%}
+      {%- endif -%}
+    </div>
   </div>
-{%- endcapture -%}
-{%- capture columns -%}
-  {%- for block in section.blocks -%}
-    <div class="flex flex-col gap-3 text-[15px] {% if centered %}items-center{% endif %}" {{ block.shopify_attributes }}>
-      <h2 class="font-sans text-base font-bold normal-case tracking-normal">{{ block.settings.heading }}</h2>
-      {%- if block.type == 'policies' -%}
-        {%- if shop.policies.size > 0 -%}
-          <ul class="flex flex-col gap-2.5" role="list">
+
+  {%- comment -%} 2. Link grid {%- endcomment -%}
+  <div class="container-x grid gap-12 py-[clamp(48px,7vw,88px)] sm:grid-cols-2 lg:grid-cols-[1.3fr_repeat(3,1fr)]">
+    <div class="flex flex-col gap-6">
+      <a href="{{ routes.root_url }}" class="text-[34px] leading-none text-bg">{%- render 'logo' -%}</a>
+      {%- if s.brand_text != blank -%}<div class="rte max-w-xs text-[15px] leading-relaxed text-bg/65">{{ s.brand_text }}</div>{%- endif -%}
+      <div class="footer-social text-bg">{% render 'social-links' %}</div>
+    </div>
+    {%- for block in section.blocks -%}
+      <nav class="flex flex-col gap-5" aria-label="{{ block.settings.heading | escape }}" {{ block.shopify_attributes }}>
+        <h2 class="font-sans text-[12px] font-semibold tracking-[0.18em] text-bg/50 uppercase">{{ block.settings.heading }}</h2>
+        {%- if block.type == 'policies' -%}
+          <ul class="flex flex-col gap-3" role="list">
             {%- for policy in shop.policies -%}
-              <li><a href="{{ policy.url }}" class="text-muted transition hover:text-fg">{{ policy.title }}</a></li>
+              <li><a href="{{ policy.url }}" class="h-link text-[17px] text-bg/90">{{ policy.title }}</a></li>
+            {%- endfor -%}
+          </ul>
+        {%- elsif block.settings.menu != blank -%}
+          <ul class="flex flex-col gap-3" role="list">
+            {%- for link in block.settings.menu.links -%}
+              <li><a href="{{ link.url }}" class="h-link text-[17px] text-bg/90">{{ link.title }}</a></li>
             {%- endfor -%}
           </ul>
         {%- endif -%}
-      {%- elsif block.settings.menu != blank -%}
-        {%- comment -%} Long menus split into two columns {%- endcomment -%}
-        <ul class="{% if block.settings.menu.links.size > 4 and centered == false %}grid grid-cols-2 gap-x-8 gap-y-2.5{% else %}flex flex-col gap-2.5{% endif %}" role="list">
-          {%- for link in block.settings.menu.links -%}
-            <li><a href="{{ link.url }}" class="text-muted transition hover:text-fg">{{ link.title }}</a></li>
-          {%- endfor -%}
-        </ul>
-      {%- endif -%}
-    </div>
-  {%- endfor -%}
-{%- endcapture -%}
-<footer class="mt-auto border-t border-line" data-footer-style="{{ fs }}">
-  {%- if centered -%}
-    <div class="container-x flex flex-col items-center gap-12 py-14 text-center">
-      {{ brand }}
-      <div class="flex flex-wrap justify-center gap-x-16 gap-y-10">{{ columns }}</div>
-    </div>
-  {%- else -%}
-    <div class="container-x grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_repeat(3,1fr)]">
-      {{ brand }}
-      {{ columns }}
-    </div>
-  {%- endif -%}
-  {%- if fs == 'mega' -%}
-    <div class="container-x overflow-hidden" aria-hidden="true">
-      <p class="m-0 select-none whitespace-nowrap font-heading text-[clamp(64px,19vw,320px)] leading-[0.78] font-black tracking-tight text-transparent uppercase [-webkit-text-stroke:1.5px_var(--v-line)] transition-[-webkit-text-stroke-color] duration-500 hover:[-webkit-text-stroke-color:var(--v-accent)]">{{ shop.name }}</p>
-    </div>
-  {%- endif -%}
-  <div class="container-x flex flex-wrap items-center gap-4 border-t border-line py-6 text-[13px] text-muted {% if centered %}flex-col justify-center text-center{% else %}justify-between{% endif %} {% if fs == 'mega' %}mt-6{% endif %}">
+      </nav>
+    {%- endfor -%}
+  </div>
+
+  {%- comment -%} 3. Giant wordmark {%- endcomment -%}
+  <div class="container-x" aria-hidden="true">
+    <p class="m-0 select-none overflow-hidden whitespace-nowrap text-center font-heading text-[clamp(72px,22vw,380px)] leading-[0.8] tracking-tight lowercase text-bg/[0.07]" data-reveal>{{ settings.logo_text | default: shop.name }}</p>
+  </div>
+
+  {%- comment -%} 4. Legal bar {%- endcomment -%}
+  <div class="container-x flex flex-wrap items-center justify-between gap-4 border-t border-bg/15 py-6 text-[13px] text-bg/60">
     <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | link_to: routes.root_url }}. {{ powered_by_link }}</p>
-    <div class="flex flex-wrap items-center gap-3 {% if centered %}justify-center{% endif %}">
+    <div class="flex flex-wrap items-center gap-4">
       {% render 'localization-form', id: 'FooterLocalization', class: 'flex flex-wrap gap-2', show_country: true %}
-      {%- if section.settings.show_payment_icons -%}
+      {%- if s.show_payment_icons -%}
         <ul class="flex flex-wrap gap-1.5" role="list">
           {%- for type in shop.enabled_payment_types -%}
             <li>{{ type | payment_type_svg_tag: class: 'h-6 w-auto' }}</li>
           {%- endfor -%}
         </ul>
       {%- endif -%}
+      <button type="button" class="group/top flex items-center gap-2 text-bg/80 transition hover:text-bg" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <span>{{ 'general.back_to_top' | t }}</span>
+        <span class="flex size-9 items-center justify-center rounded-full border border-bg/30 transition duration-500 group-hover/top:-translate-y-1 group-hover/top:bg-bg group-hover/top:text-fg">{% render 'icon', name: 'arrow-up', class: 'size-4' %}</span>
+      </button>
     </div>
   </div>
 </footer>
@@ -76,19 +86,12 @@
   "name": "Footer",
   "class": "v-footer-section",
   "settings": [
-    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Technical streetwear for the daily commute.</p>" },
-    { "type": "checkbox", "id": "show_payment_icons", "label": "Show payment icons", "default": true },
-    {
-      "type": "select",
-      "id": "footer_style",
-      "label": "Footer style",
-      "options": [
-        { "value": "columns", "label": "Columns: logo left, links on the right" },
-        { "value": "centered", "label": "Centered: everything in the middle" },
-        { "value": "mega", "label": "Mega: columns and a giant store name" }
-      ],
-      "default": "columns"
-    }
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Visit us" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Come and sit on it first." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Book a quiet hour in a showroom, or ask for fabric samples at home." },
+    { "type": "checkbox", "id": "show_newsletter", "label": "Show newsletter signup", "default": true },
+    { "type": "richtext", "id": "brand_text", "label": "Brand text", "default": "<p>Solid oak, honest fabrics and quiet shapes, made to be kept for a lifetime.</p>" },
+    { "type": "checkbox", "id": "show_payment_icons", "label": "Show payment icons", "default": true }
   ],
   "blocks": [
     {

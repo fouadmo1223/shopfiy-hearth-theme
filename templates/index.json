@@ -16,8 +16,8 @@
     "ticker": {
       "type": "marquee",
       "settings": {
-        "background": "#B5532D",
-        "text_color": "#FFF8F0",
+        "background": "#6E1F2F",
+        "text_color": "#F8EFE6",
         "tilt": false
       },
       "blocks": {

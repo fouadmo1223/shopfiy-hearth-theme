@@ -33,8 +33,11 @@
       ],
       "settings": {
         "show_payment_icons": true,
-        "text": "<p>Solid oak, honest fabrics and quiet shapes, made to be kept for a lifetime.</p>",
-        "footer_style": "mega"
+        "eyebrow": "Visit us",
+        "heading": "Come and sit on it first.",
+        "text": "Book a quiet hour in a showroom, or ask for fabric samples at home.",
+        "show_newsletter": true,
+        "brand_text": "<p>Solid oak, honest fabrics and quiet shapes, made to be kept for a lifetime.</p>"
       }
     }
   },
