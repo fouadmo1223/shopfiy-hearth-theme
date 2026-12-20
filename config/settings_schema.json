@@ -14,55 +14,55 @@
         "type": "color",
         "id": "color_bg",
         "label": "t:settings.colors.background",
-        "default": "#EDE8E0"
+        "default": "#F4EFE8"
       },
       {
         "type": "color",
         "id": "color_fg",
         "label": "t:settings.colors.text",
-        "default": "#1E1E1C"
+        "default": "#1B2432"
       },
       {
         "type": "color",
         "id": "color_accent",
         "label": "t:settings.colors.accent",
-        "default": "#6B7358"
+        "default": "#B5532D"
       },
       {
         "type": "color",
         "id": "color_on_accent",
         "label": "t:settings.colors.on_accent",
-        "default": "#F6F2EA"
+        "default": "#FFF8F0"
       },
       {
         "type": "color",
         "id": "color_surface",
         "label": "t:settings.colors.surface",
-        "default": "#E2DACD"
+        "default": "#E9E1D5"
       },
       {
         "type": "color",
         "id": "color_surface_2",
         "label": "t:settings.colors.surface_2",
-        "default": "#D6CBB9"
+        "default": "#DDD2C2"
       },
       {
         "type": "color",
         "id": "color_line",
         "label": "t:settings.colors.border",
-        "default": "#C9BFAE"
+        "default": "#D0C5B4"
       },
       {
         "type": "color",
         "id": "color_muted",
         "label": "t:settings.colors.muted",
-        "default": "#5C584F"
+        "default": "#5B6270"
       },
       {
         "type": "color",
         "id": "color_sale",
         "label": "t:settings.colors.sale",
-        "default": "#A9553B"
+        "default": "#A3341F"
       }
     ]
   },

@@ -14,7 +14,7 @@
     <div class="md:col-span-4 md:pb-2">
       <p class="max-w-[38ch] text-[17px] leading-relaxed text-muted" data-reveal>{{ s.text }}</p>
       <div class="mt-7 flex flex-wrap items-center gap-5" data-reveal>
-        {%- if s.button_1 != blank -%}<a href="{{ s.link_1 | default: routes.all_products_collection_url }}" class="btn-primary" data-magnetic>{{ s.button_1 }}</a>{%- endif -%}
+        {%- if s.button_1 != blank -%}<a href="{{ s.link_1 | default: routes.all_products_collection_url }}" class="btn-light" data-magnetic>{{ s.button_1 }}</a>{%- endif -%}
         {%- if s.button_2 != blank -%}<a href="{{ s.link_2 | default: '#' }}" class="h-link text-[15px] font-medium">{{ s.button_2 }}</a>{%- endif -%}
       </div>
     </div>

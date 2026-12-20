@@ -32,13 +32,19 @@
         "msg2",
         "msg3"
       ],
-      "settings": {}
+      "settings": {
+        "background": "#1B2432",
+        "text_color": "#F4EFE8",
+        "speed": 30
+      }
     },
     "header": {
       "type": "header",
       "settings": {
         "menu": "main-menu",
-        "menu_collections": ["all"]
+        "menu_collections": [
+          "all"
+        ]
       }
     }
   },
