@@ -4,7 +4,7 @@
       "type": "hearth-hero",
       "settings": {
         "eyebrow": "Furniture for slower living",
-        "eyebrow_2": "Free delivery over $500",
+        "eyebrow_2": "Free delivery over 5,000 EGP",
         "heading": "Rooms you'll never want to leave.",
         "text": "Solid oak, honest fabrics and quiet shapes, made to be used every day for the next twenty years.",
         "button_1": "Shop the collection",
@@ -75,35 +75,40 @@
           "type": "room",
           "settings": {
             "title": "Living room",
-            "count": "Sofas and tables"
+            "count": "Sofas and tables",
+            "link": "shopify://collections/living-room"
           }
         },
         "b2": {
           "type": "room",
           "settings": {
             "title": "Bedroom",
-            "count": "Beds and storage"
+            "count": "Beds and storage",
+            "link": "shopify://collections/bedroom"
           }
         },
         "b3": {
           "type": "room",
           "settings": {
             "title": "Dining",
-            "count": "Tables and chairs"
+            "count": "Tables and chairs",
+            "link": "shopify://collections/dining"
           }
         },
         "b4": {
           "type": "room",
           "settings": {
             "title": "Workspace",
-            "count": "Desks and shelves"
+            "count": "Desks and shelves",
+            "link": "shopify://collections/workspace"
           }
         },
         "b5": {
           "type": "room",
           "settings": {
             "title": "Entryway",
-            "count": "Benches and mirrors"
+            "count": "Benches and mirrors",
+            "link": "shopify://collections/entryway"
           }
         }
       },
@@ -126,7 +131,7 @@
           "settings": {
             "icon": "truck",
             "title": "Free delivery",
-            "text": "On orders over $500"
+            "text": "On orders over 5,000 EGP"
           }
         },
         "b2": {
@@ -191,7 +196,8 @@
         "swatch_2": "#6B7358",
         "swatch_3": "#A9694B",
         "swatch_4": "#3B3A36",
-        "link_label": "See the details"
+        "link_label": "See the details",
+        "product": "dune-sofa"
       },
       "blocks": {
         "b1": {
@@ -237,7 +243,7 @@
           "settings": {
             "title": "Seating",
             "text": "Sofas, armchairs and benches",
-            "collection": "all",
+            "collection": "living-room",
             "button": "Shop seating"
           }
         },
@@ -246,7 +252,7 @@
           "settings": {
             "title": "Tables",
             "text": "Dining, coffee and side tables",
-            "collection": "all",
+            "collection": "dining",
             "button": "Shop tables"
           }
         },
@@ -255,7 +261,7 @@
           "settings": {
             "title": "Storage",
             "text": "Shelves, sideboards and chests",
-            "collection": "all",
+            "collection": "workspace",
             "button": "Shop storage"
           }
         }
@@ -276,7 +282,7 @@
           "type": "tab",
           "settings": {
             "title": "Best sellers",
-            "collection": "all"
+            "collection": "best-sellers"
           }
         },
         "b2": {
@@ -289,8 +295,8 @@
         "b3": {
           "type": "tab",
           "settings": {
-            "title": "Under $500",
-            "collection": "all"
+            "title": "Living room",
+            "collection": "living-room"
           }
         }
       },
@@ -340,7 +346,8 @@
     "spotlight": {
       "type": "product-spotlight",
       "settings": {
-        "badge": "Piece of the month"
+        "badge": "Piece of the month",
+        "product": "dune-sofa"
       }
     },
     "process": {
@@ -396,7 +403,7 @@
         "countdown_label": "Ends in",
         "end_date": "2027-03-01T18:00:00Z",
         "countdown_link_label": "See all offers",
-        "link": "shopify://collections/all",
+        "link": "shopify://collections/best-sellers",
         "countdown_link": "shopify://collections/all"
       }
     },
@@ -410,21 +417,24 @@
           "type": "hotspot",
           "settings": {
             "top": "34",
-            "left": "28"
+            "left": "28",
+            "product": "dune-sofa"
           }
         },
         "b2": {
           "type": "hotspot",
           "settings": {
             "top": "58",
-            "left": "62"
+            "left": "62",
+            "product": "round-coffee-table"
           }
         },
         "b3": {
           "type": "hotspot",
           "settings": {
             "top": "78",
-            "left": "40"
+            "left": "40",
+            "product": "ember-floor-lamp"
           }
         }
       },
