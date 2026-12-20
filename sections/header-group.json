@@ -8,21 +8,21 @@
         "msg1": {
           "type": "message",
           "settings": {
-            "text": "Drop 04 is live",
+            "text": "Free delivery on orders over $500",
             "link": ""
           }
         },
         "msg2": {
           "type": "message",
           "settings": {
-            "text": "Free shipping on orders over $100",
+            "text": "100 night trial on every sofa",
             "link": ""
           }
         },
         "msg3": {
           "type": "message",
           "settings": {
-            "text": "30-day returns",
+            "text": "10 year warranty on all frames",
             "link": ""
           }
         }
@@ -38,14 +38,7 @@
       "type": "header",
       "settings": {
         "menu": "main-menu",
-        "menu_collections": [
-          "new-in",
-          "men",
-          "essentials",
-          "footwear",
-          "accessories",
-          "sale"
-        ]
+        "menu_collections": ["all"]
       }
     }
   },

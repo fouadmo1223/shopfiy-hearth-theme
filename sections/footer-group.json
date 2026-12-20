@@ -33,7 +33,8 @@
       ],
       "settings": {
         "show_payment_icons": true,
-        "text": "<p>Technical streetwear for the daily commute.</p>"
+        "text": "<p>Solid oak, honest fabrics and quiet shapes, made to be kept for a lifetime.</p>",
+        "footer_style": "mega"
       }
     }
   },
