@@ -134,3 +134,9 @@
 @media (prefers-reduced-motion: reduce) { .h-drift { animation: none; } }
 
 ::selection { background: var(--v-accent); color: var(--v-on-accent); }
+
+/* Hearth uses a regular-weight serif, so undo Volt's heavy uppercase display type */
+.font-heading.font-black,
+.font-heading.font-bold { font-weight: 400; }
+.font-heading.uppercase { text-transform: none; }
+footer .font-heading { letter-spacing: -0.02em; }
