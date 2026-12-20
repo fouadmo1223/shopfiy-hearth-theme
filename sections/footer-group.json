@@ -1,0 +1,43 @@
+{
+  "type": "footer",
+  "name": "Footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "shop": {
+          "type": "menu",
+          "settings": {
+            "heading": "Shop",
+            "menu": "main-menu"
+          }
+        },
+        "help": {
+          "type": "menu",
+          "settings": {
+            "heading": "Help",
+            "menu": "footer"
+          }
+        },
+        "policies": {
+          "type": "policies",
+          "settings": {
+            "heading": "Policies"
+          }
+        }
+      },
+      "block_order": [
+        "shop",
+        "help",
+        "policies"
+      ],
+      "settings": {
+        "show_payment_icons": true,
+        "text": "<p>Technical streetwear for the daily commute.</p>"
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

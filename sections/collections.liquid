@@ -1,0 +1,40 @@
+<section class="container-x pt-6 pb-[clamp(56px,8vw,96px)]">
+  <nav aria-label="{{ 'general.breadcrumb' | t }}" class="mb-5 text-sm text-muted">
+    <a href="{{ routes.root_url }}" class="hover:text-fg">{{ 'general.home' | t }}</a>
+    <span aria-hidden="true">/</span>
+    <span class="text-fg" aria-current="page">{{ 'collections.title' | t }}</span>
+  </nav>
+  <h1 class="h-display mb-10 text-[clamp(56px,11vw,160px)]" data-reveal>{{ 'collections.title' | t }}<span class="text-accent">.</span></h1>
+  {%- paginate collections by 24 -%}
+    <ul class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3" role="list" data-reveal data-reveal-stagger>
+      {%- for c in collections -%}
+        <li>
+          <a href="{{ c.url }}" class="group relative flex aspect-[4/5] items-end overflow-hidden rounded-card bg-surface">
+            {%- if c.featured_image -%}
+              {{ c.featured_image | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 33vw, 50vw', widths: '300, 600, 900', class: 'absolute inset-0 size-full object-cover transition duration-700 group-hover:scale-105' }}
+            {%- else -%}
+              {{ 'collection-1' | placeholder_svg_tag: 'absolute inset-0 size-full fill-muted/20' }}
+            {%- endif -%}
+            <span class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></span>
+            <span class="relative flex w-full items-center justify-between gap-3 p-5 text-white">
+              <span class="h-display text-[clamp(24px,3.5vw,40px)]">{{ c.title }}</span>
+              <span class="hidden size-12 items-center justify-center rounded-full bg-accent text-on-accent transition group-hover:rotate-45 sm:flex">{% render 'icon', name: 'arrow-up-right', flip: true %}</span>
+            </span>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+    {%- if paginate.pages > 1 -%}
+      <nav aria-label="{{ 'general.pagination' | t }}" class="mt-12 flex justify-center gap-1.5">{{ paginate | default_pagination }}</nav>
+    {%- endif -%}
+  {%- endpaginate -%}
+</section>
+
+{% schema %}
+{
+  "name": "Collections list",
+  "class": "v-main-collections",
+  "settings": [],
+  "enabled_on": { "templates": ["list-collections"] }
+}
+{% endschema %}

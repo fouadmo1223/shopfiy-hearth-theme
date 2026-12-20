@@ -1,0 +1,302 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Hearth",
+    "theme_version": "1.0.0",
+    "theme_author": "Hearth Themes",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://support.shopify.com/"
+  },
+  {
+    "name": "t:settings.colors.name",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_bg",
+        "label": "t:settings.colors.background",
+        "default": "#EDE8E0"
+      },
+      {
+        "type": "color",
+        "id": "color_fg",
+        "label": "t:settings.colors.text",
+        "default": "#1E1E1C"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "t:settings.colors.accent",
+        "default": "#6B7358"
+      },
+      {
+        "type": "color",
+        "id": "color_on_accent",
+        "label": "t:settings.colors.on_accent",
+        "default": "#F6F2EA"
+      },
+      {
+        "type": "color",
+        "id": "color_surface",
+        "label": "t:settings.colors.surface",
+        "default": "#E2DACD"
+      },
+      {
+        "type": "color",
+        "id": "color_surface_2",
+        "label": "t:settings.colors.surface_2",
+        "default": "#D6CBB9"
+      },
+      {
+        "type": "color",
+        "id": "color_line",
+        "label": "t:settings.colors.border",
+        "default": "#C9BFAE"
+      },
+      {
+        "type": "color",
+        "id": "color_muted",
+        "label": "t:settings.colors.muted",
+        "default": "#5C584F"
+      },
+      {
+        "type": "color",
+        "id": "color_sale",
+        "label": "t:settings.colors.sale",
+        "default": "#A9553B"
+      }
+    ]
+  },
+  {
+    "name": "t:settings.typography.name",
+    "settings": [
+      {
+        "type": "font_picker",
+        "id": "font_heading",
+        "label": "t:settings.typography.heading_font",
+        "default": "dm_serif_display_n4"
+      },
+      {
+        "type": "select",
+        "id": "heading_case",
+        "label": "t:settings.typography.heading_case",
+        "options": [
+          {
+            "value": "uppercase",
+            "label": "t:settings.typography.case_upper"
+          },
+          {
+            "value": "none",
+            "label": "t:settings.typography.case_normal"
+          }
+        ],
+        "default": "none"
+      },
+      {
+        "type": "font_picker",
+        "id": "font_body",
+        "label": "t:settings.typography.body_font",
+        "default": "inter_n4"
+      },
+      {
+        "type": "paragraph",
+        "content": "t:settings.typography.arabic_info"
+      }
+    ]
+  },
+  {
+    "name": "t:settings.layout.name",
+    "settings": [
+      {
+        "type": "select",
+        "id": "page_width",
+        "label": "t:settings.layout.page_width",
+        "options": [
+          {
+            "value": "1200px",
+            "label": "1200px"
+          },
+          {
+            "value": "1360px",
+            "label": "1360px"
+          },
+          {
+            "value": "1600px",
+            "label": "1600px"
+          }
+        ],
+        "default": "1360px"
+      },
+      {
+        "type": "range",
+        "id": "card_radius",
+        "label": "t:settings.layout.card_radius",
+        "min": 0,
+        "max": 40,
+        "step": 2,
+        "unit": "px",
+        "default": 4
+      },
+      {
+        "type": "range",
+        "id": "button_radius",
+        "label": "t:settings.layout.button_radius",
+        "min": 0,
+        "max": 40,
+        "step": 2,
+        "unit": "px",
+        "default": 2
+      },
+      {
+        "type": "checkbox",
+        "id": "animations",
+        "label": "t:settings.layout.animations",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "t:settings.products.name",
+    "settings": [
+      {
+        "type": "select",
+        "id": "card_image_ratio",
+        "label": "t:settings.products.image_ratio",
+        "options": [
+          {
+            "value": "1/1",
+            "label": "t:settings.products.square"
+          },
+          {
+            "value": "4/5",
+            "label": "t:settings.products.portrait"
+          },
+          {
+            "value": "3/4",
+            "label": "t:settings.products.tall"
+          }
+        ],
+        "default": "1/1"
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_second_image",
+        "label": "t:settings.products.second_image",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "card_quick_add",
+        "label": "t:settings.products.quick_add",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "t:settings.cart.name",
+    "settings": [
+      {
+        "type": "select",
+        "id": "cart_type",
+        "label": "t:settings.cart.type",
+        "options": [
+          {
+            "value": "drawer",
+            "label": "t:settings.cart.drawer"
+          },
+          {
+            "value": "page",
+            "label": "t:settings.cart.page"
+          }
+        ],
+        "default": "drawer"
+      },
+      {
+        "type": "number",
+        "id": "free_shipping_threshold",
+        "label": "t:settings.cart.free_shipping",
+        "info": "t:settings.cart.free_shipping_info",
+        "default": 100
+      },
+      {
+        "type": "collection",
+        "id": "cart_upsell",
+        "label": "t:settings.cart.upsell"
+      }
+    ]
+  },
+  {
+    "name": "t:settings.social.name",
+    "settings": [
+      {
+        "type": "text",
+        "id": "social_instagram",
+        "label": "Instagram",
+        "placeholder": "https://instagram.com/"
+      },
+      {
+        "type": "text",
+        "id": "social_tiktok",
+        "label": "TikTok",
+        "placeholder": "https://tiktok.com/@"
+      },
+      {
+        "type": "text",
+        "id": "social_youtube",
+        "label": "YouTube",
+        "placeholder": "https://youtube.com/"
+      },
+      {
+        "type": "text",
+        "id": "social_x",
+        "label": "X",
+        "placeholder": "https://x.com/"
+      },
+      {
+        "type": "text",
+        "id": "social_facebook",
+        "label": "Facebook",
+        "placeholder": "https://facebook.com/"
+      },
+      {
+        "type": "text",
+        "id": "social_linkedin",
+        "label": "LinkedIn",
+        "placeholder": "https://linkedin.com/in/"
+      },
+      {
+        "type": "text",
+        "id": "social_github",
+        "label": "GitHub",
+        "placeholder": "https://github.com/"
+      },
+      {
+        "type": "text",
+        "id": "social_portfolio",
+        "label": "Portfolio / website",
+        "placeholder": "https://"
+      },
+      {
+        "type": "text",
+        "id": "social_email",
+        "label": "Email",
+        "placeholder": "name@example.com"
+      }
+    ]
+  },
+  {
+    "name": "t:settings.favicon.name",
+    "settings": [
+      {
+        "type": "text",
+        "id": "logo_text",
+        "label": "Logo text",
+        "info": "Shown with the bolt badge when no logo image is uploaded. Leave empty to use the store name."
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "t:settings.favicon.image"
+      }
+    ]
+  }
+]

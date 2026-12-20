@@ -1,0 +1,56 @@
+{
+  "type": "header",
+  "name": "Header",
+  "sections": {
+    "announcement": {
+      "type": "announcement-bar",
+      "blocks": {
+        "msg1": {
+          "type": "message",
+          "settings": {
+            "text": "Drop 04 is live",
+            "link": ""
+          }
+        },
+        "msg2": {
+          "type": "message",
+          "settings": {
+            "text": "Free shipping on orders over $100",
+            "link": ""
+          }
+        },
+        "msg3": {
+          "type": "message",
+          "settings": {
+            "text": "30-day returns",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "msg1",
+        "msg2",
+        "msg3"
+      ],
+      "settings": {}
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "menu": "main-menu",
+        "menu_collections": [
+          "new-in",
+          "men",
+          "essentials",
+          "footwear",
+          "accessories",
+          "sale"
+        ]
+      }
+    }
+  },
+  "order": [
+    "announcement",
+    "header"
+  ]
+}

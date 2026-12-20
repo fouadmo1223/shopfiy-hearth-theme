@@ -1,0 +1,103 @@
+{%- liquid
+  assign s = section.settings
+-%}
+<section class="container-x pt-6 pb-[clamp(56px,8vw,96px)]" data-facets-section="{{ section.id }}">
+  <nav aria-label="{{ 'general.breadcrumb' | t }}" class="mb-5 text-sm text-muted">
+    <a href="{{ routes.root_url }}" class="hover:text-fg">{{ 'general.home' | t }}</a>
+    <span aria-hidden="true">/</span>
+    <span class="text-fg" aria-current="page">{{ 'search.title' | t }}</span>
+  </nav>
+
+  {%- if search.performed -%}
+    <h1 class="h-display text-[clamp(48px,8vw,112px)]">
+      {%- if search.results_count > 0 -%}
+        {{ 'search.results_for' | t }}<br><span class="text-accent">“{{ search.terms | escape }}”</span>
+      {%- else -%}
+        {{ 'search.nothing_for' | t }}<br>“{{ search.terms | escape }}”<span class="text-accent">.</span>
+      {%- endif -%}
+    </h1>
+  {%- else -%}
+    <h1 class="h-display text-[clamp(56px,11vw,160px)]">{{ 'search.title' | t }}<span class="text-accent">.</span></h1>
+  {%- endif -%}
+
+  <form action="{{ routes.search_url }}" method="get" role="search" class="mt-8 flex max-w-3xl gap-2.5">
+    <label for="SearchPage" class="sr-only">{{ 'general.search' | t }}</label>
+    <div class="flex h-14 flex-1 items-center gap-2.5 rounded-full bg-surface px-5">
+      {% render 'icon', name: 'search', class: 'size-5 text-muted' %}
+      <input id="SearchPage" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'general.search_placeholder' | t }}" class="min-w-0 flex-1 bg-transparent text-base focus:outline-none">
+    </div>
+    <input type="hidden" name="options[prefix]" value="last">
+    <button class="btn-accent min-h-14">{{ 'general.search' | t }}</button>
+  </form>
+
+  {%- if search.performed -%}
+    {%- if search.results_count > 0 -%}
+      {%- paginate search.results by s.per_page -%}
+        {%- capture grid -%}
+          <ul class="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-3" role="list">
+            {%- for item in search.results -%}
+              <li>
+                {%- if item.object_type == 'product' -%}
+                  {% render 'product-card', product: item %}
+                {%- else -%}
+                  <a href="{{ item.url }}" class="card flex h-full flex-col gap-3 p-3">
+                    <div class="relative aspect-[4/3] overflow-hidden rounded-[calc(var(--v-radius)*0.6)] bg-surface-2">
+                      {%- if item.image -%}{{ item.image | image_url: width: 600 | image_tag: loading: 'lazy', class: 'absolute inset-0 size-full object-cover' }}{%- endif -%}
+                    </div>
+                    <span class="eyebrow px-1.5 text-muted">{% if item.object_type == 'article' %}{{ 'search.article' | t }}{% else %}{{ 'search.page' | t }}{% endif %}</span>
+                    <span class="px-1.5 pb-2 text-lg font-bold">{{ item.title }}</span>
+                  </a>
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+          {%- if paginate.pages > 1 -%}
+            <nav aria-label="{{ 'general.pagination' | t }}" class="mt-12 flex flex-wrap justify-center gap-1.5">
+              {%- for part in paginate.parts -%}
+                {%- if part.is_link -%}
+                  <a href="{{ part.url }}" class="flex size-11 items-center justify-center rounded-full border border-line hover:border-fg" data-facet-link>{{ part.title }}</a>
+                {%- elsif part.title == paginate.current_page -%}
+                  <span class="flex size-11 items-center justify-center rounded-full bg-fg font-bold text-bg" aria-current="page">{{ part.title }}</span>
+                {%- else -%}
+                  <span class="flex size-11 items-center justify-center">{{ part.title }}</span>
+                {%- endif -%}
+              {%- endfor -%}
+            </nav>
+          {%- endif -%}
+        {%- endcapture -%}
+        {% render 'facets', results: search, section_id: section.id, grid: grid, terms: search.terms %}
+      {%- endpaginate -%}
+    {%- else -%}
+      <div class="mt-10">
+        <p class="text-lg text-muted">{{ 'search.no_results_help' | t }}</p>
+        {%- if s.menu != blank -%}
+          <div class="mt-5 flex flex-wrap gap-2">
+            {%- for link in s.menu.links -%}<a href="{{ link.url }}" class="chip">{{ link.title }}</a>{%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  {%- endif -%}
+
+  {%- if search.performed == false or search.results_count == 0 -%}
+    {%- if s.collection != blank -%}
+      <h2 class="mt-16 mb-6 text-2xl font-bold">{{ 'search.trending' | t }}</h2>
+      <ul class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4" role="list">
+        {%- for product in s.collection.products limit: 4 -%}<li>{% render 'product-card', product: product %}</li>{%- endfor -%}
+      </ul>
+    {%- endif -%}
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Search results",
+  "class": "v-main-search",
+  "settings": [
+    { "type": "range", "id": "per_page", "label": "Results per page", "min": 8, "max": 48, "step": 4, "default": 24 },
+    { "type": "link_list", "id": "menu", "label": "Popular searches menu", "info": "Shown when nothing is found." },
+    { "type": "collection", "id": "collection", "label": "Trending products", "info": "Shown when nothing is found." }
+  ],
+  "enabled_on": { "templates": ["search"] }
+}
+{% endschema %}

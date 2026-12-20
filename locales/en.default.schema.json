@@ -1,0 +1,56 @@
+{
+  "settings": {
+    "colors": {
+      "name": "Colors",
+      "background": "Background",
+      "text": "Text",
+      "accent": "Accent",
+      "on_accent": "Text on accent",
+      "surface": "Cards",
+      "border": "Borders",
+      "muted": "Muted text",
+      "sale": "Sale"
+    },
+    "typography": {
+      "name": "Typography",
+      "heading_font": "Heading font",
+      "heading_case": "Heading case",
+      "case_upper": "Uppercase",
+      "case_normal": "Normal",
+      "body_font": "Body font",
+      "arabic_info": "Arabic text uses a matching Arabic system font automatically."
+    },
+    "layout": {
+      "name": "Layout",
+      "page_width": "Page width",
+      "card_radius": "Card corner radius",
+      "button_radius": "Button corner radius",
+      "animations": "Enable scroll animations"
+    },
+    "products": {
+      "name": "Product cards",
+      "image_ratio": "Image ratio",
+      "portrait": "Portrait",
+      "square": "Square",
+      "tall": "Tall",
+      "second_image": "Show second image on hover",
+      "quick_add": "Show quick add button"
+    },
+    "cart": {
+      "name": "Cart",
+      "type": "Cart type",
+      "drawer": "Drawer",
+      "page": "Page",
+      "free_shipping": "Free shipping threshold",
+      "free_shipping_info": "In your store's main currency. Set 0 to hide the bar.",
+      "upsell": "Cart drawer suggestions"
+    },
+    "social": {
+      "name": "Social media"
+    },
+    "favicon": {
+      "name": "Favicon",
+      "image": "Favicon image"
+    }
+  }
+}

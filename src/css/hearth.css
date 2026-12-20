@@ -1,0 +1,136 @@
+/*
+ * Hearth extras: page transitions, entry curtain, cursor label, collage hover,
+ * hotspots, underline links. Appended to app.css by the build.
+ */
+
+/* Page transitions between pages (browsers that support cross-document view transitions) */
+@view-transition {
+  navigation: auto;
+}
+@keyframes h-page-out {
+  to { opacity: 0; transform: translateY(-18px); filter: blur(4px); }
+}
+@keyframes h-page-in {
+  from { opacity: 0; transform: translateY(26px); }
+}
+::view-transition-old(root) {
+  animation: h-page-out 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+::view-transition-new(root) {
+  animation: h-page-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+.v-header-section { view-transition-name: h-header; }
+::view-transition-group(h-header) { animation-duration: 0s; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
+
+/* Entry curtain (JS removes it; hidden when JS is off) */
+.h-curtain { display: none; }
+.js:not(.no-motion) .h-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  background: var(--v-fg);
+  color: var(--v-bg);
+}
+.h-curtain__mark {
+  font-family: var(--v-font-heading);
+  font-size: clamp(44px, 9vw, 120px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.h-curtain__bar {
+  width: min(220px, 40vw);
+  height: 1px;
+  background: currentColor;
+  transform-origin: left center;
+}
+[dir="rtl"] .h-curtain__bar { transform-origin: right center; }
+
+/* Scroll progress line */
+.h-progress {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  z-index: 120;
+  height: 2px;
+  background: var(--v-accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+}
+[dir="rtl"] .h-progress { transform-origin: right center; }
+
+/* Cursor label */
+.h-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 150;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: var(--v-fg);
+  color: var(--v-bg);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+  transform: translate3d(-100px, -100px, 0) scale(0);
+}
+@media (hover: hover) and (pointer: fine) {
+  .js:not(.no-motion) .h-cursor { display: flex; }
+}
+
+/* Collage: hovering one tile quiets the rest */
+.h-collage .h-tile { transition: opacity 0.5s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+@media (hover: hover) {
+  .h-collage:hover .h-tile:not(:hover) { opacity: 0.4; }
+  .h-collage .h-tile:hover { transform: scale(1.015); }
+}
+.h-tile img, .h-tile svg { transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
+.h-tile:hover img, .h-tile:hover svg { transform: scale(1.07); }
+
+/* Product card image swap and slow zoom */
+.h-zoom img { transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1); }
+.h-zoom:hover img { transform: scale(1.05); }
+
+/* Pulsing hotspot */
+@keyframes h-pulse {
+  from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--v-bg) 70%, transparent); }
+  to { box-shadow: 0 0 0 22px transparent; }
+}
+.h-hotspot { animation: h-pulse 2.2s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) { .h-hotspot { animation: none; } }
+
+/* Underline link that draws itself */
+.h-link {
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 100% 1px;
+  padding-bottom: 3px;
+  transition: background-size 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+[dir="rtl"] .h-link { background-position: 100% 100%; }
+.h-link:hover { background-size: 0% 1px; }
+
+/* Swatch preview */
+[data-swatch-scope] { --h-swatch: transparent; }
+.h-swatch-fill { background: var(--h-swatch); transition: background-color 0.5s ease; }
+[data-swatch][aria-current="true"] { outline: 2px solid var(--v-fg); outline-offset: 3px; }
+
+/* Slow drift for floating shapes */
+@keyframes h-drift {
+  50% { transform: translateY(-14px); }
+}
+.h-drift { animation: h-drift 9s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .h-drift { animation: none; } }
+
+::selection { background: var(--v-accent); color: var(--v-on-accent); }
