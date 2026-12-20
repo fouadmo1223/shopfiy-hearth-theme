@@ -14,55 +14,55 @@
         "type": "color",
         "id": "color_bg",
         "label": "t:settings.colors.background",
-        "default": "#F4EFE8"
+        "default": "#F3EDE4"
       },
       {
         "type": "color",
         "id": "color_fg",
         "label": "t:settings.colors.text",
-        "default": "#1B2432"
+        "default": "#241A1D"
       },
       {
         "type": "color",
         "id": "color_accent",
         "label": "t:settings.colors.accent",
-        "default": "#B5532D"
+        "default": "#6E1F2F"
       },
       {
         "type": "color",
         "id": "color_on_accent",
         "label": "t:settings.colors.on_accent",
-        "default": "#FFF8F0"
+        "default": "#F8EFE6"
       },
       {
         "type": "color",
         "id": "color_surface",
         "label": "t:settings.colors.surface",
-        "default": "#E9E1D5"
+        "default": "#E8DDCF"
       },
       {
         "type": "color",
         "id": "color_surface_2",
         "label": "t:settings.colors.surface_2",
-        "default": "#DDD2C2"
+        "default": "#DACCBA"
       },
       {
         "type": "color",
         "id": "color_line",
         "label": "t:settings.colors.border",
-        "default": "#D0C5B4"
+        "default": "#CBBBA8"
       },
       {
         "type": "color",
         "id": "color_muted",
         "label": "t:settings.colors.muted",
-        "default": "#5B6270"
+        "default": "#6B5B5C"
       },
       {
         "type": "color",
         "id": "color_sale",
         "label": "t:settings.colors.sale",
-        "default": "#A3341F"
+        "default": "#B4501F"
       }
     ]
   },
@@ -290,7 +290,7 @@
         "type": "text",
         "id": "logo_text",
         "label": "Logo text",
-        "info": "Shown with the bolt badge when no logo image is uploaded. Leave empty to use the store name."
+        "info": "Shown with the arch mark when no logo image is uploaded. Leave empty to use the store name."
       },
       {
         "type": "image_picker",

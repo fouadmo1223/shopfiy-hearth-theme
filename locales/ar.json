@@ -32,7 +32,8 @@
       "seconds": "ثانية"
     },
     "verified_buyer": "مشترٍ موثّق",
-    "view": "عرض"
+    "view": "عرض",
+    "back_to_top": "العودة للأعلى"
   },
   "products": {
     "add_to_cart": "أضف إلى السلة",

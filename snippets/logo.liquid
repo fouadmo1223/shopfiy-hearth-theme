@@ -1,11 +1,12 @@
 {% doc %}
-  Text logo used when no logo image is uploaded: a lime bolt badge plus the store name.
+  Text logo used when no logo image is uploaded: an arch-and-ember mark plus a serif wordmark.
   Scales with the parent's font size.
 {% enddoc %}
 {%- assign logo_name = settings.logo_text | default: shop.name -%}
-<span class="group/logo inline-flex items-center gap-[0.32em]">
-  <span class="flex size-[1.12em] shrink-0 -rotate-6 items-center justify-center rounded-[0.26em] bg-accent text-black transition-transform duration-500 group-hover/logo:rotate-6" aria-hidden="true">
-    <svg viewBox="0 0 24 24" class="size-[0.7em]" fill="currentColor"><path d="M13.5 2 4.5 13.5h6.5L9.5 22l10-12.5H13L13.5 2z"/></svg>
-  </span>
-  <span>{{ logo_name }}<span class="text-accent">/</span></span>
+<span class="group/logo inline-flex items-center gap-[0.4em]">
+  <svg viewBox="0 0 40 40" class="size-[1.25em] shrink-0 overflow-visible" aria-hidden="true" fill="none">
+    <path class="origin-bottom transition-transform duration-500 group-hover/logo:-translate-y-[1.5px]" d="M7 35V19a13 13 0 0 1 26 0v16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    <path class="origin-bottom text-accent transition-transform duration-500 group-hover/logo:scale-110" d="M20 32c-4 0-6.4-2.6-6.4-5.9 0-4 3.9-5.6 4.7-10 .4-2 2.7 2.5 4.1 4.3 1.1 1.4 2 2.9 2 5C24.4 29.1 22.5 32 20 32z" fill="currentColor"/>
+  </svg>
+  <span class="font-heading tracking-[0.01em] lowercase">{{ logo_name }}</span>
 </span>
