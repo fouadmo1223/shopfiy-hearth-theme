@@ -1,0 +1,63 @@
+{%- liquid
+  assign s = section.settings
+  assign keys = 'image_1,image_2,image_3' | split: ','
+-%}
+<section class="container-x pt-[clamp(24px,5vw,64px)] pb-[clamp(40px,6vw,88px)]" data-parallax-scope="exit">
+  <div class="mb-6 flex flex-wrap items-center justify-between gap-3 text-[13px] uppercase tracking-[0.18em] text-muted">
+    <span data-reveal="fade">{{ s.eyebrow }}</span>
+    <span data-reveal="fade">{{ s.eyebrow_2 }}</span>
+  </div>
+
+  <h1 class="font-heading text-[clamp(52px,12.5vw,190px)] leading-[0.92] tracking-[-0.03em]" data-split>{{ s.heading }}</h1>
+
+  <div class="mt-[clamp(28px,4vw,56px)] grid gap-4 md:grid-cols-12 md:items-end">
+    <div class="md:col-span-4 md:pb-2">
+      <p class="max-w-[38ch] text-[17px] leading-relaxed text-muted" data-reveal>{{ s.text }}</p>
+      <div class="mt-7 flex flex-wrap items-center gap-5" data-reveal>
+        {%- if s.button_1 != blank -%}<a href="{{ s.link_1 | default: routes.all_products_collection_url }}" class="btn-primary" data-magnetic>{{ s.button_1 }}</a>{%- endif -%}
+        {%- if s.button_2 != blank -%}<a href="{{ s.link_2 | default: '#' }}" class="h-link text-[15px] font-medium">{{ s.button_2 }}</a>{%- endif -%}
+      </div>
+    </div>
+
+    <div class="grid grid-cols-12 gap-3 md:col-span-8">
+      {%- for key in keys -%}
+        {%- assign img = s[key] -%}
+        {%- case forloop.index -%}
+          {%- when 1 -%}{%- assign cls = 'col-span-7 aspect-[4/5]' -%}
+          {%- when 2 -%}{%- assign cls = 'col-span-5 aspect-[4/5] mt-[12%]' -%}
+          {%- when 3 -%}{%- assign cls = 'col-span-12 aspect-[21/8] hidden sm:block' -%}
+        {%- endcase -%}
+        <div class="relative overflow-hidden rounded-card bg-surface {{ cls }}" data-shutter data-shutter-delay="{{ forloop.index0 | times: 0.18 }}" data-cursor="{{ 'general.view' | t }}">
+          <div class="absolute -inset-y-[8%] inset-x-0" data-parallax="{{ forloop.index | times: 0.06 }}">
+            {%- if img != blank -%}
+              {{ img | image_url: width: 1600 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 990px) 40vw, 90vw', widths: '600, 900, 1200, 1600', class: 'size-full object-cover' }}
+            {%- else -%}
+              {%- capture ph -%}lifestyle-{{ forloop.index }}{%- endcapture -%}
+              {{ ph | placeholder_svg_tag: 'size-full fill-muted/20' }}
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hearth hero",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Top left text", "default": "Furniture for slower living" },
+    { "type": "text", "id": "eyebrow_2", "label": "Top right text", "default": "Free delivery over $500" },
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Rooms you'll never want to leave." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Solid oak, honest fabrics and quiet shapes, made to be used every day for the next twenty years." },
+    { "type": "text", "id": "button_1", "label": "Button label", "default": "Shop the collection" },
+    { "type": "url", "id": "link_1", "label": "Button link" },
+    { "type": "text", "id": "button_2", "label": "Link label", "default": "Book a design call" },
+    { "type": "url", "id": "link_2", "label": "Link" },
+    { "type": "image_picker", "id": "image_1", "label": "Image 1 (tall)" },
+    { "type": "image_picker", "id": "image_2", "label": "Image 2 (tall)" },
+    { "type": "image_picker", "id": "image_3", "label": "Image 3 (wide)" }
+  ],
+  "presets": [{ "name": "Hearth hero" }]
+}
+{% endschema %}

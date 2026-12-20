@@ -31,7 +31,8 @@
       "minutes": "دقيقة",
       "seconds": "ثانية"
     },
-    "verified_buyer": "مشترٍ موثّق"
+    "verified_buyer": "مشترٍ موثّق",
+    "view": "عرض"
   },
   "products": {
     "add_to_cart": "أضف إلى السلة",

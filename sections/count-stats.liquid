@@ -1,0 +1,36 @@
+{%- assign s = section.settings -%}
+<section class="container-x section-y">
+  {%- if s.heading != blank -%}<h2 class="h-section mb-10 max-w-[18ch]" data-split>{{ s.heading }}</h2>{%- endif -%}
+  <ul class="grid border-t border-line sm:grid-cols-3" role="list" data-lines>
+    {%- for block in section.blocks -%}
+      <li class="border-b border-line py-8 sm:border-b-0 sm:py-10 sm:pe-8" {{ block.shopify_attributes }}>
+        <p class="font-heading text-[clamp(64px,10vw,150px)] leading-none tracking-[-0.03em]">
+          <span data-count="{{ block.settings.value }}" data-count-suffix="{{ block.settings.suffix | escape }}">{{ block.settings.value }}{{ block.settings.suffix }}</span>
+        </p>
+        <p class="mt-3 max-w-[26ch] text-[15px] text-muted">{{ block.settings.label }}</p>
+      </li>
+    {%- endfor -%}
+  </ul>
+</section>
+
+{% schema %}
+{
+  "name": "Count-up stats",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Made to be kept, not replaced." }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat",
+      "settings": [
+        { "type": "number", "id": "value", "label": "Number", "default": 10 },
+        { "type": "text", "id": "suffix", "label": "After the number", "default": " yr" },
+        { "type": "text", "id": "label", "label": "Label", "default": "Warranty on every frame" }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [{ "name": "Count-up stats", "blocks": [{ "type": "stat" }, { "type": "stat" }, { "type": "stat" }] }]
+}
+{% endschema %}

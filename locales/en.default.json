@@ -31,7 +31,8 @@
       "minutes": "Min",
       "seconds": "Sec"
     },
-    "verified_buyer": "Verified buyer"
+    "verified_buyer": "Verified buyer",
+    "view": "View"
   },
   "products": {
     "add_to_cart": "Add to cart",
