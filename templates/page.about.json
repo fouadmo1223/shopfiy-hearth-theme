@@ -4,37 +4,34 @@
       "type": "about-hero",
       "settings": {
         "eyebrow": "Our story",
-        "heading": "Made for <em>people</em> who keep <strong>moving</strong>",
-        "text": "<p>Volt started with one jacket and a simple idea: everyday streetwear that holds up to real city life. Small drops, honest materials, fits you reach for first.</p>",
-        "button": "Shop the drop",
-        "link": "shopify://collections/new-in",
-        "image_1": "shopify://shop_images/man-dressed-in-monochrome-by-white-wall.jpg",
-        "caption": "Drop 04 — Monochrome",
-        "image_2": "shopify://shop_images/mens-fashion-stonewash-jeans-and-boots.jpg",
-        "image_3": "shopify://shop_images/tying-up-boot-laces.jpg",
-        "badge": "Volt Studio",
-        "badge_center": "EST. 21"
+        "heading": "Made for <em>homes</em> that are <strong>lived in</strong>",
+        "text": "<p>Hearth started with one oak table and a promise to build furniture that lasts. We still work in small batches and repair what we sell.</p>",
+        "button": "Shop the collection",
+        "link": "shopify://collections/all",
+        "caption": "The workshop",
+        "badge": "Hearth Studio",
+        "badge_center": "EST. 14"
       },
       "blocks": {
         "s1": {
           "type": "stat",
           "settings": {
-            "value": "10K+",
-            "label": "Orders shipped"
+            "value": "40K+",
+            "label": "Homes furnished"
           }
         },
         "s2": {
           "type": "stat",
           "settings": {
-            "value": "04",
-            "label": "Drops so far"
+            "value": "12",
+            "label": "Makers"
           }
         },
         "s3": {
           "type": "stat",
           "settings": {
-            "value": "4.9",
-            "label": "Average rating"
+            "value": "10",
+            "label": "Year warranty"
           }
         }
       },
@@ -48,7 +45,7 @@
       "type": "rich-text",
       "settings": {
         "eyebrow": "Why we exist",
-        "text": "<p>We make clothes for the commute, the late nights and everything between — <strong>built to last</strong>, made in small runs, and never just for one season.</p>"
+        "text": "<p>We think furniture should get better with use. So we choose solid timber, honest fabrics and simple shapes, and we make every piece to be kept for decades.</p>"
       }
     },
     "timeline": {
@@ -60,33 +57,33 @@
         "b1": {
           "type": "step",
           "settings": {
-            "title": "First jacket",
-            "year": "2021",
-            "text": "<p>One denim jacket, sewn in a small Cairo workshop.</p>"
+            "title": "First table",
+            "year": "2014",
+            "text": "<p>One oak dining table, built in a small workshop.</p>"
           }
         },
         "b2": {
           "type": "step",
           "settings": {
-            "title": "First drop",
-            "year": "2022",
-            "text": "<p>Nine pieces, sold out in a weekend.</p>"
+            "title": "First sofa",
+            "year": "2017",
+            "text": "<p>The Dune sofa sold out in a weekend.</p>"
           }
         },
         "b3": {
           "type": "step",
           "settings": {
-            "title": "Going online",
-            "year": "2024",
-            "text": "<p>Shipping across Egypt with free returns.</p>"
+            "title": "Own showroom",
+            "year": "2020",
+            "text": "<p>We opened a space to touch and test every piece.</p>"
           }
         },
         "b4": {
           "type": "step",
           "settings": {
-            "title": "Drop 04",
-            "year": "2026",
-            "text": "<p>Our biggest collection yet, live now.</p>"
+            "title": "40,000 homes",
+            "year": "2024",
+            "text": "<p>Still made in small batches, still repaired for life.</p>"
           }
         }
       },
@@ -108,31 +105,31 @@
           "settings": {
             "icon": "shield",
             "title": "Built to last",
-            "text": "<p>Made to be worn for years.</p>"
+            "text": "<p>Joints, finishes and fabrics chosen for decades of use.</p>"
           }
         },
         "b2": {
           "type": "card",
           "settings": {
             "icon": "leaf",
-            "title": "Small runs",
-            "text": "<p>No overstock, no waste.</p>"
+            "title": "Small batches",
+            "text": "<p>We make what is ordered, so nothing is wasted.</p>"
           }
         },
         "b3": {
           "type": "card",
           "settings": {
             "icon": "bolt",
-            "title": "Tested in the city",
-            "text": "<p>Every piece is ridden in first.</p>"
+            "title": "Repair for life",
+            "text": "<p>Scratch, wobble or stain: we fix it.</p>"
           }
         },
         "b4": {
           "type": "card",
           "settings": {
             "icon": "chat",
-            "title": "Open about it",
-            "text": "<p>We tell you where things are made.</p>",
+            "title": "Honest materials",
+            "text": "<p>Solid wood and natural fibres, nothing disguised.</p>",
             "highlight": true
           }
         }
@@ -148,18 +145,17 @@
       "type": "brand-story",
       "settings": {
         "eyebrow": "How it's made",
-        "heading": "From sketch\nto street",
+        "heading": "From timber\nto your living room",
         "button": "",
-        "image": "shopify://shop_images/casual-urban-menswear.jpg",
-        "text": "<p>Every piece starts as a sketch, gets tested on the street for weeks, and only ships when it's right.</p>"
+        "text": "<p>Every piece starts as a plank of kiln-dried oak or beech. It is cut, joined by hand, sanded three times, finished with hard-wax oil and checked before it leaves the workshop.</p>"
       }
     },
     "connect": {
       "type": "social-connect",
       "settings": {
-        "eyebrow": "Say hi",
-        "heading": "Let's <strong>connect</strong>",
-        "text": "<p>Follow along, see the work behind the store, or just say hello.</p>",
+        "eyebrow": "Say hello",
+        "heading": "Come and <strong>visit</strong>",
+        "text": "<p>See the pieces in person, pick fabrics and talk to a designer.</p>",
         "button": "Contact us",
         "link": "shopify://pages/contact"
       }
@@ -168,8 +164,8 @@
       "type": "cta-banner",
       "settings": {
         "eyebrow": "",
-        "heading": "Join the crew.",
-        "text": "Get early access to every drop.",
+        "heading": "Find your next favourite piece.",
+        "text": "Free delivery on orders over $500.",
         "button": "Shop now",
         "link": "shopify://collections/all"
       }
