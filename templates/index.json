@@ -416,24 +416,24 @@
         "b1": {
           "type": "hotspot",
           "settings": {
-            "top": "34",
-            "left": "28",
+            "top": 34,
+            "left": 28,
             "product": "dune-sofa"
           }
         },
         "b2": {
           "type": "hotspot",
           "settings": {
-            "top": "58",
-            "left": "62",
+            "top": 58,
+            "left": 62,
             "product": "round-coffee-table"
           }
         },
         "b3": {
           "type": "hotspot",
           "settings": {
-            "top": "78",
-            "left": "40",
+            "top": 78,
+            "left": 40,
             "product": "ember-floor-lamp"
           }
         }
