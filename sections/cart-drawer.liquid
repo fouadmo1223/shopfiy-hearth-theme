@@ -3,9 +3,9 @@
 {%- endcomment -%}
 <div id="CartDrawer" class="fixed inset-0 z-[85]" data-drawer data-cart-drawer role="dialog" aria-modal="true" aria-label="{{ 'cart.title' | t }}">
   <div class="absolute inset-0 bg-black/60" data-drawer-close></div>
-  <div class="absolute inset-y-0 end-0 flex w-[min(100vw,460px)] flex-col bg-[#121214]" data-drawer-panel data-drawer-side="end">
-    <div class="flex items-center justify-between border-b border-surface-2 px-6 py-5">
-      <h2 class="text-2xl font-black uppercase">{{ 'cart.title' | t }} ({{ cart.item_count }})</h2>
+  <div class="absolute inset-y-0 end-0 flex w-[min(100vw,460px)] flex-col bg-bg text-fg shadow-[-30px_0_60px_-30px_rgb(0_0_0/0.35)]" data-drawer-panel data-drawer-side="end">
+    <div class="flex items-center justify-between border-b border-line px-6 py-5">
+      <h2 class="font-heading text-2xl font-light tracking-tight">{{ 'cart.title' | t }} ({{ cart.item_count }})</h2>
       <button type="button" class="icon-btn" data-drawer-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
     </div>
     {%- if cart.item_count > 0 -%}
@@ -38,7 +38,7 @@
           </div>
         {%- endif -%}
       </div>
-      <form action="{{ routes.cart_url }}" method="post" class="flex flex-col gap-3 border-t border-surface-2 p-6">
+      <form action="{{ routes.cart_url }}" method="post" class="flex flex-col gap-3 border-t border-line p-6">
         <div class="flex justify-between text-lg font-bold"><span>{{ 'cart.subtotal' | t }}</span><span>{{ cart.total_price | money }}</span></div>
         <p class="text-sm text-muted">{{ 'cart.taxes_note' | t }}</p>
         <button type="submit" name="checkout" class="btn-accent min-h-14 w-full">{{ 'cart.checkout' | t }}</button>
