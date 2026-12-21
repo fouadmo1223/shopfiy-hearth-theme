@@ -4,7 +4,7 @@
       <div class="lg:col-span-6">
         <div class="sticky top-[110px]">
           <p class="d1-lab mb-6">{{ section.settings.label }}</p>
-          <div class="d1-img d1-fig d1-marks aspect-[4/5] text-white" data-d1-fig>
+          <div class="d1-img d1-fig d1-marks aspect-[4/5] max-h-[calc(100svh-150px)] w-full text-white" data-d1-fig>
             {%- for block in section.blocks -%}
               <div class="d1-f">{% render 'd-img', image: block.settings.image, cls: 'size-full object-cover', width: 1400, sizes: '50vw', n: forloop.index %}</div>
             {%- endfor -%}

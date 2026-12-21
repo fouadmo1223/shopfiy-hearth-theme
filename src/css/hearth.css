@@ -164,3 +164,6 @@ footer .font-heading { letter-spacing: -0.02em; }
 [data-d1-drag] img, [data-d2-drag] img, [data-d3-drag] img, [data-d4-drag] img, [data-d5-drag] img { -webkit-user-drag: none; user-drag: none; pointer-events: none; }
 [data-d1-drag] a, [data-d2-drag] a, [data-d3-drag] a, [data-d4-drag] a, [data-d5-drag] a { -webkit-user-drag: none; }
 [data-d1-drag].is-drag, [data-d2-drag].is-drag, [data-d3-drag].is-drag, [data-d4-drag].is-drag, [data-d5-drag].is-drag { scroll-snap-type: none; scroll-behavior: auto; }
+
+/* images told to fill their box must fill it, whatever the global img reset says */
+img.size-full, .d1-strips img { width: 100%; height: 100%; object-fit: cover; }

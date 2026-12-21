@@ -187,7 +187,7 @@ function initStack(scope) {
       const start = i / n;
       const target = 1 - (n - 1 - i) * 0.045;
       const stop = scroll(
-        animate(card, { scale: [1, 1, target], filter: ['brightness(1)', 'brightness(1)', 'brightness(0.45)'] }, { times: [0, start + 0.5 / n, 1], ease: 'linear' }),
+        animate(card, { scale: [1, 1, target], filter: ['brightness(1)', 'brightness(1)', 'brightness(0.8)'] }, { times: [0, start + 0.5 / n, 1], ease: 'linear' }),
         { target: stack, offset: ['start start', 'end end'] }
       );
       track(scope, stop);

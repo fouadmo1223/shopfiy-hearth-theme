@@ -1,16 +1,18 @@
 <section class="d1 !px-0" id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
-  <div class="container-x mb-10 flex items-end justify-between gap-6"><h2 class="d1-h d1-hm" data-d1-fade>{{ section.settings.heading }}</h2><p class="d1-lab">{{ section.settings.hint }}</p></div>
-  <div>
-    <div class="d1-rail" data-d1-drag data-cursor="{{ section.settings.cursor }}" style="--rail-pad: max(24px, calc((100vw - var(--v-page-width, 1400px)) / 2 + 24px))">
-      {%- for block in section.blocks -%}
-        {%- assign h = forloop.index | modulo: 3 -%}
-        <figure class="{% if h == 0 %}w-[min(78vw,520px)]{% elsif h == 1 %}w-[min(70vw,420px)] mt-16{% else %}w-[min(84vw,640px)]{% endif %}" {{ block.shopify_attributes }}>
-          <div class="d1-img {% if h == 0 %}aspect-[4/5]{% elsif h == 1 %}aspect-[3/4]{% else %}aspect-[4/3]{% endif %}">{% render 'd-img', image: block.settings.image, cls: 'size-full object-cover', width: 1200, sizes: '60vw', n: forloop.index %}</div>
-          <figcaption class="d1-cap mt-3 flex justify-between"><span class="d1-idx">{{ forloop.index | prepend: '0' }}</span><span>{{ block.settings.caption }}</span></figcaption>
-        </figure>
-      {%- endfor -%}
+  <div data-hscroll class="relative">
+    <div class="lg:sticky lg:top-0 lg:flex lg:h-[100svh] lg:flex-col lg:justify-center lg:overflow-hidden">
+      <div class="container-x mb-8 flex items-end justify-between gap-6"><h2 class="d1-h d1-hm" data-d1-fade>{{ section.settings.heading }}</h2><p class="d1-lab">{{ section.settings.hint }}</p></div>
+      <div class="flex gap-6 px-6 max-lg:overflow-x-auto lg:px-[max(24px,calc((100vw-var(--v-page-width,1400px))/2+24px))]" data-hscroll-track>
+        {%- for block in section.blocks -%}
+          {%- assign h = forloop.index | modulo: 3 -%}
+          <figure class="m-0 shrink-0 {% if h == 0 %}w-[min(78vw,400px)]{% elsif h == 1 %}w-[min(70vw,340px)] lg:mt-12{% else %}w-[min(84vw,520px)]{% endif %}" {{ block.shopify_attributes }}>
+            <div class="d1-img {% if h == 0 %}aspect-[4/5]{% elsif h == 1 %}aspect-[3/4]{% else %}aspect-[4/3]{% endif %}">{% render 'd-img', image: block.settings.image, cls: 'size-full object-cover', width: 1200, sizes: '40vw', n: forloop.index %}</div>
+            <figcaption class="d1-cap mt-3 flex justify-between"><span class="d1-idx">{{ forloop.index | prepend: '0' }}</span><span>{{ block.settings.caption }}</span></figcaption>
+          </figure>
+        {%- endfor -%}
+      </div>
+      <div class="container-x mt-8"><div class="d1-prog"><i data-hscroll-progress></i></div></div>
     </div>
-    <div class="container-x mt-8"><div class="d1-prog" data-d1-prog><i></i></div></div>
   </div>
 </section>
 {% schema %}
@@ -27,7 +29,7 @@
       "type": "text",
       "id": "hint",
       "label": "Hint",
-      "default": "Drag to explore"
+      "default": "Scroll to explore"
     },
     {
       "type": "text",
