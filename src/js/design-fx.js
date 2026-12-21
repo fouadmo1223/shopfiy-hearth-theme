@@ -15,6 +15,8 @@
  *   data-d1-quotes      Quote slider with prev/next.
  */
 import { animate, scroll, inView, stagger } from 'motion';
+import Swiper from 'swiper';
+import { FreeMode } from 'swiper/modules';
 
 const root = document.documentElement;
 const EASE = [0.22, 1, 0.36, 1];
@@ -295,8 +297,17 @@ function write(scope) {
   });
 }
 
+/* data-d1-swiper: touch-friendly slider for the phone version of the horizontal galleries */
+function swipers(scope) {
+  all(scope, '[data-d1-swiper]').forEach((el) => {
+    const sw = new Swiper(el, { modules: [FreeMode], slidesPerView: 'auto', spaceBetween: 16, freeMode: { enabled: true, momentumRatio: 0.7 }, grabCursor: true, resistanceRatio: 0.6, touchStartPreventDefault: false });
+    keep(scope, () => sw.destroy(true, true));
+  });
+}
+
 export function initDesignFx(scope = document) {
   stagger2(scope);
+  swipers(scope);
   write(scope);
   seq(scope);
   d1(scope);
