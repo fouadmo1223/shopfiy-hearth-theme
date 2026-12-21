@@ -266,8 +266,26 @@ function stagger2(scope) {
   });
 }
 
+/* data-seq on a grid: column by column, each draws its line, then the number, title and text */
+function seq(scope) {
+  all(scope, '[data-seq]').forEach((box) => {
+    if (motionOff()) return;
+    const cols = [...box.children];
+    const parts = cols.map((col) => ({ rule: col.querySelector('[data-seq-rule]'), rest: [...col.children].filter((c) => !c.hasAttribute('data-seq-rule')) }));
+    parts.forEach((p) => { if (p.rule) p.rule.style.transform = 'scaleX(0)'; p.rest.forEach((el) => { el.style.opacity = 0; }); });
+    keep(scope, inView(box, () => {
+      parts.forEach((p, i) => {
+        const t = i * 0.7;
+        if (p.rule) animate(p.rule, { transform: ['scaleX(0)', 'scaleX(1)'] }, { duration: 0.9, delay: t, ease: EASE });
+        p.rest.forEach((el, j) => animate(el, { opacity: [0, 1], transform: ['translateY(18px)', 'translateY(0)'] }, { duration: 0.8, delay: t + 0.55 + j * 0.14, ease: EASE }));
+      });
+    }, { amount: 0.3 }));
+  });
+}
+
 export function initDesignFx(scope = document) {
   stagger2(scope);
+  seq(scope);
   d1(scope);
   ['d2', 'd3', 'd4', 'd5'].forEach((p) => gen(scope, p));
 }

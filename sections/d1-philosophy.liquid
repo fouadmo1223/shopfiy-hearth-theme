@@ -9,10 +9,10 @@
         </p>
       </div>
     </div>
-    <div class="mt-20 grid gap-0 md:grid-cols-3">
+    <div class="mt-20 grid gap-0 md:grid-cols-3" data-seq>
       {%- for block in section.blocks -%}
         <div class="pe-8 pt-6" {{ block.shopify_attributes }}>
-          <span class="d1-rule mb-6" data-d1-rule></span>
+          <span class="d1-rule mb-6" data-seq-rule></span>
           <span class="d1-lab d1-idx">{{ forloop.index | prepend: '0' }}</span>
           <h3 class="mt-4 text-[22px] font-light">{{ block.settings.title }}</h3>
           <p class="mt-3 max-w-xs text-[14px] leading-[1.8] text-muted">{{ block.settings.text }}</p>
