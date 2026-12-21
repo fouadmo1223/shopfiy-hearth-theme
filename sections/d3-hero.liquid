@@ -1,10 +1,21 @@
 <section class="d3 !pt-0 !pb-0" id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
-  <div class="container-x relative pt-8 md:pt-12">
-    <div class="d3-lab mb-4 flex justify-between"><span>{{ section.settings.label_a }}</span><span>{{ section.settings.label_b }}</span></div>
-    <h1 class="d3-h d3-hxl relative z-[2] mix-blend-multiply" data-d3-mask>{%- assign lines = section.settings.heading | newline_to_br | split: '<br />' -%}{%- for l in lines -%}<span class="d3-mask"><span class="d3-m {% cycle '', 'ps-[8vw]', 'd3-out' %}">{{ l | strip }}</span></span>{%- endfor -%}</h1>
-    <div class="relative -mt-[6vw] grid items-end gap-6 md:grid-cols-12">
-      <div class="d3-img d3-bd md:col-span-7" style="aspect-ratio: 16 / 10" data-d3-wipe>{% render 'd-img', image: section.settings.image, collection: section.settings.collection, cls: 'size-full object-cover', eager: true, width: 2000, sizes: '(min-width:768px) 60vw, 100vw', n: 1 %}</div>
-      <div class="relative md:col-span-5"><span class="d3-sticker d3-spin absolute -top-24 end-4 hidden md:grid">{{ section.settings.sticker }}</span><p class="max-w-sm text-[15px] leading-[1.6]">{{ section.settings.text }}</p><a href="{{ section.settings.button_link }}" class="d3-btn mt-6" data-magnetic>{{ section.settings.button_label }} →</a></div>
+  <div class="container-x relative pb-12 pt-8 md:pb-20 md:pt-12">
+    <div class="d3-lab flex items-center justify-between gap-6 border-b-2 border-fg pb-4" data-stagger="0.1"><span>{{ section.settings.label_a }}</span><span class="hidden h-[2px] flex-1 bg-fg/20 md:block"></span><span>{{ section.settings.label_b }}</span></div>
+    <div class="grid items-start gap-x-8 gap-y-10 pt-8 lg:grid-cols-12 lg:pt-12">
+      <div class="relative z-[2] lg:col-span-8 lg:row-start-1">
+        <h1 class="d3-h d3-hero-h" data-d3-mask>{%- assign lines = section.settings.heading | newline_to_br | split: '<br />' -%}{%- for l in lines -%}<span class="d3-mask"><span class="d3-m {% cycle '', 'lg:ps-[9vw]', 'd3-out lg:ps-[3vw]' %}">{{ l | strip }}</span></span>{%- endfor -%}</h1>
+      </div>
+      <div class="relative lg:col-span-4 lg:col-start-9 lg:row-start-1 lg:mt-6">
+        <div class="d3-hero-fig relative">
+          <div class="d3-img d3-bd d3-hero-img" style="aspect-ratio: 4 / 5" data-d3-wipe>{% render 'd-img', image: section.settings.image, collection: section.settings.collection, cls: 'absolute inset-0 size-full object-cover', eager: true, width: 1400, sizes: '(min-width:1024px) 34vw, 100vw', n: 1 %}</div>
+          <span class="d3-lab absolute -bottom-3 start-4 border-2 border-fg bg-bg px-2 py-1">FIG. 01</span>
+          <span class="d3-sticker d3-spin absolute -start-8 -top-8 hidden md:grid lg:-start-14">{{ section.settings.sticker }}</span>
+        </div>
+      </div>
+      <div class="flex flex-col gap-7 lg:col-span-6 lg:row-start-2 lg:-mt-10" data-stagger="0.12">
+        <p class="max-w-md text-[16px] leading-[1.65]">{{ section.settings.text }}</p>
+        <div class="flex flex-wrap items-center gap-6"><a href="{{ section.settings.button_link | default: routes.all_products_collection_url }}" class="d3-btn" data-magnetic>{{ section.settings.button_label }} →</a><span class="d3-lab d3-scrollcue inline-flex items-center gap-3"><i class="d3-scrollcue__i" aria-hidden="true"></i>Scroll</span></div>
+      </div>
     </div>
   </div>
 </section>
