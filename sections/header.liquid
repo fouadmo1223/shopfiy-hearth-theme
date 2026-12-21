@@ -21,7 +21,7 @@
         </span>
       </button>
       <nav aria-label="{{ 'general.main_menu' | t }}" class="hidden xl:block"><ul class="flex items-center gap-8" role="list">
-        {%- for link in menu.links limit: 4 -%}<li><a href="{{ link.url }}" class="d1-lab !text-current relative py-2 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-500 hover:after:scale-x-100 {% if link.active %}after:scale-x-100{% endif %}">{{ link.title }}</a></li>{%- endfor -%}
+        {%- for link in menu.links limit: 4 -%}<li class="flex items-center"><a href="{{ link.url }}" class="d1-lab !text-current relative block py-2 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-500 hover:after:scale-x-100 {% if link.active %}after:scale-x-100{% endif %}">{{ link.title }}</a></li>{%- endfor -%}
       </ul></nav>
     </div>
     <a href="{{ routes.root_url }}" class="block" aria-label="{{ shop.name | escape }}">{% render 'logo-img', tone: 'dark', cls: 'max-h-9' %}</a>
