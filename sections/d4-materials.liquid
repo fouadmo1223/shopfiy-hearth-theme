@@ -1,0 +1,106 @@
+<section class="d4 " id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="container-x"><header class="mb-12 flex flex-wrap items-end justify-between gap-6"><h2 class="d4-h d4-hl max-w-[14ch]">{{ section.settings.heading }}</h2><p class="max-w-sm text-muted">{{ section.settings.text }}</p></header><div class="flex h-[460px] gap-3 max-md:h-auto max-md:flex-col">{%- for block in section.blocks -%}<div class="d4-img group relative flex-1 transition-[flex] duration-[900ms] ease-out hover:flex-[2.6] max-md:h-[160px] max-md:hover:h-[260px]" tabindex="0" {{ block.shopify_attributes }}>{%- assign nn = forloop.index | plus: 16 -%}{% render 'd-img', image: block.settings.image, cls: 'size-full object-cover', width: 900, sizes: '30vw', n: nn %}<div class="absolute inset-x-4 bottom-4 rounded-3xl bg-bg/90 p-4 backdrop-blur"><h3 class="d4-h text-xl">{{ block.settings.name }}</h3><p class="mt-1 max-h-0 overflow-hidden text-[14px] text-muted opacity-0 transition-all duration-700 group-hover:max-h-24 group-hover:opacity-100 group-focus:max-h-24 group-focus:opacity-100">{{ block.settings.text }}</p></div></div>{%- endfor -%}</div></div>
+</section>
+{% schema %}
+{
+  "name": "D4 Material cards",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Materials you can feel"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Hover to see what each one is like to live with."
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "material",
+      "name": "Material",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Oak"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Hard-wearing, with a grain that deepens over time."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 5,
+  "presets": [
+    {
+      "name": "D4 Material cards",
+      "blocks": [
+        {
+          "type": "material"
+        },
+        {
+          "type": "material",
+          "settings": {
+            "name": "Linen"
+          }
+        },
+        {
+          "type": "material",
+          "settings": {
+            "name": "Ceramic"
+          }
+        },
+        {
+          "type": "material",
+          "settings": {
+            "name": "Plaster"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

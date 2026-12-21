@@ -1,0 +1,96 @@
+<section class="d4 " id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="container-x"><header class="mb-14 text-center"><h2 class="d4-h d4-hl" data-d4-rise>{{ section.settings.heading }}</h2></header><div class="relative grid gap-8 md:grid-cols-3"><svg class="absolute inset-x-[16%] top-[70px] hidden h-6 w-[68%] text-accent/50 md:block" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 Q50 0 100 10 T200 10 T300 10 T400 10" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 8"/></svg>{%- for block in section.blocks -%}<div class="relative text-center" data-d4-rise="{{ forloop.index0 | times: 0.15 }}" {{ block.shopify_attributes }}><div class="d4-img d4-blob mx-auto size-[140px] border-8 border-bg">{%- assign nn = forloop.index | plus: 4 -%}{% render 'd-img', image: block.settings.image, cls: 'size-full object-cover', width: 400, sizes: '140px', n: nn %}</div><span class="d4-chip -mt-4 bg-accent text-on-accent relative">{{ forloop.index }}</span><h3 class="d4-h mt-4 text-[26px]">{{ block.settings.title }}</h3><p class="mx-auto mt-2 max-w-[28ch] text-[15px] leading-[1.7] text-muted">{{ block.settings.text }}</p></div>{%- endfor -%}</div></div>
+</section>
+{% schema %}
+{
+  "name": "D4 Gentle process",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "From forest to your room"
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Chosen"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Timber from managed forests, seasoned for a year."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 3,
+  "presets": [
+    {
+      "name": "D4 Gentle process",
+      "blocks": [
+        {
+          "type": "step"
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "Made",
+            "text": "Shaped and finished by hand in our workshop."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "Delivered",
+            "text": "Carried in, placed and unpacked for you."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,90 @@
+<section class="d4 " id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="container-x" data-d4-quotes><div class="d4-card-soft relative mx-auto max-w-[1000px] p-8 text-center md:p-16"><div class="d4-quote grid">{%- for block in section.blocks -%}<figure {{ block.shopify_attributes }}><span class="d4-img mx-auto mb-6 block size-20 !rounded-full">{%- assign nn = forloop.index | plus: 8 -%}{% render 'd-img', image: block.settings.avatar, cls: 'size-full object-cover', width: 200, sizes: '80px', n: nn %}</span><blockquote class="d4-h text-[clamp(22px,3vw,40px)] leading-[1.25]">“{{ block.settings.quote }}”</blockquote><figcaption class="mt-6 text-[15px] text-muted"><b class="font-medium text-fg">{{ block.settings.name }}</b>, {{ block.settings.place }}</figcaption></figure>{%- endfor -%}</div><div class="mt-10 flex justify-center gap-3"><button type="button" class="d4-arrow !bg-bg" data-d4-prev aria-label="{{ 'general.slider.previous' | t }}">{% render 'icon', name: 'arrow-left', class: 'size-4' %}</button><button type="button" class="d4-arrow !bg-bg" data-d4-next aria-label="{{ 'general.slider.next' | t }}">{% render 'icon', name: 'arrow-right', class: 'size-4' %}</button></div></div></div>
+</section>
+{% schema %}
+{
+  "name": "D4 Kind words",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "quote",
+      "name": "Quote",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "avatar",
+          "label": "Photo"
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Quote",
+          "default": "It made our living room feel warm for the first time."
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Salma"
+        },
+        {
+          "type": "text",
+          "id": "place",
+          "label": "Place",
+          "default": "Zamalek"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "D4 Kind words",
+      "blocks": [
+        {
+          "type": "quote"
+        },
+        {
+          "type": "quote",
+          "settings": {
+            "quote": "The oak is beautiful and the delivery team was so careful.",
+            "name": "Omar",
+            "place": "Maadi"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

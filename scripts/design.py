@@ -103,7 +103,34 @@ D3 = [
  ('news', S('d3-newsletter')),
  ('contact', S('d3-contact')),
 ]
-DESIGNS = {'d1': D1, 'd2': D2, 'd3': D3}
+D4 = [
+ ('hero', S('d4-hero', [B('float', product='oslo-armchair'), B('float', product='ember-floor-lamp')], image=I('living2'), collection='living-room')),
+ ('ticker', S('d4-ticker')),
+ ('intro', S('d4-intro', image_a=I('bed1'), image_b=I('vase'), image_c=I('chair'))),
+ ('circles', S('d4-circles', [B('circle', collection=c, image=I(k)) for c,k in [('living-room','living3'),('bedroom','bed3'),('dining','dine1'),('workspace','shelf'),('entryway','side')]])),
+ ('carousel', S('d4-carousel', collection='all')),
+ ('benefits', S('d4-benefits', [B('benefit'), B('benefit', icon='truck', title='Gentle delivery', text='Placed in your room, packaging taken away.'), B('benefit', icon='shield', title='Ten-year care', text='We repair and refinish what we make.'), B('benefit', icon='heart', title='Made for living', text='Rounded edges, durable finishes, easy to clean.')])),
+ ('feature', S('d4-feature', [B('tag'), B('tag', text='Plant-based oil'), B('tag', text='Made to order')], product='round-coffee-table', image=I('living3'))),
+ ('story', S('d4-sticky-story', [B('chapter', image=I('wood')), B('chapter', title='Shaped by hand', text='Every curve is sanded by a person, not a machine.', image=I('side')), B('chapter', title='Finished with oil', text='A plant-based finish that lets the wood breathe.', image=I('cab'))], image=I('dine2'))),
+ ('materials', S('d4-materials', [B('material', image=I('wood')), B('material', name='Linen', image=I('linen')), B('material', name='Ceramic', image=I('vases')), B('material', name='Plaster', image=I('conc'))])),
+ ('tabs', S('d4-tabs', [B('tab', collection=c) for c in ['living-room','bedroom','dining']])),
+ ('banner', S('d4-banner', image=I('bed2'))),
+ ('best', S('d4-bestsellers', collection='best-sellers', limit=8)),
+ ('twin', S('d4-duo', [B('tile', collection='dining', image=I('dine2')), B('tile', collection='workspace', image=I('shelf'))])),
+ ('room', S('d4-room-set', [B('item', product='dune-sofa'), B('item', product='round-coffee-table'), B('item', product='ember-floor-lamp')], image=I('living1'))),
+ ('arrivals', S('d4-arrivals', collection='all')),
+ ('green', S('d4-green', [B('fact'), B('fact', value='0', label='Plastic in our packaging')])),
+ ('quote', S('d4-quote', [B('quote', avatar=I('vase')), B('quote', quote='The oak is beautiful and the delivery team was so careful.', name='Omar', place='Maadi', avatar=I('linen'))])),
+ ('numbers', S('d4-numbers', [B('stat'), B('stat', value='100', suffix='%', label='Plant-based finishes'), B('stat', value='10', suffix='yr', label='Guarantee')])),
+ ('process', S('d4-process', [B('step', image=I('wood')), B('step', title='Made', text='Shaped and finished by hand in our workshop.', image=I('side')), B('step', title='Delivered', text='Carried in, placed and unpacked for you.', image=I('room'))])),
+ ('ribbon', S('d4-photo-marquee', [B('photo', image=I(k)) for k in ['living1','bed1','dine1','cab','chair','fire']])),
+ ('makers', S('d4-makers', [B('maker', image=I(k)) for k in ['vase','linen','wood','vases']])),
+ ('faq', S('d4-faq', [B('qa'), B('qa', question='Can I try fabrics first?', answer='Yes, we post free samples.'), B('qa', question='Is the finish safe for kids?', answer='Yes, we use plant-based, low-VOC oils.')])),
+ ('journal', S('d4-journal')),
+ ('social', S('d4-circles-social', [B('image', image=I(k)) for k in ['living1','bed1','dine1','cab','chair','shelf']])),
+ ('news', S('d4-newsletter')),
+]
+DESIGNS = {'d1': D1, 'd2': D2, 'd3': D3, 'd4': D4}
 if __name__ == '__main__':
     d = sys.argv[1] if len(sys.argv) > 1 else 'd1'
     # replace handle strings with real handles only where the setting is a resource: Shopify stores the handle

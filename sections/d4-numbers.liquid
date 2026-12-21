@@ -1,0 +1,93 @@
+<section class="d4 " id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="container-x"><div class="flex flex-wrap justify-center gap-4">{%- for block in section.blocks -%}<div class="d4-card-soft min-w-[200px] flex-1 px-8 py-10 text-center" data-d4-rise="{{ forloop.index0 | times: 0.1 }}" {{ block.shopify_attributes }}><p class="d4-h text-[clamp(44px,5vw,76px)] tabular-nums text-accent"><span data-count="{{ block.settings.value | strip }}" data-count-suffix="{{ block.settings.suffix }}">0</span></p><p class="mt-2 text-[15px] text-muted">{{ block.settings.label }}</p></div>{%- endfor -%}</div></div>
+</section>
+{% schema %}
+{
+  "name": "D4 Soft numbers",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat",
+      "settings": [
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Number",
+          "default": "12"
+        },
+        {
+          "type": "text",
+          "id": "suffix",
+          "label": "Suffix",
+          "default": "k"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Happy homes"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "D4 Soft numbers",
+      "blocks": [
+        {
+          "type": "stat"
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "value": "100",
+            "suffix": "%",
+            "label": "Plant-based finishes"
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "value": "10",
+            "suffix": "yr",
+            "label": "Guarantee"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

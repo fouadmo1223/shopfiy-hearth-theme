@@ -1,0 +1,127 @@
+<section class="d4 " id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="container-x"><div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{%- for block in section.blocks -%}<div class="d4-card-soft group p-8 transition-all duration-500 hover:-translate-y-2 hover:bg-accent hover:text-on-accent" data-d4-rise="{{ forloop.index0 | times: 0.1 }}" {{ block.shopify_attributes }}><span class="mb-8 grid size-14 place-items-center rounded-full bg-bg text-accent transition-transform duration-700 group-hover:rotate-[360deg]">{% render 'icon', name: block.settings.icon, class: 'size-6' %}</span><h3 class="d4-h text-[24px]">{{ block.settings.title }}</h3><p class="mt-3 text-[15px] leading-[1.7] opacity-75">{{ block.settings.text }}</p></div>{%- endfor -%}</div></div>
+</section>
+{% schema %}
+{
+  "name": "D4 Benefit cards",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "truck",
+              "label": "Delivery"
+            },
+            {
+              "value": "shield",
+              "label": "Guarantee"
+            },
+            {
+              "value": "return",
+              "label": "Returns"
+            },
+            {
+              "value": "leaf",
+              "label": "Materials"
+            },
+            {
+              "value": "heart",
+              "label": "Care"
+            },
+            {
+              "value": "box",
+              "label": "Packaging"
+            }
+          ],
+          "default": "leaf"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Natural materials"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Solid wood, linen and plant-based oils."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "D4 Benefit cards",
+      "blocks": [
+        {
+          "type": "benefit"
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "icon": "truck",
+            "title": "Gentle delivery",
+            "text": "Placed in your room, packaging taken away."
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "icon": "shield",
+            "title": "Ten-year care",
+            "text": "We repair and refinish what we make."
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "icon": "heart",
+            "title": "Made for living",
+            "text": "Rounded edges, durable finishes, easy to clean."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

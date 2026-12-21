@@ -1,0 +1,60 @@
+<section class="d4 !py-0" id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="overflow-hidden py-6" aria-hidden="true"><div class="v-marquee" data-marquee="{{ 3600 | divided_by: section.settings.speed }}"><div class="v-marquee-track flex w-max" data-marquee-track>{%- assign words = section.settings.words | newline_to_br | split: '<br />' -%}{%- for i in (1..2) -%}<div class="flex shrink-0 items-center gap-6 ps-6">{%- for j in (1..3) -%}{%- for w in words -%}<span class="d4-chip !px-6 !py-3 !text-[15px]">{{ w | strip }}</span><i class="d4-ticker-dot"></i>{%- endfor -%}{%- endfor -%}</div>{%- endfor -%}</div></div></div>
+</section>
+{% schema %}
+{
+  "name": "D4 Pill ticker",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "words",
+      "label": "Words (one per line)",
+      "default": "Solid wood\nNatural fibres\nMade to order\nFree delivery\nTen-year guarantee"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Seconds per loop",
+      "min": 20,
+      "max": 80,
+      "step": 10,
+      "default": 40
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "D4 Pill ticker"
+    }
+  ]
+}
+{% endschema %}

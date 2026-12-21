@@ -1,0 +1,652 @@
+{
+  "sections": {
+    "d401": {
+      "type": "d4-hero",
+      "settings": {
+        "image": "shopify://shop_images/photo-1705326701287-346fc37a2c86.jpg",
+        "collection": "living-room"
+      },
+      "blocks": {
+        "b0": {
+          "type": "float",
+          "settings": {
+            "product": "oslo-armchair"
+          }
+        },
+        "b1": {
+          "type": "float",
+          "settings": {
+            "product": "ember-floor-lamp"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1"
+      ]
+    },
+    "d402": {
+      "type": "d4-ticker",
+      "settings": {}
+    },
+    "d403": {
+      "type": "d4-intro",
+      "settings": {
+        "image_a": "shopify://shop_images/photo-1750420556288-d0e32a6f517b.jpg",
+        "image_b": "shopify://shop_images/photo-1612196808214-b8e1d6145a8c.jpg",
+        "image_c": "shopify://shop_images/photo-1759722667550-81316a23d723.jpg"
+      }
+    },
+    "d404": {
+      "type": "d4-circles",
+      "settings": {},
+      "blocks": {
+        "b0": {
+          "type": "circle",
+          "settings": {
+            "collection": "living-room",
+            "image": "shopify://shop_images/photo-1646987916641-1f3c8992daa2.jpg"
+          }
+        },
+        "b1": {
+          "type": "circle",
+          "settings": {
+            "collection": "bedroom",
+            "image": "shopify://shop_images/photo-1644057501622-dfa7dd26dbfb.jpg"
+          }
+        },
+        "b2": {
+          "type": "circle",
+          "settings": {
+            "collection": "dining",
+            "image": "shopify://shop_images/photo-1765021098997-9dad0afba661.jpg"
+          }
+        },
+        "b3": {
+          "type": "circle",
+          "settings": {
+            "collection": "workspace",
+            "image": "shopify://shop_images/photo-1778088442532-2a3ed3767931.jpg"
+          }
+        },
+        "b4": {
+          "type": "circle",
+          "settings": {
+            "collection": "entryway",
+            "image": "shopify://shop_images/photo-1628152371231-936cf45eb8f3.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ]
+    },
+    "d405": {
+      "type": "d4-carousel",
+      "settings": {
+        "collection": "all"
+      }
+    },
+    "d406": {
+      "type": "d4-benefits",
+      "settings": {},
+      "blocks": {
+        "b0": {
+          "type": "benefit",
+          "settings": {}
+        },
+        "b1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "truck",
+            "title": "Gentle delivery",
+            "text": "Placed in your room, packaging taken away."
+          }
+        },
+        "b2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shield",
+            "title": "Ten-year care",
+            "text": "We repair and refinish what we make."
+          }
+        },
+        "b3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "heart",
+            "title": "Made for living",
+            "text": "Rounded edges, durable finishes, easy to clean."
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    "d407": {
+      "type": "d4-feature",
+      "settings": {
+        "product": "round-coffee-table",
+        "image": "shopify://shop_images/photo-1646987916641-1f3c8992daa2.jpg"
+      },
+      "blocks": {
+        "b0": {
+          "type": "tag",
+          "settings": {}
+        },
+        "b1": {
+          "type": "tag",
+          "settings": {
+            "text": "Plant-based oil"
+          }
+        },
+        "b2": {
+          "type": "tag",
+          "settings": {
+            "text": "Made to order"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2"
+      ]
+    },
+    "d408": {
+      "type": "d4-sticky-story",
+      "settings": {
+        "image": "shopify://shop_images/photo-1785528266148-c5fe8a2470a4.jpg"
+      },
+      "blocks": {
+        "b0": {
+          "type": "chapter",
+          "settings": {
+            "image": "shopify://shop_images/photo-1736506159776-22ca388780fa.jpg"
+          }
+        },
+        "b1": {
+          "type": "chapter",
+          "settings": {
+            "title": "Shaped by hand",
+            "text": "Every curve is sanded by a person, not a machine.",
+            "image": "shopify://shop_images/photo-1628152371231-936cf45eb8f3.jpg"
+          }
+        },
+        "b2": {
+          "type": "chapter",
+          "settings": {
+            "title": "Finished with oil",
+            "text": "A plant-based finish that lets the wood breathe.",
+            "image": "shopify://shop_images/photo-1713810958247-01dbd76b4a61.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2"
+      ]
+    },
+    "d409": {
+      "type": "d4-materials",
+      "settings": {},
+      "blocks": {
+        "b0": {
+          "type": "material",
+          "settings": {
+            "image": "shopify://shop_images/photo-1736506159776-22ca388780fa.jpg"
+          }
+        },
+        "b1": {
+          "type": "material",
+          "settings": {
+            "name": "Linen",
+            "image": "shopify://shop_images/photo-1528458909336-e7a0adfed0a5.jpg"
+          }
+        },
+        "b2": {
+          "type": "material",
+          "settings": {
+            "name": "Ceramic",
+            "image": "shopify://shop_images/photo-1572853566597-b83cde546912.jpg"
+          }
+        },
+        "b3": {
+          "type": "material",
+          "settings": {
+            "name": "Plaster",
+            "image": "shopify://shop_images/photo-1591899916532-fc91c9d7fc01.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    "d410": {
+      "type": "d4-tabs",
+      "settings": {},
+      "blocks": {
+        "b0": {
+          "type": "tab",
+          "settings": {
+            "collection": "living-room"
+          }
+        },
+        "b1": {
+          "type": "tab",
+          "settings": {
+            "collection": "bedroom"
+          }
+        },
+        "b2": {
+          "type": "tab",
+          "settings": {
+            "collection": "dining"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2"
+      ]
+    },
+    "d411": {
+      "type": "d4-banner",
+      "settings": {
+        "image": "shopify://shop_images/photo-1698517486200-e89403ea2738.jpg"
+      }
+    },
+    "d412": {
+      "type": "d4-bestsellers",
+      "settings": {
+        "collection": "best-sellers",
+        "limit": 8
+      }
+    },
+    "d413": {
+      "type": "d4-duo",
+      "settings": {},
+      "blocks": {
+        "b0": {
+          "type": "tile",
+          "settings": {
+            "collection": "dining",
+            "image": "shopify://shop_images/photo-1785528266148-c5fe8a2470a4.jpg"
+          }
+        },
+        "b1": {
+          "type": "tile",
+          "settings": {
+            "collection": "workspace",
+            "image": "shopify://shop_images/photo-1778088442532-2a3ed3767931.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1"
+      ]
+    },
+    "d414": {
+      "type": "d4-room-set",
+      "settings": {
+        "image": "shopify://shop_images/photo-1550581190-9c1c48d21d6c.jpg"
+      },
+      "blocks": {
+        "b0": {
+          "type": "item",
+          "settings": {
+            "product": "dune-sofa"
+          }
+        },
+        "b1": {
+          "type": "item",
+          "settings": {
+            "product": "round-coffee-table"
+          }
+        },
+        "b2": {
+          "type": "item",
+          "settings": {
+            "product": "ember-floor-lamp"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2"
+      ]
+    },
+    "d415": {
+      "type": "d4-arrivals",
+      "settings": {
+        "collection": "all"
+      }
+    },
+    "d416": {
+      "type": "d4-green",
+      "settings": {},
+      "blocks": {
+        "b0": {
+          "type": "fact",
+          "settings": {}
+        },
+        "b1": {
+          "type": "fact",
+          "settings": {
+            "value": "0",
+            "label": "Plastic in our packaging"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1"
+      ]
+    },
+    "d417": {
+      "type": "d4-quote",
+      "settings": {},
+      "blocks": {
+        "b0": {
+          "type": "quote",
+          "settings": {
+            "avatar": "shopify://shop_images/photo-1612196808214-b8e1d6145a8c.jpg"
+          }
+        },
+        "b1": {
+          "type": "quote",
+          "settings": {
+            "quote": "The oak is beautiful and the delivery team was so careful.",
+            "name": "Omar",
+            "place": "Maadi",
+            "avatar": "shopify://shop_images/photo-1528458909336-e7a0adfed0a5.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1"
+      ]
+    },
+    "d418": {
+      "type": "d4-numbers",
+      "settings": {},
+      "blocks": {
+        "b0": {
+          "type": "stat",
+          "settings": {}
+        },
+        "b1": {
+          "type": "stat",
+          "settings": {
+            "value": "100",
+            "suffix": "%",
+            "label": "Plant-based finishes"
+          }
+        },
+        "b2": {
+          "type": "stat",
+          "settings": {
+            "value": "10",
+            "suffix": "yr",
+            "label": "Guarantee"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2"
+      ]
+    },
+    "d419": {
+      "type": "d4-process",
+      "settings": {},
+      "blocks": {
+        "b0": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/photo-1736506159776-22ca388780fa.jpg"
+          }
+        },
+        "b1": {
+          "type": "step",
+          "settings": {
+            "title": "Made",
+            "text": "Shaped and finished by hand in our workshop.",
+            "image": "shopify://shop_images/photo-1628152371231-936cf45eb8f3.jpg"
+          }
+        },
+        "b2": {
+          "type": "step",
+          "settings": {
+            "title": "Delivered",
+            "text": "Carried in, placed and unpacked for you.",
+            "image": "shopify://shop_images/photo-1641159930908-e9eb9ccdc002.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2"
+      ]
+    },
+    "d420": {
+      "type": "d4-photo-marquee",
+      "settings": {},
+      "blocks": {
+        "b0": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/photo-1550581190-9c1c48d21d6c.jpg"
+          }
+        },
+        "b1": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/photo-1750420556288-d0e32a6f517b.jpg"
+          }
+        },
+        "b2": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/photo-1765021098997-9dad0afba661.jpg"
+          }
+        },
+        "b3": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/photo-1713810958247-01dbd76b4a61.jpg"
+          }
+        },
+        "b4": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/photo-1759722667550-81316a23d723.jpg"
+          }
+        },
+        "b5": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/photo-1666713838610-bbfe08cc930f.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ]
+    },
+    "d421": {
+      "type": "d4-makers",
+      "settings": {},
+      "blocks": {
+        "b0": {
+          "type": "maker",
+          "settings": {
+            "image": "shopify://shop_images/photo-1612196808214-b8e1d6145a8c.jpg"
+          }
+        },
+        "b1": {
+          "type": "maker",
+          "settings": {
+            "image": "shopify://shop_images/photo-1528458909336-e7a0adfed0a5.jpg"
+          }
+        },
+        "b2": {
+          "type": "maker",
+          "settings": {
+            "image": "shopify://shop_images/photo-1736506159776-22ca388780fa.jpg"
+          }
+        },
+        "b3": {
+          "type": "maker",
+          "settings": {
+            "image": "shopify://shop_images/photo-1572853566597-b83cde546912.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    "d422": {
+      "type": "d4-faq",
+      "settings": {},
+      "blocks": {
+        "b0": {
+          "type": "qa",
+          "settings": {}
+        },
+        "b1": {
+          "type": "qa",
+          "settings": {
+            "question": "Can I try fabrics first?",
+            "answer": "Yes, we post free samples."
+          }
+        },
+        "b2": {
+          "type": "qa",
+          "settings": {
+            "question": "Is the finish safe for kids?",
+            "answer": "Yes, we use plant-based, low-VOC oils."
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2"
+      ]
+    },
+    "d423": {
+      "type": "d4-journal",
+      "settings": {}
+    },
+    "d424": {
+      "type": "d4-circles-social",
+      "settings": {},
+      "blocks": {
+        "b0": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/photo-1550581190-9c1c48d21d6c.jpg"
+          }
+        },
+        "b1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/photo-1750420556288-d0e32a6f517b.jpg"
+          }
+        },
+        "b2": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/photo-1765021098997-9dad0afba661.jpg"
+          }
+        },
+        "b3": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/photo-1713810958247-01dbd76b4a61.jpg"
+          }
+        },
+        "b4": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/photo-1759722667550-81316a23d723.jpg"
+          }
+        },
+        "b5": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/photo-1778088442532-2a3ed3767931.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ]
+    },
+    "d425": {
+      "type": "d4-newsletter",
+      "settings": {}
+    }
+  },
+  "order": [
+    "d401",
+    "d402",
+    "d403",
+    "d404",
+    "d405",
+    "d406",
+    "d407",
+    "d408",
+    "d409",
+    "d410",
+    "d411",
+    "d412",
+    "d413",
+    "d414",
+    "d415",
+    "d416",
+    "d417",
+    "d418",
+    "d419",
+    "d420",
+    "d421",
+    "d422",
+    "d423",
+    "d424",
+    "d425"
+  ]
+}

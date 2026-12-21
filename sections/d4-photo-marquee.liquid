@@ -1,0 +1,88 @@
+<section class="d4 !px-0" id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="overflow-hidden" aria-hidden="true"><div class="v-marquee" data-marquee="{{ 3600 | divided_by: section.settings.speed }}"><div class="v-marquee-track flex w-max" data-marquee-track>{%- for i in (1..2) -%}<div class="flex shrink-0 gap-5 ps-5">{%- for block in section.blocks -%}<div class="d4-img {% cycle 'w-[240px] !rounded-[999px_999px_32px_32px]', 'w-[300px]', 'w-[220px] d4-blob' %}" style="aspect-ratio: {% cycle '3/4', '4/3', '1/1' %}">{% render 'd-img', image: block.settings.image, cls: 'size-full object-cover', width: 500, sizes: '300px', n: forloop.index %}</div>{%- endfor -%}</div>{%- endfor -%}</div></div></div>
+</section>
+{% schema %}
+{
+  "name": "D4 Photo ribbon",
+  "settings": [
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Seconds per loop",
+      "min": 30,
+      "max": 120,
+      "step": 10,
+      "default": 70
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "photo",
+      "name": "Photo",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [
+    {
+      "name": "D4 Photo ribbon",
+      "blocks": [
+        {
+          "type": "photo"
+        },
+        {
+          "type": "photo"
+        },
+        {
+          "type": "photo"
+        },
+        {
+          "type": "photo"
+        },
+        {
+          "type": "photo"
+        },
+        {
+          "type": "photo"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

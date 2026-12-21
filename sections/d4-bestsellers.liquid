@@ -1,0 +1,71 @@
+<section class="d4 " id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="container-x"><header class="mb-12 flex flex-wrap items-end justify-between gap-6"><div><p class="d4-lab mb-3">{{ section.settings.eyebrow }}</p><h2 class="d4-h d4-hl" data-d4-rise>{{ section.settings.heading }}</h2></div>{%- if section.settings.collection != blank -%}<a href="{{ section.settings.collection.url }}" class="d4-btn is-soft">{{ 'general.view_all' | t }}</a>{%- endif -%}</header><div class="grid grid-cols-2 gap-x-5 gap-y-12 lg:grid-cols-4">{%- for product in section.settings.collection.products limit: section.settings.limit -%}<div data-d4-rise="{{ forloop.index0 | modulo: 4 | times: 0.08 }}">{% render 'product-card', product: product, index: forloop.index %}</div>{%- else -%}{%- for i in (1..4) -%}<div>{% render 'product-card' %}</div>{%- endfor -%}{%- endfor -%}</div></div>
+</section>
+{% schema %}
+{
+  "name": "D4 Best sellers",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Most loved"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Our best sellers"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "Products",
+      "min": 4,
+      "max": 12,
+      "step": 2,
+      "default": 8
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "D4 Best sellers"
+    }
+  ]
+}
+{% endschema %}

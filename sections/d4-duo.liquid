@@ -1,0 +1,82 @@
+<section class="d4 " id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="container-x grid gap-5 md:grid-cols-2">{%- for block in section.blocks -%}{%- assign c = block.settings.collection -%}<a href="{{ c.url | default: block.settings.link }}" class="group relative block overflow-hidden rounded-[40px] {% cycle '', 'md:mt-14' %}" style="aspect-ratio: 4 / 5" data-d4-rise="{{ forloop.index0 | times: 0.15 }}" {{ block.shopify_attributes }}>{%- assign nn = forloop.index | plus: 9 -%}{% render 'd-img', image: block.settings.image, collection: c, cls: 'size-full object-cover transition-transform duration-[1600ms] group-hover:scale-105', width: 1200, sizes: '(min-width:768px) 48vw, 95vw', n: nn %}<div class="absolute inset-x-5 bottom-5 flex items-center justify-between rounded-full bg-bg/92 p-2 ps-7 backdrop-blur"><span class="d4-h text-[22px]">{{ block.settings.title | default: c.title }}</span><span class="d4-btn !px-5 !py-3 !text-[14px]">{{ 'general.view' | t }}</span></div></a>{%- endfor -%}</div>
+</section>
+{% schema %}
+{
+  "name": "D4 Twin tiles",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Tile",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title override"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 2,
+  "presets": [
+    {
+      "name": "D4 Twin tiles",
+      "blocks": [
+        {
+          "type": "tile"
+        },
+        {
+          "type": "tile"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

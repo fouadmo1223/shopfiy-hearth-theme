@@ -1,0 +1,55 @@
+/* Design 04: Organic Contemporary. Soft radii, blobs, pill buttons, earthy greens, gentle floating motion. */
+.d4 { padding-block: var(--pt, 96px) var(--pb, 96px); position: relative; }
+.d4-lab { font: 500 12px/1.3 var(--v-font-body); letter-spacing: 0.1em; text-transform: uppercase; color: var(--v-accent); }
+.d4-h { font-family: var(--v-font-heading); font-weight: 400; line-height: 1.04; letter-spacing: -0.02em; font-variation-settings: "SOFT" 100, "WONK" 1; }
+.d4-h em { font-style: italic; color: var(--v-accent); }
+.d4-hxl { font-size: clamp(48px, 8.6vw, 148px); }
+.d4-hl { font-size: clamp(38px, 5.6vw, 92px); }
+.d4-hm { font-size: clamp(28px, 3.4vw, 54px); }
+.d4-mask { display: block; overflow: hidden; padding-bottom: 0.1em; }
+.d4-m { display: block; will-change: transform; }
+.d4-img { position: relative; overflow: hidden; background: var(--v-surface); border-radius: var(--d4-r, 32px); }
+.d4-img > img, .d4-img > .d-ph { width: 100%; height: 100%; object-fit: cover; }
+.d4-blob { border-radius: 58% 42% 55% 45% / 48% 56% 44% 52%; }
+.d4-pill { border-radius: 999px; }
+.d4-tall { border-radius: 999px 999px 32px 32px; }
+.d4-btn { display: inline-flex; align-items: center; gap: 12px; padding: 17px 30px; border-radius: 999px; background: var(--v-accent); color: var(--v-on-accent); font: 500 15px/1 var(--v-font-body); transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), background 0.4s, box-shadow 0.5s; box-shadow: 0 10px 30px -12px rgba(92, 107, 63, 0.6); }
+.d4-btn:hover { transform: translateY(-3px); box-shadow: 0 18px 36px -14px rgba(92, 107, 63, 0.7); }
+.d4-btn.is-soft { background: var(--v-surface); color: var(--v-fg); box-shadow: none; }
+.d4-btn.is-soft:hover { background: var(--v-surface-2); }
+.d4-btn.is-line { background: transparent; color: var(--v-fg); border: 1.5px solid var(--v-fg); box-shadow: none; }
+.d4-btn.is-line:hover { background: var(--v-fg); color: var(--v-bg); }
+.d4-link { display: inline-flex; align-items: center; gap: 10px; font: 500 15px/1 var(--v-font-body); color: var(--v-fg); border-bottom: 1.5px solid var(--v-accent); padding-bottom: 5px; transition: gap 0.4s, color 0.3s; }
+.d4-link:hover { gap: 18px; color: var(--v-accent); }
+[dir="rtl"] .d4-link svg, [dir="rtl"] .d4-btn svg { transform: scaleX(-1); }
+.d4-chip { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; background: var(--v-surface); font: 500 13px/1 var(--v-font-body); }
+.d4-card-soft { background: var(--v-surface); border-radius: 32px; }
+.d4-float { animation: d4-float 7s ease-in-out infinite; }
+.d4-float.slow { animation-duration: 11s; animation-delay: -3s; }
+@keyframes d4-float { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-16px) rotate(2deg); } }
+.d4-morph { animation: d4-morph 14s ease-in-out infinite; }
+@keyframes d4-morph { 0%, 100% { border-radius: 58% 42% 55% 45% / 48% 56% 44% 52%; } 33% { border-radius: 42% 58% 38% 62% / 56% 44% 60% 40%; } 66% { border-radius: 52% 48% 62% 38% / 40% 60% 42% 58%; } }
+.d4-track { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-inline: var(--rail-pad, 24px); }
+.d4-track::-webkit-scrollbar { display: none; }
+.d4-track > * { flex: none; scroll-snap-align: start; }
+.d4-arrow { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; background: var(--v-surface); transition: background 0.4s, color 0.4s, transform 0.4s; }
+.d4-arrow:hover { background: var(--v-accent); color: var(--v-on-accent); transform: scale(1.06); }
+[dir="rtl"] .d4-arrow svg { transform: scaleX(-1); }
+.d4-tab { padding: 12px 22px; border-radius: 999px; background: var(--v-surface); font: 500 15px/1 var(--v-font-body); transition: background 0.4s, color 0.4s; }
+.d4-tab[aria-selected="true"] { background: var(--v-accent); color: var(--v-on-accent); }
+.d4-panel { display: none; }
+.d4-panel.on { display: block; animation: d4-in 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes d4-in { from { opacity: 0; transform: translateY(20px) scale(0.98); } to { opacity: 1; transform: none; } }
+.d4-quote > * { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: scale(0.97); transition: opacity 0.8s, transform 0.8s, visibility 0.8s; }
+.d4-quote > .on { opacity: 1; visibility: visible; transform: none; }
+.d4-acc details { background: var(--v-surface); border-radius: 24px; margin-bottom: 12px; padding: 0 28px; transition: background 0.4s; }
+.d4-acc details[open] { background: var(--v-surface-2); }
+.d4-acc summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 24px; font: 400 clamp(19px, 2vw, 26px)/1.25 var(--v-font-heading); }
+.d4-acc summary::-webkit-details-marker { display: none; }
+.d4-acc summary::after { content: "+"; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--v-bg); font: 400 22px/1 var(--v-font-body); transition: transform 0.4s; flex: none; }
+.d4-acc details[open] summary::after { transform: rotate(45deg); }
+.d4-acc details > div { padding-bottom: 24px; max-width: 60ch; color: var(--v-muted); line-height: 1.8; }
+.d4 input.d4-field { background: var(--v-bg); border: 1.5px solid transparent; border-radius: 999px; padding: 18px 26px; font: 400 16px/1 var(--v-font-body); width: 100%; outline: none; transition: border-color 0.3s; }
+.d4 input.d4-field:focus { border-color: var(--v-accent); }
+.d4-leaf { position: absolute; pointer-events: none; opacity: 0.9; }
+.d4-ticker-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--v-accent); flex: none; }

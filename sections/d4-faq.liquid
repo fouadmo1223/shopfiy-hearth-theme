@@ -1,0 +1,103 @@
+<section class="d4 " id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="container-x grid gap-10 lg:grid-cols-12"><div class="lg:col-span-4"><p class="d4-lab mb-4">{{ section.settings.eyebrow }}</p><h2 class="d4-h d4-hl">{{ section.settings.heading }}</h2><p class="mt-5 max-w-xs text-muted">{{ section.settings.text }}</p></div><div class="d4-acc lg:col-span-8">{%- for block in section.blocks -%}<details {% if forloop.first %}open{% endif %} {{ block.shopify_attributes }}><summary>{{ block.settings.question }}</summary><div>{{ block.settings.answer }}</div></details>{%- endfor -%}</div></div>
+</section>
+{% schema %}
+{
+  "name": "D4 Friendly FAQ",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Good to know"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Questions we hear often"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Cannot find it? Write to us, we reply the same day."
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "qa",
+      "name": "Question",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "How long is delivery?"
+        },
+        {
+          "type": "textarea",
+          "id": "answer",
+          "label": "Answer",
+          "default": "In-stock pieces arrive in a week, made-to-order in four to six."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "D4 Friendly FAQ",
+      "blocks": [
+        {
+          "type": "qa"
+        },
+        {
+          "type": "qa",
+          "settings": {
+            "question": "Can I try fabrics first?",
+            "answer": "Yes, we post free samples."
+          }
+        },
+        {
+          "type": "qa",
+          "settings": {
+            "question": "Is the finish safe for kids?",
+            "answer": "Yes, we use plant-based, low-VOC oils."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

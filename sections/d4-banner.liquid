@@ -1,0 +1,73 @@
+<section class="d4 " id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="container-x"><div class="d4-img relative !rounded-[48px]" style="aspect-ratio: 16 / 8" data-d4-iris>{% render 'd-img', image: section.settings.image, cls: 'size-full object-cover', width: 2200, sizes: '100vw', n: 2 %}<div class="absolute inset-0 bg-gradient-to-r from-black/40 to-transparent"></div><div class="absolute inset-y-0 start-0 flex max-w-[560px] flex-col justify-center p-8 text-white md:p-16"><p class="d4-lab !text-white/85 mb-4">{{ section.settings.eyebrow }}</p><h2 class="d4-h d4-hl">{{ section.settings.heading }}</h2><a href="{{ section.settings.button_link }}" class="d4-btn !bg-white !text-fg mt-8 self-start">{{ section.settings.button_label }}</a></div></div></div>
+</section>
+{% schema %}
+{
+  "name": "D4 Rounded banner",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "The living collection"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Gather around softness"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Shop living"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "D4 Rounded banner"
+    }
+  ]
+}
+{% endschema %}

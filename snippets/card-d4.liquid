@@ -1,0 +1,18 @@
+{% doc %} Design 04 card: soft rounded image, pill quick-add that rises on hover, gentle lift. {% enddoc %}
+{%- assign sizes = sizes | default: '(min-width: 1200px) 25vw, (min-width: 750px) 40vw, 80vw' -%}
+<article class="group relative transition-transform duration-700 ease-out hover:-translate-y-1.5" data-cursor="{{ 'general.view' | t }}">
+  {%- if product != blank -%}
+    <div class="d4-img relative" style="aspect-ratio: var(--v-card-ratio)">
+      <a href="{{ product.url }}" class="absolute inset-0 z-[1]" aria-label="{{ product.title | escape }}"></a>
+      {%- if product.featured_media -%}
+        {{ product.featured_media | image_url: width: 1000 | image_tag: loading: 'lazy', sizes: sizes, widths: '400, 600, 800, 1000', class: 'absolute inset-0 size-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-105', alt: product.featured_media.alt }}
+        {%- if product.media[1] -%}{{ product.media[1] | image_url: width: 1000 | image_tag: loading: 'lazy', sizes: sizes, widths: '400, 600, 800, 1000', class: 'absolute inset-0 size-full object-cover opacity-0 transition-opacity duration-700 group-hover:opacity-100', alt: '' }}{%- endif -%}
+      {%- else -%}{{ 'product-1' | placeholder_svg_tag: 'absolute inset-0 size-full fill-muted/30' }}{%- endif -%}
+      {%- if product.available == false -%}<span class="d4-chip absolute start-4 top-4 z-[2] bg-bg">{{ 'products.sold_out' | t }}</span>{%- elsif product.compare_at_price > product.price -%}<span class="d4-chip absolute start-4 top-4 z-[2] !bg-accent text-on-accent">{{ 'products.sale' | t }}</span>{%- endif -%}
+      {%- if settings.card_quick_add and product.available and product.has_only_default_variant -%}<button type="button" class="d4-btn absolute inset-x-4 bottom-4 z-[2] translate-y-[140%] justify-center !py-3.5 !text-[14px] transition-transform duration-500 group-hover:translate-y-0" data-add-to-cart="{{ product.selected_or_first_available_variant.id }}">{{ 'products.quick_add' | t }}</button>{%- endif -%}
+    </div>
+    <a href="{{ product.url }}" class="mt-4 flex items-baseline justify-between gap-3 px-1"><h3 class="d4-h text-[19px] leading-tight">{{ product.title }}</h3><span class="shrink-0 text-[15px] text-muted">{% render 'price', product: product %}</span></a>
+  {%- else -%}
+    <div class="d4-img" style="aspect-ratio: var(--v-card-ratio)">{{ 'product-1' | placeholder_svg_tag: 'size-full fill-muted/30' }}</div><h3 class="d4-h mt-4 px-1 text-[19px]">{{ 'products.placeholder_title' | t }}</h3>
+  {%- endif -%}
+</article>

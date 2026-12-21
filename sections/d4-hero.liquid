@@ -1,0 +1,125 @@
+<section class="d4 !pt-8" id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="container-x relative grid items-center gap-10 lg:grid-cols-12"><div class="relative z-[2] lg:col-span-6"><span class="d4-chip mb-6" data-d4-rise><i class="d4-ticker-dot"></i>{{ section.settings.chip }}</span><h1 class="d4-h d4-hxl" data-d4-mask>{%- assign lines = section.settings.heading | newline_to_br | split: '<br />' -%}{%- for l in lines -%}<span class="d4-mask"><span class="d4-m">{{ l | strip }}</span></span>{%- endfor -%}</h1><p class="mt-6 max-w-md text-[17px] leading-[1.75] text-muted" data-d4-rise="0.3">{{ section.settings.text }}</p><div class="mt-9 flex flex-wrap items-center gap-5" data-d4-rise="0.45"><a href="{{ section.settings.button_link }}" class="d4-btn" data-magnetic>{{ section.settings.button_label }} {% render 'icon', name: 'arrow-right', class: 'size-4' %}</a><a href="{{ section.settings.link_2 }}" class="d4-link">{{ section.settings.link_label }}</a></div></div>
+    <div class="relative lg:col-span-6"><div class="d4-img d4-blob d4-morph mx-auto w-full max-w-[640px]" style="aspect-ratio: 1 / 1.05" data-d4-par="0.05">{% render 'd-img', image: section.settings.image, collection: section.settings.collection, cls: 'size-full object-cover', eager: true, width: 1600, sizes: '(min-width:1024px) 50vw, 90vw', n: 1 %}</div>
+      {%- for block in section.blocks -%}<a href="{{ block.settings.product.url }}" class="d4-float {% cycle 'start-0 top-[12%]', 'end-0 bottom-[14%] slow', 'start-[8%] bottom-[6%]' %} absolute z-[3] flex items-center gap-3 rounded-full bg-bg p-2 pe-5 shadow-[0_18px_40px_-18px_rgba(43,42,34,0.45)]" {{ block.shopify_attributes }}><span class="d4-img size-12 !rounded-full">{% render 'd-img', product: block.settings.product, cls: 'size-full', width: 200, sizes: '48px', n: forloop.index %}</span><span class="text-[13px] font-medium leading-tight">{{ block.settings.product.title | default: block.settings.label }}<br><span class="text-muted">{% if block.settings.product != blank %}{{ block.settings.product.price | money }}{% endif %}</span></span></a>{%- endfor -%}</div></div>
+</section>
+{% schema %}
+{
+  "name": "D4 Organic hero",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Fallback collection image"
+    },
+    {
+      "type": "text",
+      "id": "chip",
+      "label": "Chip",
+      "default": "New: the Autumn Edit"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Furniture that\nfeels like home"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Soft shapes, natural materials and colours borrowed from the garden."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Shop the edit"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link label",
+      "default": "Our story"
+    },
+    {
+      "type": "url",
+      "id": "link_2",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "float",
+      "name": "Floating product",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Fallback label",
+          "default": "Featured"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 3,
+  "presets": [
+    {
+      "name": "D4 Organic hero",
+      "blocks": [
+        {
+          "type": "float"
+        },
+        {
+          "type": "float"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

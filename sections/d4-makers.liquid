@@ -1,0 +1,109 @@
+<section class="d4 " id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="container-x"><header class="mb-12 text-center"><p class="d4-lab mb-3">{{ section.settings.eyebrow }}</p><h2 class="d4-h d4-hl">{{ section.settings.heading }}</h2></header><div class="grid grid-cols-2 gap-8 md:grid-cols-4">{%- for block in section.blocks -%}<div class="group text-center" data-d4-rise="{{ forloop.index0 | times: 0.1 }}" {{ block.shopify_attributes }}><div class="d4-img mx-auto size-[clamp(120px,15vw,200px)] !rounded-full transition-all duration-700 group-hover:[border-radius:44%_56%_52%_48%/50%_42%_58%_50%]">{%- assign nn = forloop.index | plus: 9 -%}{% render 'd-img', image: block.settings.image, cls: 'size-full object-cover', width: 500, sizes: '200px', n: nn %}</div><h3 class="d4-h mt-5 text-[22px]">{{ block.settings.name }}</h3><p class="text-[14px] text-muted">{{ block.settings.role }}</p></div>{%- endfor -%}</div></div>
+</section>
+{% schema %}
+{
+  "name": "D4 Meet the makers",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "The people"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Meet the makers"
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "maker",
+      "name": "Maker",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Photo"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Ahmed"
+        },
+        {
+          "type": "text",
+          "id": "role",
+          "label": "Role",
+          "default": "Master carpenter"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "D4 Meet the makers",
+      "blocks": [
+        {
+          "type": "maker"
+        },
+        {
+          "type": "maker",
+          "settings": {
+            "name": "Mariam",
+            "role": "Upholsterer"
+          }
+        },
+        {
+          "type": "maker",
+          "settings": {
+            "name": "Youssef",
+            "role": "Finisher"
+          }
+        },
+        {
+          "type": "maker",
+          "settings": {
+            "name": "Dina",
+            "role": "Designer"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,63 @@
+<section class="d4 !px-0" id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div data-d4-slider style="--rail-pad: max(24px, calc((100vw - 1440px) / 2 + 24px))"><header class="container-x mb-10 flex items-end justify-between gap-6"><div><p class="d4-lab mb-3">{{ section.settings.eyebrow }}</p><h2 class="d4-h d4-hl">{{ section.settings.heading }}</h2></div><div class="flex gap-3"><button type="button" class="d4-arrow" data-d4-prev aria-label="{{ 'general.slider.previous' | t }}">{% render 'icon', name: 'arrow-left', class: 'size-4' %}</button><button type="button" class="d4-arrow" data-d4-next aria-label="{{ 'general.slider.next' | t }}">{% render 'icon', name: 'arrow-right', class: 'size-4' %}</button></div></header>
+    <div class="d4-track" data-d4-track>{%- for product in section.settings.collection.products limit: 10 -%}<div class="w-[min(74vw,330px)]">{% render 'product-card', product: product, index: forloop.index %}</div>{%- else -%}{%- for i in (1..4) -%}<div class="w-[min(74vw,330px)]">{% render 'product-card' %}</div>{%- endfor -%}{%- endfor -%}</div></div>
+</section>
+{% schema %}
+{
+  "name": "D4 Product slider",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Fresh picks"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Loved this season"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "D4 Product slider"
+    }
+  ]
+}
+{% endschema %}
