@@ -15,7 +15,7 @@
         {%- for link in menu.links limit: 4 -%}<li><a href="{{ link.url }}" class="d1-lab !text-current relative py-2 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-500 hover:after:scale-x-100 {% if link.active %}after:scale-x-100{% endif %}">{{ link.title }}</a></li>{%- endfor -%}
       </ul></nav>
     </div>
-    <a href="{{ routes.root_url }}" class="d1-h text-[15px] uppercase tracking-[0.5em] ps-[0.5em]" aria-label="{{ shop.name | escape }}">{{ settings.logo_text | default: shop.name }}</a>
+    <a href="{{ routes.root_url }}" class="block" aria-label="{{ shop.name | escape }}">{% render 'logo-img', tone: 'dark', cls: 'max-h-9' %}</a>
     <div class="flex items-center justify-end gap-6">
       {%- if section.settings.show_search -%}<a href="{{ routes.search_url }}" class="d1-lab !text-current hidden sm:inline" aria-label="{{ 'general.search' | t }}">{{ 'general.search' | t }}</a>{%- endif -%}
       {%- if shop.customer_accounts_enabled -%}<a href="{{ routes.account_url }}" class="d1-lab !text-current hidden md:inline">{{ 'general.account' | t | default: 'Account' }}</a>{%- endif -%}
@@ -176,7 +176,7 @@
 
     <div class="flex min-h-0 flex-1 flex-col">
       <div class="flex items-center justify-between px-6 pt-5 lg:px-14 lg:pt-8">
-        <a href="{{ routes.root_url }}" class="text-[26px] leading-none text-bg">{% render 'logo' %}</a>
+        <a href="{{ routes.root_url }}" class="text-[26px] leading-none text-bg">{%- if settings.design == 'd1' -%}{% render 'logo-img', tone: 'light', cls: 'max-h-10' %}{%- else -%}{% render 'logo' %}{%- endif -%}</a>
         <button type="button" class="group/x flex h-11 items-center gap-3 rounded-full border border-bg/25 ps-5 pe-1.5 text-[12px] font-medium tracking-[0.16em] uppercase transition hover:bg-bg hover:text-fg" data-drawer-close aria-label="{{ 'general.close' | t }}">
           <span>{{ 'general.close' | t }}</span>
           <span class="grid size-8 place-items-center rounded-full bg-bg text-fg transition duration-500 group-hover/x:rotate-90 group-hover/x:bg-fg group-hover/x:text-bg">{% render 'icon', name: 'close', class: 'size-4' %}</span>

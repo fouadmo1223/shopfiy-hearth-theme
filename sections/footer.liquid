@@ -4,6 +4,7 @@
 <footer class="relative mt-auto border-t border-line bg-bg text-fg" data-footer>
   <div class="container-x grid gap-14 py-[clamp(56px,8vw,112px)] lg:grid-cols-12">
     <div class="lg:col-span-5">
+      <a href="{{ routes.root_url }}" class="mb-10 block" aria-label="{{ shop.name | escape }}">{% render 'logo-img', tone: 'dark', cls: 'max-h-12' %}</a>
       <p class="d1-lab mb-8">{{ s.eyebrow }}</p>
       <h2 class="d1-h text-[clamp(34px,5vw,80px)]" data-d1-fade>{{ s.heading }}</h2>
       {%- if s.text != blank -%}<p class="mt-6 max-w-sm text-[15px] leading-[1.8] text-muted">{{ s.text }}</p>{%- endif -%}

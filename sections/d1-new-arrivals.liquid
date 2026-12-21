@@ -1,16 +1,20 @@
 <section class="d1 !px-0" id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
-  <div class="container-x mb-10 flex flex-wrap items-end justify-between gap-6">
-    <div><p class="d1-lab mb-4">{{ section.settings.label }}</p><h2 class="d1-h d1-hl" data-d1-mask><span class="d1-mask"><span class="d1-m">{{ section.settings.heading }}</span></span></h2></div>
-    <span class="d1-lab">{{ 'now' | date: '%B %Y' }}</span>
+  <div class="container-x">
+    <header class="mb-14 grid items-end gap-6 md:grid-cols-12">
+      <div class="md:col-span-8"><p class="d1-lab mb-4">{{ section.settings.label }}</p><h2 class="d1-h d1-hl" data-d1-mask><span class="d1-mask"><span class="d1-m">{{ section.settings.heading }}</span></span></h2></div>
+      <div class="flex items-center justify-between gap-6 md:col-span-4 md:justify-end"><span class="d1-lab">{{ 'now' | date: '%B %Y' }}</span><a href="{{ section.settings.collection.url | default: routes.all_products_collection_url }}" class="d1-link">{{ 'general.view_all' | t }} {% render 'icon', name: 'arrow-right', class: 'size-4' %}</a></div>
+    </header>
+    <div class="grid grid-cols-2 gap-x-5 gap-y-12 lg:grid-cols-4" data-stagger="0.12">
+      {%- for product in section.settings.collection.products limit: section.settings.limit -%}
+        <div class="{% cycle '', 'lg:mt-16', '', 'lg:mt-16' %}">
+          <p class="d1-idx mb-3 text-[13px] tracking-[0.2em] text-muted">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</p>
+          {% render 'product-card', product: product, index: forloop.index %}
+        </div>
+      {%- else -%}
+        {%- for i in (1..4) -%}<div class="{% cycle 'c2': '', 'lg:mt-16', '', 'lg:mt-16' %}">{% render 'product-card', index: i %}</div>{%- endfor -%}
+      {%- endfor -%}
+    </div>
   </div>
-  <div class="d1-rail" data-d1-drag data-cursor="Drag" style="--rail-pad: max(24px, calc((100vw - var(--v-page-width, 1400px)) / 2 + 24px))">
-    {%- for product in section.settings.collection.products limit: section.settings.limit -%}
-      <div class="w-[min(68vw,320px)]">{% render 'product-card', product: product, index: forloop.index %}</div>
-    {%- else -%}
-      {%- for i in (1..5) -%}<div class="w-[min(68vw,320px)]">{% render 'product-card', index: i %}</div>{%- endfor -%}
-    {%- endfor -%}
-  </div>
-  <div class="container-x mt-8"><div class="d1-prog" data-d1-prog><i></i></div></div>
 </section>
 {% schema %}
 {

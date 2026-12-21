@@ -1,7 +1,7 @@
 <section class="d1 " id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
   <div class="container-x">
     <header class="mb-10 flex flex-wrap items-end justify-between gap-4"><h2 class="d1-h d1-hm" data-d1-fade>{{ section.settings.heading }}</h2><a href="{{ section.settings.link }}" class="d1-link">{{ section.settings.handle }} {% render 'icon', name: 'arrow-up-right', class: 'size-4' %}</a></header>
-    <div class="grid grid-cols-3 gap-px bg-line md:grid-cols-6">
+    <div class="grid grid-cols-3 gap-px bg-line md:grid-cols-6" data-stagger="0.07">
       {%- for block in section.blocks -%}
         <a href="{{ section.settings.link }}" class="group relative block aspect-square overflow-hidden bg-bg" {{ block.shopify_attributes }}>
           {% render 'd-img', image: block.settings.image, cls: 'size-full object-cover transition duration-[1400ms] group-hover:scale-110', width: 700, sizes: '(min-width:768px) 17vw, 34vw', n: forloop.index %}

@@ -1,0 +1,8 @@
+{% doc %}
+  Design 01 logo as a real PNG (not inline SVG).
+  @param {string} [tone] - 'dark' (ink, for light backgrounds) or 'light' (cream, for dark backgrounds)
+  @param {string} [cls]
+{% enddoc %}
+{%- assign file = 'logo-d1-dark.png' -%}
+{%- if tone == 'light' -%}{%- assign file = 'logo-d1-light.png' -%}{%- endif -%}
+<img src="{{ file | asset_url }}" alt="{{ shop.name | escape }}" width="363" height="120" class="h-auto w-auto {{ cls | default: 'max-h-9' }}" loading="eager" decoding="async">

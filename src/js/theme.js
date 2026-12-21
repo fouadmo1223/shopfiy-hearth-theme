@@ -214,6 +214,8 @@ function closeDrawer(drawer) {
   animate(panel, { x: ['0%', slideFrom(panel)] }, { duration: 0.35, ease: [0.4, 0, 0.2, 1] }).then(done);
 }
 function initDrawers() {
+  // Fixed drawers must live on <body>, or a sticky/filtered header wrapper clips them to its own height
+  document.querySelectorAll('[data-drawer]').forEach((d) => { if (d.parentElement === document.body) return; const old = d.id && Array.from(document.body.children).find((c) => c.id === d.id); if (old) old.remove(); document.body.appendChild(d); });
   document.addEventListener('click', (e) => {
     const opener = e.target.closest('[data-drawer-open]');
     if (opener) {

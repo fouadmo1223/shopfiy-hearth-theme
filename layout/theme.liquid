@@ -22,7 +22,11 @@
     {%- if settings.favicon != blank -%}
       <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64, height: 64 }}">
     {%- else -%}
-      <link rel="icon" type="image/svg+xml" href="{{ 'favicon.svg' | asset_url }}">
+      {%- if settings.design == 'd1' -%}
+        <link rel="icon" type="image/png" href="{{ 'favicon-d1.png' | asset_url }}">
+      {%- else -%}
+        <link rel="icon" type="image/svg+xml" href="{{ 'favicon.svg' | asset_url }}">
+      {%- endif -%}
     {%- endif -%}
 
     <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
