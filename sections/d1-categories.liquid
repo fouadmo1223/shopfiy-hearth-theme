@@ -1,7 +1,7 @@
 <section class="d1 " id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
   <div class="container-x">
     <header class="mb-12 flex items-end justify-between gap-6"><h2 class="d1-h d1-hm" data-d1-fade>{{ section.settings.heading }}</h2><p class="d1-lab hidden md:block">{{ section.settings.label }}</p></header>
-    <div class="grid grid-cols-2 border-s border-t border-line md:grid-cols-3">
+    <div class="grid grid-cols-2 border-s border-t border-line md:grid-cols-3" data-stagger="0.12">
       {%- for block in section.blocks -%}
         {%- assign c = block.settings.collection -%}
         <a href="{{ c.url | default: routes.collections_url }}" class="group relative block border-e border-b border-line p-4 md:p-6" {{ block.shopify_attributes }}>

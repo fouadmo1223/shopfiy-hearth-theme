@@ -254,7 +254,20 @@ function gen(scope, p) {
   });
 }
 
+function stagger2(scope) {
+  all(scope, '[data-stagger]').forEach((box) => {
+    if (motionOff()) return;
+    const items = [...box.children];
+    const gap = parseFloat(box.dataset.stagger) || 0.1;
+    items.forEach((el) => { el.style.opacity = 0; });
+    keep(scope, inView(box, () => {
+      animate(items, { opacity: [0, 1], transform: ['translateY(40px) scale(0.97)', 'translateY(0) scale(1)'] }, { duration: 1.1, delay: stagger(gap), ease: EASE });
+    }, { amount: 0.15 }));
+  });
+}
+
 export function initDesignFx(scope = document) {
+  stagger2(scope);
   d1(scope);
   ['d2', 'd3', 'd4', 'd5'].forEach((p) => gen(scope, p));
 }
