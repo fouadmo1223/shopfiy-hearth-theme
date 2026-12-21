@@ -51,3 +51,5 @@
 .d3 input.d3-field { background: var(--v-bg); border: 2px solid var(--v-fg); border-radius: 0; padding: 18px; font: 400 16px/1 var(--v-font-body); width: 100%; outline: none; }
 .d3 input.d3-field:focus { box-shadow: 5px 5px 0 var(--v-accent); }
 .d3-hov-img { position: fixed; left: 0; top: 0; width: 300px; aspect-ratio: 4 / 5; z-index: 60; pointer-events: none; opacity: 0; overflow: hidden; border: 2px solid var(--v-fg); }
+.d3-track { scroll-snap-type: none; overscroll-behavior-x: contain; }
+.d3-track > * { scroll-snap-align: none; }

@@ -68,12 +68,33 @@ function d1(scope) {
     const upd = () => { if (prog) { const m = rail.scrollWidth - rail.clientWidth; prog.style.transform = `scaleX(${m > 0 ? Math.min(1, Math.abs(rail.scrollLeft) / m) : 1})`; } };
     rail.addEventListener('scroll', upd, { passive: true }); upd();
     if (!fine()) return;
-    let down = false, sx = 0, sl = 0, moved = 0;
+    let down = false, sx = 0, sl = 0, moved = 0, lx = 0, lt = 0, vel = 0, raf = 0;
+    const stop = () => { cancelAnimationFrame(raf); };
     rail.addEventListener('dragstart', (e) => e.preventDefault());
-    rail.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' || e.button !== 0) return; down = true; moved = 0; sx = e.clientX; sl = rail.scrollLeft; rail.classList.add('is-drag'); });
-    window.addEventListener('pointermove', (e) => { if (!down) return; const dx = e.clientX - sx; moved = Math.max(moved, Math.abs(dx)); rail.scrollLeft = sl - dx; });
-    window.addEventListener('pointerup', () => { down = false; rail.classList.remove('is-drag'); });
-    window.addEventListener('pointercancel', () => { down = false; rail.classList.remove('is-drag'); });
+    rail.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' || e.button !== 0) return; stop(); down = true; moved = 0; sx = lx = e.clientX; lt = performance.now(); vel = 0; sl = rail.scrollLeft; });
+    window.addEventListener('pointermove', (e) => {
+      if (!down) return;
+      const dx = e.clientX - sx; moved = Math.max(moved, Math.abs(dx));
+      if (moved < 5) return;
+      if (!rail.classList.contains('is-drag')) rail.classList.add('is-drag');
+      const now = performance.now(), dt = Math.max(1, now - lt);
+      vel = 0.8 * vel + 0.2 * ((lx - e.clientX) / dt); lx = e.clientX; lt = now;
+      rail.scrollLeft = sl - dx;
+    });
+    const release = () => {
+      if (!down) return; down = false;
+      const was = rail.classList.contains('is-drag');
+      if (!was) return;
+      let v = vel * 16;
+      const tick = () => {
+        if (Math.abs(v) < 0.4) { rail.classList.remove('is-drag'); return; }
+        rail.scrollLeft += v; v *= 0.93; raf = requestAnimationFrame(tick);
+      };
+      tick();
+    };
+    window.addEventListener('pointerup', release);
+    window.addEventListener('pointercancel', release);
+    rail.addEventListener('wheel', () => { stop(); rail.classList.remove('is-drag'); }, { passive: true });
     rail.addEventListener('click', (e) => { if (moved > 6) e.preventDefault(); }, true);
   });
   all(scope, '[data-d1-steps]').forEach((box) => {
