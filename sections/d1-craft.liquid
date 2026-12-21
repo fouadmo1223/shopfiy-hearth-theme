@@ -2,9 +2,9 @@
   <div class="container-x" data-d1-steps>
     <div class="grid gap-10 lg:grid-cols-12">
       <div class="lg:col-span-6">
-        <div class="sticky top-[110px]">
+        <div class="lg:sticky lg:top-0 lg:flex lg:h-[100svh] lg:flex-col lg:justify-center">
           <p class="d1-lab mb-6">{{ section.settings.label }}</p>
-          <div class="d1-img d1-fig d1-marks aspect-[4/5] max-h-[calc(100svh-150px)] w-full text-white" data-d1-fig>
+          <div class="d1-img d1-fig d1-marks aspect-[4/5] max-h-[calc(100svh-170px)] w-full text-white" data-d1-fig>
             {%- for block in section.blocks -%}
               <div class="d1-f">{% render 'd-img', image: block.settings.image, cls: 'size-full object-cover', width: 1400, sizes: '50vw', n: forloop.index %}</div>
             {%- endfor -%}
