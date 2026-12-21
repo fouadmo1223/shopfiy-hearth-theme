@@ -1,5 +1,5 @@
 {%- assign s = section.settings -%}
-{%- assign tones = 'bg-fg text-bg,bg-surface text-fg,bg-accent text-on-accent,bg-surface-2 text-fg,bg-fg text-bg' | split: ',' -%}
+{%- assign tones = 'bg-fg text-bg | bg-surface text-fg | bg-accent text-on-accent | bg-surface-2 text-fg | bg-fg text-bg' | split: ' | ' -%}
 <section class="container-x section-y">
   <div class="mb-[clamp(28px,4vw,56px)] max-w-3xl">
     <p class="eyebrow mb-4 text-accent" data-reveal="fade">{{ s.eyebrow }}</p>

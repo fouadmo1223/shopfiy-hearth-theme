@@ -1,5 +1,5 @@
 {%- assign s = section.settings -%}
-{%- assign ratios = 'aspect-[4/5],aspect-square,aspect-[3/4],aspect-[4/5],aspect-[3/4],aspect-square,aspect-[4/5],aspect-[3/4]' | split: ',' -%}
+{%- assign ratios = 'aspect-[4/5] | aspect-square | aspect-[3/4] | aspect-[4/5] | aspect-[3/4] | aspect-square | aspect-[4/5] | aspect-[3/4]' | split: ' | ' -%}
 <section class="container-x section-y">
   <div class="mb-[clamp(28px,4vw,56px)] flex flex-wrap items-end justify-between gap-6">
     <div>

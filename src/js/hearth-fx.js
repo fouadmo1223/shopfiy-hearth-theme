@@ -168,8 +168,9 @@ function initShutter(scope) {
     el.style.clipPath = 'inset(0 0 100% 0)';
     const img = el.querySelector('img, svg, video');
     const delay = parseFloat(el.dataset.shutterDelay || 0);
+    /* Watch the parent: browsers treat a fully clipped element as not on screen, so it would never open. */
     const stop = inView(
-      el,
+      el.parentElement || el,
       () => {
         animate(el, { clipPath: ['inset(0 0 100% 0)', 'inset(0 0 0% 0)'] }, { duration: 1.2, delay, ease: [0.76, 0, 0.18, 1] });
         if (img) animate(img, { scale: [1.25, 1] }, { duration: 1.6, delay, ease: EASE });

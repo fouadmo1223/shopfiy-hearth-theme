@@ -1,5 +1,5 @@
 {%- assign s = section.settings -%}
-{%- assign spans = 'lg:col-span-7 lg:row-span-2,lg:col-span-5,lg:col-span-5,lg:col-span-4,lg:col-span-4,lg:col-span-4' | split: ',' -%}
+{%- assign spans = 'lg:col-span-7 lg:row-span-2 | lg:col-span-5 | lg:col-span-5 | lg:col-span-4 | lg:col-span-4 | lg:col-span-4' | split: ' | ' -%}
 <section class="container-x section-y">
   <div class="mb-[clamp(28px,4vw,56px)] flex flex-wrap items-end justify-between gap-6">
     <div>
