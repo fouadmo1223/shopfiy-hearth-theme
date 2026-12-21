@@ -80,3 +80,25 @@
 @keyframes d1-draw { to { stroke-dashoffset: 0; } }
 @keyframes d1-mark { to { opacity: 0.7; } }
 @media (prefers-reduced-motion: reduce) { .d1-frame svg rect { animation: none; stroke-dashoffset: 0; } .d1-frame::before, .d1-frame::after { animation: none; opacity: 0.7; } }
+
+/* ---- premium product card + asymmetric grid ---- */
+.d1-peek { position: absolute; inset-inline: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; color: var(--v-fg); background: color-mix(in srgb, var(--v-bg) 88%, transparent); backdrop-filter: blur(10px); transform: translateY(101%); transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+.d1-card:hover .d1-peek, .d1-card:focus-within .d1-peek { transform: none; }
+.d1-cap { position: relative; border-top: 1px solid var(--v-line); }
+.d1-cap::before { content: ""; position: absolute; inset-inline: 0; top: -1px; height: 1px; background: var(--v-fg); transform: scaleX(0); transform-origin: left; transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+[dir="rtl"] .d1-cap::before { transform-origin: right; }
+.d1-card:hover .d1-cap::before { transform: scaleX(1); }
+.d1-cap-t { transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+.d1-card:hover .d1-cap-t { transform: translateX(8px); }
+[dir="rtl"] .d1-card:hover .d1-cap-t { transform: translateX(-8px); }
+.d1-card .d1-img > img { scale: 1.07; }
+.d1-card:hover .d1-img > img { scale: 1 !important; }
+.d1-asym .d1-img { aspect-ratio: 4 / 5 !important; }
+.d1-asym > :nth-child(6n+1) .d1-img { aspect-ratio: 3 / 4 !important; }
+.d1-asym > :nth-child(6n+2) .d1-img, .d1-asym > :nth-child(6n) .d1-img { aspect-ratio: 1 / 1 !important; }
+.d1-asym > :nth-child(6n+5) .d1-img { aspect-ratio: 3 / 4 !important; }
+@supports (animation-timeline: view()) {
+  .d1-asym .d1-img { animation: d1-unveil linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+  @keyframes d1-unveil { from { clip-path: inset(18% 0 0 0); } to { clip-path: inset(0); } }
+}
+@media (prefers-reduced-motion: reduce) { .d1-asym .d1-img { animation: none; } }
