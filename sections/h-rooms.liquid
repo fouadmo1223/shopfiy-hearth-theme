@@ -1,0 +1,61 @@
+{%- assign s = section.settings -%}
+<section class="relative" data-hscroll>
+  <div class="flex flex-col justify-center py-[clamp(48px,7vw,96px)] lg:h-screen lg:py-0" data-hscroll-sticky>
+    <div class="container-x mb-8 flex flex-wrap items-end justify-between gap-6 lg:mb-10">
+      <div>
+        <p class="eyebrow mb-4 text-accent" data-reveal="fade">{{ s.eyebrow }}</p>
+        <h2 class="font-heading text-[clamp(40px,6.4vw,104px)] leading-[0.95] tracking-tight" data-split>{{ s.heading }}</h2>
+      </div>
+      <p class="max-w-xs text-[15px] text-muted">{{ s.text }}</p>
+    </div>
+    <div class="overflow-x-auto pb-4 lg:overflow-visible lg:pb-0" data-hscroll-viewport data-lenis-prevent-x>
+      <div class="flex w-max gap-5 px-[var(--page-pad,20px)] lg:gap-8 lg:px-[max(20px,calc((100vw-1400px)/2+20px))]" data-hscroll-track>
+        {%- for block in section.blocks -%}
+          <a href="{{ block.settings.link | default: '#' }}" class="group/r relative block w-[min(72vw,360px)] shrink-0 lg:w-[clamp(300px,25vw,400px)]" data-cursor="{{ 'general.view' | t }}" {{ block.shopify_attributes }}>
+            <div class="relative aspect-[3/4.1] overflow-hidden rounded-t-[999px] rounded-b-card bg-surface">
+              {%- if block.settings.image != blank -%}
+                {{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '450, 900', class: 'size-full object-cover transition duration-[1400ms] group-hover/r:scale-105' }}
+              {%- else -%}
+                {%- capture ph -%}lifestyle-{{ forloop.index | modulo: 2 | plus: 1 }}{%- endcapture -%}
+                {{ ph | placeholder_svg_tag: 'size-full fill-muted/20 transition duration-[1400ms] group-hover/r:scale-105' }}
+              {%- endif -%}
+            </div>
+            <div class="mt-5 flex items-baseline justify-between gap-4">
+              <div>
+                <p class="text-xs text-muted tabular-nums">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</p>
+                <h3 class="font-heading text-[clamp(26px,2.6vw,40px)] leading-none">{{ block.settings.title }}</h3>
+              </div>
+              <span class="text-sm text-muted">{{ block.settings.count }}</span>
+            </div>
+          </a>
+        {%- endfor -%}
+      </div>
+    </div>
+    <div class="container-x mt-8 hidden lg:block"><div class="h-px w-full bg-line"><div class="h-px origin-left bg-fg" style="transform:scaleX(0)" data-hscroll-progress></div></div></div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Rooms (sideways scroll)",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Shop by room" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Start with the room." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Scroll through every room, from the sofa you sink into to the desk you actually enjoy." }
+  ],
+  "blocks": [
+    {
+      "type": "room",
+      "name": "Room",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Living room" },
+        { "type": "text", "id": "count", "label": "Small text", "default": "24 pieces" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "image_picker", "id": "image", "label": "Image" }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [{ "name": "Rooms (sideways scroll)" }]
+}
+{% endschema %}

@@ -1,0 +1,52 @@
+{%- assign s = section.settings -%}
+{%- assign blog = s.blog -%}
+{%- assign fallback = 'How to choose a sofa that lasts|Oak, walnut or ash: a plain guide|Small rooms, big pieces' | split: '|' -%}
+<section class="container-x section-y">
+  <div class="mb-[clamp(28px,4vw,56px)] flex flex-wrap items-end justify-between gap-6">
+    <div>
+      <p class="eyebrow mb-4 text-accent" data-reveal="fade">{{ s.eyebrow }}</p>
+      <h2 class="font-heading text-[clamp(40px,6.4vw,104px)] leading-[0.95] tracking-tight" data-split>{{ s.heading }}</h2>
+    </div>
+    <a href="{{ blog.url | default: routes.root_url }}" class="h-link text-[15px] font-medium" data-reveal>{{ s.button }}</a>
+  </div>
+  <ul class="grid gap-x-6 gap-y-12 md:grid-cols-3" role="list" data-lines>
+    {%- if blog != blank and blog.articles_count > 0 -%}
+      {%- for article in blog.articles limit: 3 -%}
+        <li class="group/j {% if forloop.index == 2 %}md:mt-14{% endif %}">
+          <a href="{{ article.url }}" class="block" data-cursor="{{ 'general.view' | t }}">
+            <div class="relative aspect-[4/5] overflow-hidden rounded-card bg-surface">
+              {%- if article.image -%}
+                {{ article.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '450, 900', class: 'size-full object-cover transition duration-[1400ms] group-hover/j:scale-105' }}
+              {%- else -%}
+                {{ 'lifestyle-1' | placeholder_svg_tag: 'size-full fill-muted/20' }}
+              {%- endif -%}
+            </div>
+            <p class="mt-5 text-sm text-muted">{{ article.published_at | time_tag: format: 'date' }}</p>
+            <h3 class="mt-2 font-heading text-[clamp(26px,2.4vw,38px)] leading-[1.05] transition-colors duration-500 group-hover/j:text-accent">{{ article.title }}</h3>
+          </a>
+        </li>
+      {%- endfor -%}
+    {%- else -%}
+      {%- for title in fallback -%}
+        <li class="{% if forloop.index == 2 %}md:mt-14{% endif %}">
+          <div class="aspect-[4/5] overflow-hidden rounded-card bg-surface">{{ 'lifestyle-1' | placeholder_svg_tag: 'size-full fill-muted/20' }}</div>
+          <p class="mt-5 text-sm text-muted">{{ 'now' | date: '%b %Y' }}</p>
+          <h3 class="mt-2 font-heading text-[clamp(26px,2.4vw,38px)] leading-[1.05]">{{ title }}</h3>
+        </li>
+      {%- endfor -%}
+    {%- endif -%}
+  </ul>
+</section>
+
+{% schema %}
+{
+  "name": "Journal",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Journal" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Good reading for a good room." },
+    { "type": "blog", "id": "blog", "label": "Blog" },
+    { "type": "text", "id": "button", "label": "Link label", "default": "All articles" }
+  ],
+  "presets": [{ "name": "Journal" }]
+}
+{% endschema %}

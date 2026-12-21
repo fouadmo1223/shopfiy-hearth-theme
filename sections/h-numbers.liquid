@@ -1,0 +1,30 @@
+{%- assign s = section.settings -%}
+<section class="container-x section-y">
+  <div class="grid gap-px overflow-hidden rounded-card bg-line sm:grid-cols-2 lg:grid-cols-4" data-lines>
+    {%- for block in section.blocks -%}
+      <div class="flex flex-col justify-between gap-12 bg-bg p-6 lg:p-8" {{ block.shopify_attributes }}>
+        <p class="text-sm text-muted">{{ block.settings.label }}</p>
+        <p class="font-heading text-[clamp(56px,7vw,112px)] leading-none tracking-tight tabular-nums"><span data-count="{{ block.settings.value | strip }}" data-count-suffix="{{ block.settings.suffix }}">0</span></p>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Numbers",
+  "blocks": [
+    {
+      "type": "number",
+      "name": "Number",
+      "settings": [
+        { "type": "text", "id": "value", "label": "Number", "default": "2400" },
+        { "type": "text", "id": "suffix", "label": "Suffix", "default": "+" },
+        { "type": "text", "id": "label", "label": "Label", "default": "Homes furnished" }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [{ "name": "Numbers" }]
+}
+{% endschema %}

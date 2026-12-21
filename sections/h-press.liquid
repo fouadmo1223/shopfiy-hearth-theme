@@ -1,0 +1,31 @@
+{%- assign s = section.settings -%}
+<section class="container-x py-[clamp(40px,6vw,88px)]">
+  <p class="eyebrow mb-8 text-center text-muted" data-reveal="fade">{{ s.eyebrow }}</p>
+  <ul class="flex flex-wrap items-center justify-center gap-x-[clamp(28px,6vw,96px)] gap-y-6" role="list" data-lines>
+    {%- for block in section.blocks -%}
+      <li {{ block.shopify_attributes }}>
+        {%- if block.settings.link != blank -%}<a href="{{ block.settings.link }}" class="font-heading text-[clamp(28px,4vw,60px)] leading-none text-fg/40 transition duration-500 hover:text-fg hover:italic" target="_blank" rel="noopener">{{ block.settings.name }}</a>
+        {%- else -%}<span class="font-heading text-[clamp(28px,4vw,60px)] leading-none text-fg/40 transition duration-500 hover:text-fg hover:italic">{{ block.settings.name }}</span>{%- endif -%}
+      </li>
+    {%- endfor -%}
+  </ul>
+</section>
+
+{% schema %}
+{
+  "name": "As seen in",
+  "settings": [{ "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "As seen in" }],
+  "blocks": [
+    {
+      "type": "name",
+      "name": "Publication",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Name", "default": "Elle Decor" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "max_blocks": 7,
+  "presets": [{ "name": "As seen in" }]
+}
+{% endschema %}

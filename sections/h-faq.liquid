@@ -1,0 +1,47 @@
+{%- assign s = section.settings -%}
+<section class="container-x section-y">
+  <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-[clamp(40px,8vw,140px)]">
+    <div class="lg:sticky lg:top-28 lg:self-start">
+      <p class="eyebrow mb-4 text-accent" data-reveal="fade">{{ s.eyebrow }}</p>
+      <h2 class="font-heading text-[clamp(40px,5.4vw,88px)] leading-[0.95] tracking-tight" data-split>{{ s.heading }}</h2>
+      <p class="mt-6 max-w-[34ch] text-[16px] leading-relaxed text-muted" data-reveal>{{ s.text }}</p>
+      {%- if s.button != blank -%}<a href="{{ s.link | default: '#' }}" class="btn-outline mt-8" data-reveal data-magnetic>{{ s.button }}</a>{%- endif -%}
+    </div>
+    <div class="border-t border-fg" data-lines>
+      {%- for block in section.blocks -%}
+        <details class="group/q border-b border-line" {% if forloop.first %}open{% endif %} {{ block.shopify_attributes }}>
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 [&::-webkit-details-marker]:hidden">
+            <span class="font-heading text-[clamp(22px,2.4vw,34px)] leading-tight transition-colors duration-300 group-hover/q:text-accent">{{ block.settings.question }}</span>
+            <span class="grid size-11 shrink-0 place-items-center rounded-full border border-fg/30 transition duration-500 group-open/q:rotate-45 group-open/q:border-accent group-open/q:bg-accent group-open/q:text-on-accent">{% render 'icon', name: 'plus', class: 'size-5' %}</span>
+          </summary>
+          <div class="max-w-[62ch] pb-7 text-[17px] leading-relaxed text-muted">{{ block.settings.answer }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Questions",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Questions" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Before you buy." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Cannot find your answer? Our team replies within a working day." },
+    { "type": "text", "id": "button", "label": "Button label", "default": "Contact us" },
+    { "type": "url", "id": "link", "label": "Button link" }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "How long does delivery take?" },
+        { "type": "textarea", "id": "answer", "label": "Answer", "default": "In-stock pieces arrive in three to five days. Made-to-order pieces take four to six weeks." }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [{ "name": "Questions" }]
+}
+{% endschema %}

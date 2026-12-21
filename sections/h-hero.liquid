@@ -1,0 +1,65 @@
+{%- assign s = section.settings -%}
+<section class="relative overflow-hidden pt-[clamp(20px,3vw,40px)] pb-[clamp(48px,7vw,104px)]" data-parallax-scope="exit">
+  <div class="container-x grid items-end gap-10 lg:min-h-[calc(100svh-150px)] lg:grid-cols-[1.12fr_0.88fr]" data-hero-exit>
+    <div class="flex flex-col justify-between gap-10 lg:h-full lg:py-6">
+      <p class="eyebrow text-accent" data-reveal="fade">{{ s.eyebrow }}</p>
+      <h1 class="font-heading text-[clamp(52px,9.4vw,168px)] leading-[0.9] tracking-[-0.035em]" data-split>{{ s.heading }}</h1>
+      <div class="flex flex-wrap items-end justify-between gap-8">
+        <p class="max-w-[36ch] text-[17px] leading-relaxed text-muted" data-reveal>{{ s.text }}</p>
+        <div class="flex flex-wrap items-center gap-6" data-reveal>
+          {%- if s.button_1 != blank -%}<a href="{{ s.link_1 | default: routes.all_products_collection_url }}" class="btn-light" data-magnetic>{{ s.button_1 }}</a>{%- endif -%}
+          {%- if s.button_2 != blank -%}<a href="{{ s.link_2 | default: '#' }}" class="h-link text-[15px] font-medium">{{ s.button_2 }}</a>{%- endif -%}
+        </div>
+      </div>
+    </div>
+
+    <div class="relative mx-auto w-full max-w-[560px] lg:max-w-none">
+      <div class="relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-card bg-surface" data-shutter data-cursor="{{ 'general.view' | t }}">
+        <div class="absolute -inset-y-[8%] inset-x-0" data-parallax="0.1">
+          {%- if s.image_1 != blank -%}
+            {{ s.image_1 | image_url: width: 1400 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 990px) 42vw, 90vw', widths: '600, 900, 1200, 1400', class: 'size-full object-cover' }}
+          {%- else -%}
+            {{ 'lifestyle-1' | placeholder_svg_tag: 'size-full fill-muted/20' }}
+          {%- endif -%}
+        </div>
+      </div>
+      <div class="absolute -start-6 -bottom-8 hidden w-[38%] overflow-hidden rounded-card border-[6px] border-bg bg-surface-2 sm:block" data-shutter data-shutter-delay="0.25">
+        <div class="aspect-square">
+          {%- if s.image_2 != blank -%}
+            {{ s.image_2 | image_url: width: 700 | image_tag: loading: 'eager', widths: '350, 700', class: 'size-full object-cover' }}
+          {%- else -%}
+            {{ 'lifestyle-2' | placeholder_svg_tag: 'size-full fill-muted/20' }}
+          {%- endif -%}
+        </div>
+      </div>
+      {%- if s.badge != blank -%}
+        <div class="absolute -end-3 top-[12%] grid size-[118px] place-items-center rounded-full bg-accent text-on-accent sm:-end-8 sm:size-[140px]" aria-hidden="true">
+          <svg viewBox="0 0 120 120" class="absolute inset-0 size-full" style="animation: h-spin 24s linear infinite">
+            <defs><path id="hb-{{ section.id }}" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs>
+            <text font-size="10.5" letter-spacing="2.6" fill="currentColor" style="text-transform:uppercase"><textPath href="#hb-{{ section.id }}">{{ s.badge }} · {{ s.badge }} ·</textPath></text>
+          </svg>
+          <span class="font-heading text-3xl">✦</span>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "New collection" },
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Rooms you will never want to leave." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Solid oak, honest fabrics and quiet shapes, made to be used every day for the next twenty years." },
+    { "type": "text", "id": "button_1", "label": "Button label", "default": "Shop the collection" },
+    { "type": "url", "id": "link_1", "label": "Button link" },
+    { "type": "text", "id": "button_2", "label": "Link label", "default": "Book a design call" },
+    { "type": "url", "id": "link_2", "label": "Link" },
+    { "type": "text", "id": "badge", "label": "Rotating badge text", "default": "Made by hand in Cairo" },
+    { "type": "image_picker", "id": "image_1", "label": "Main image (arch)" },
+    { "type": "image_picker", "id": "image_2", "label": "Small image" }
+  ],
+  "presets": [{ "name": "Hero" }]
+}
+{% endschema %}

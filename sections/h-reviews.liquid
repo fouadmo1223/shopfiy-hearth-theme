@@ -1,0 +1,59 @@
+{%- assign s = section.settings -%}
+{%- assign half = section.blocks.size | divided_by: 2 | plus: 1 -%}
+<section class="section-y overflow-hidden">
+  <div class="container-x mb-[clamp(28px,4vw,56px)] grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
+    <div>
+      <p class="eyebrow mb-4 text-accent" data-reveal="fade">{{ s.eyebrow }}</p>
+      <h2 class="font-heading text-[clamp(40px,6.4vw,104px)] leading-[0.95] tracking-tight" data-split>{{ s.heading }}</h2>
+    </div>
+    <p class="font-heading text-[clamp(28px,3vw,44px)] leading-none" data-reveal>{{ s.score }} <span class="text-accent">★</span><span class="ms-3 font-sans text-sm text-muted">{{ s.score_note }}</span></p>
+  </div>
+  {%- for row in (1..2) -%}
+    <div class="v-marquee mb-4 overflow-hidden" style="--v-marquee-speed: {{ s.speed }}s">
+      <div class="v-marquee-track flex w-max gap-4" style="{% if row == 2 %}animation-direction: reverse;{% endif %}">
+        {%- for pass in (1..2) -%}
+          {%- for block in section.blocks -%}
+            {%- assign in_first = false -%}
+            {%- if forloop.index <= half -%}{%- assign in_first = true -%}{%- endif -%}
+            {%- if row == 1 and in_first or row == 2 and in_first == false or section.blocks.size < 4 -%}
+              <figure class="m-0 flex w-[min(80vw,380px)] shrink-0 flex-col justify-between gap-8 rounded-card border border-line bg-bg p-6" {% if pass == 1 and row == 1 %}{{ block.shopify_attributes }}{% endif %}>
+                <div>
+                  <p class="text-lg tracking-[0.2em] text-accent" aria-label="{{ block.settings.rating }} / 5">{% for i in (1..5) %}{% if i <= block.settings.rating %}★{% else %}<span class="opacity-25">★</span>{% endif %}{% endfor %}</p>
+                  <blockquote class="m-0 mt-4 font-heading text-[22px] leading-[1.25]">{{ block.settings.quote }}</blockquote>
+                </div>
+                <figcaption class="text-sm text-muted"><span class="text-fg">{{ block.settings.name }}</span> · {{ block.settings.place }}</figcaption>
+              </figure>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- endfor -%}
+</section>
+
+{% schema %}
+{
+  "name": "Reviews (two rows)",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Reviews" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Said at the dinner table." },
+    { "type": "text", "id": "score", "label": "Score", "default": "4.9" },
+    { "type": "text", "id": "score_note", "label": "Score note", "default": "from 1,800 reviews" },
+    { "type": "range", "id": "speed", "label": "Seconds per loop", "min": 20, "max": 120, "step": 5, "default": 70 }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "textarea", "id": "quote", "label": "Quote", "default": "Best purchase we have made for the flat. It still feels new after two years." },
+        { "type": "text", "id": "name", "label": "Name", "default": "Salma K." },
+        { "type": "text", "id": "place", "label": "Place", "default": "New Cairo" },
+        { "type": "range", "id": "rating", "label": "Stars", "min": 1, "max": 5, "step": 1, "default": 5 }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [{ "name": "Reviews (two rows)" }]
+}
+{% endschema %}

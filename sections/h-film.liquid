@@ -1,0 +1,38 @@
+{%- assign s = section.settings -%}
+<section class="relative h-[230vh]" data-expand>
+  <div class="sticky top-0 flex h-screen items-center justify-center overflow-hidden">
+    <div class="absolute inset-0 bg-fg" data-expand-media>
+      {%- if s.image != blank -%}
+        {{ s.image | image_url: width: 2400 | image_tag: loading: 'lazy', sizes: '100vw', widths: '900, 1400, 2000, 2400', class: 'absolute inset-0 size-full object-cover' }}
+      {%- else -%}
+        {{ 'lifestyle-2' | placeholder_svg_tag: 'absolute inset-0 size-full fill-bg/10' }}
+      {%- endif -%}
+      <div class="absolute inset-0 bg-gradient-to-t from-fg/85 via-fg/25 to-fg/10"></div>
+    </div>
+    <div class="container-x pointer-events-none absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-8 pb-[clamp(32px,6vw,80px)] text-bg" data-expand-copy>
+      <div>
+        <p class="eyebrow mb-5 text-bg/70">{{ s.eyebrow }}</p>
+        <h2 class="max-w-[12ch] font-heading text-[clamp(52px,10vw,170px)] leading-[0.9] tracking-[-0.03em]">{{ s.heading }}</h2>
+      </div>
+      <div class="pointer-events-auto max-w-sm">
+        <p class="text-lg leading-relaxed text-bg/80">{{ s.text }}</p>
+        {%- if s.button != blank -%}<a href="{{ s.link | default: '#' }}" class="btn mt-7 bg-bg text-fg hover:bg-accent hover:text-on-accent" data-magnetic>{{ s.button }}</a>{%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Full-screen scene",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The workshop" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Made slowly, on purpose." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Thirty makers, one workshop and a rule that nothing leaves until we would put it in our own home." },
+    { "type": "text", "id": "button", "label": "Button label", "default": "Visit the workshop" },
+    { "type": "url", "id": "link", "label": "Button link" }
+  ],
+  "presets": [{ "name": "Full-screen scene" }]
+}
+{% endschema %}

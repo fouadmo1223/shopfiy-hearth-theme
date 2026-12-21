@@ -1,122 +1,201 @@
 {
   "sections": {
     "hero": {
-      "type": "hearth-hero",
+      "type": "h-hero",
       "settings": {
-        "eyebrow": "Furniture for slower living",
-        "eyebrow_2": "Free delivery over 5,000 EGP",
-        "heading": "Rooms you'll never want to leave.",
+        "eyebrow": "New collection",
+        "heading": "Rooms you will never want to leave.",
         "text": "Solid oak, honest fabrics and quiet shapes, made to be used every day for the next twenty years.",
         "button_1": "Shop the collection",
         "link_1": "shopify://collections/all",
         "button_2": "Book a design call",
-        "link_2": "shopify://pages/contact"
+        "link_2": "shopify://pages/contact",
+        "badge": "Made by hand in Cairo"
       }
     },
     "ticker": {
-      "type": "marquee",
+      "type": "h-ticker",
       "settings": {
-        "background": "#6E1F2F",
-        "text_color": "#F8EFE6",
-        "tilt": false
-      },
-      "blocks": {
-        "b1": {
-          "type": "text",
-          "settings": {
-            "text": "Solid oak"
-          }
-        },
-        "b2": {
-          "type": "text",
-          "settings": {
-            "text": "Linen and wool"
-          }
-        },
-        "b3": {
-          "type": "text",
-          "settings": {
-            "text": "10 year warranty"
-          }
-        },
-        "b4": {
-          "type": "text",
-          "settings": {
-            "text": "100 night trial"
-          }
-        },
-        "b5": {
-          "type": "text",
-          "settings": {
-            "text": "Made to order"
-          }
-        },
-        "b6": {
-          "type": "text",
-          "settings": {
-            "text": "Free delivery"
-          }
-        }
-      },
-      "block_order": [
-        "b1",
-        "b2",
-        "b3",
-        "b4",
-        "b5",
-        "b6"
-      ]
+        "words": "Solid oak\nLinen and wool\nMade to order\nDelivered and placed\n10 year warranty",
+        "speed": 40
+      }
+    },
+    "intro": {
+      "type": "h-intro",
+      "settings": {
+        "eyebrow": "Our idea",
+        "text": "<p>We make fewer things, <strong>better</strong>. Each piece starts as a drawing, becomes solid wood and honest fabric, and arrives at your door ready to stay for life.</p>",
+        "button": "Read our story",
+        "link": "shopify://pages/about"
+      }
     },
     "rooms": {
-      "type": "room-collage",
+      "type": "h-rooms",
       "settings": {
         "eyebrow": "Shop by room",
-        "heading": "Start with the room you live in.",
-        "link_label": "All collections"
+        "heading": "Start with the room.",
+        "text": "Scroll through every room, from the sofa you sink into to the desk you actually enjoy."
       },
       "blocks": {
-        "b1": {
+        "b0": {
           "type": "room",
           "settings": {
             "title": "Living room",
-            "count": "Sofas and tables",
+            "count": "24 pieces",
             "link": "shopify://collections/living-room"
+          }
+        },
+        "b1": {
+          "type": "room",
+          "settings": {
+            "title": "Bedroom",
+            "count": "18 pieces",
+            "link": "shopify://collections/bedroom"
           }
         },
         "b2": {
           "type": "room",
           "settings": {
-            "title": "Bedroom",
-            "count": "Beds and storage",
-            "link": "shopify://collections/bedroom"
+            "title": "Dining",
+            "count": "16 pieces",
+            "link": "shopify://collections/dining"
           }
         },
         "b3": {
           "type": "room",
           "settings": {
-            "title": "Dining",
-            "count": "Tables and chairs",
-            "link": "shopify://collections/dining"
+            "title": "Workspace",
+            "count": "12 pieces",
+            "link": "shopify://collections/workspace"
           }
         },
         "b4": {
           "type": "room",
           "settings": {
-            "title": "Workspace",
-            "count": "Desks and shelves",
-            "link": "shopify://collections/workspace"
-          }
-        },
-        "b5": {
-          "type": "room",
-          "settings": {
             "title": "Entryway",
-            "count": "Benches and mirrors",
+            "count": "9 pieces",
             "link": "shopify://collections/entryway"
           }
         }
       },
       "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ]
+    },
+    "new": {
+      "type": "h-new-arrivals",
+      "settings": {
+        "eyebrow": "Just landed",
+        "heading": "New this season.",
+        "collection": "all",
+        "button": "View all"
+      }
+    },
+    "piece": {
+      "type": "h-feature-product",
+      "settings": {
+        "eyebrow": "Piece of the season",
+        "product": "dune-sofa",
+        "fallback_title": "Dune Sofa",
+        "text": "Deep, low and impossibly comfortable. A solid oak frame, loose wool-blend cushions and a 100 night trial in your own home.",
+        "button": "View the piece",
+        "link_label": "Order fabric samples",
+        "link": "shopify://pages/contact"
+      },
+      "blocks": {
+        "b0": {
+          "type": "spec",
+          "settings": {
+            "label": "Frame",
+            "value": "Solid European oak"
+          }
+        },
+        "b1": {
+          "type": "spec",
+          "settings": {
+            "label": "Fabric",
+            "value": "Wool blend, 12 colours"
+          }
+        },
+        "b2": {
+          "type": "spec",
+          "settings": {
+            "label": "Trial",
+            "value": "100 nights at home"
+          }
+        },
+        "b3": {
+          "type": "spec",
+          "settings": {
+            "label": "Warranty",
+            "value": "10 years"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    "mosaic": {
+      "type": "h-mosaic",
+      "settings": {
+        "eyebrow": "Collections",
+        "heading": "Browse by piece.",
+        "button": "All products"
+      },
+      "blocks": {
+        "b0": {
+          "type": "tile",
+          "settings": {
+            "collection": "living-room",
+            "title": "Living room"
+          }
+        },
+        "b1": {
+          "type": "tile",
+          "settings": {
+            "collection": "bedroom",
+            "title": "Bedroom"
+          }
+        },
+        "b2": {
+          "type": "tile",
+          "settings": {
+            "collection": "dining",
+            "title": "Dining"
+          }
+        },
+        "b3": {
+          "type": "tile",
+          "settings": {
+            "collection": "workspace",
+            "title": "Workspace"
+          }
+        },
+        "b4": {
+          "type": "tile",
+          "settings": {
+            "collection": "entryway",
+            "title": "Entryway"
+          }
+        },
+        "b5": {
+          "type": "tile",
+          "settings": {
+            "collection": "best-sellers",
+            "title": "Best sellers"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
         "b1",
         "b2",
         "b3",
@@ -124,685 +203,466 @@
         "b5"
       ]
     },
-    "trust": {
-      "type": "trust-bar",
+    "materials": {
+      "type": "h-material-wall",
       "settings": {
-        "label": "Store benefits"
+        "eyebrow": "Materials",
+        "heading": "Chosen to age well.",
+        "text": "Hover a swatch. Every fabric and finish is tested for ten years of daily use."
       },
       "blocks": {
-        "b1": {
-          "type": "item",
+        "b0": {
+          "type": "material",
           "settings": {
-            "icon": "truck",
-            "title": "Free delivery",
-            "text": "On orders over 5,000 EGP"
+            "title": "Natural oak",
+            "note": "Oiled, never lacquered.",
+            "color": "#C9A57A"
+          }
+        },
+        "b1": {
+          "type": "material",
+          "settings": {
+            "title": "Smoked walnut",
+            "note": "Rich, dark, slow to age.",
+            "color": "#5C3B2E"
           }
         },
         "b2": {
-          "type": "item",
+          "type": "material",
           "settings": {
-            "icon": "return",
-            "title": "100 night trial",
-            "text": "Return it if it is not right"
+            "title": "Oat linen",
+            "note": "Washed twice before cutting.",
+            "color": "#D9CDB8"
           }
         },
         "b3": {
-          "type": "item",
+          "type": "material",
           "settings": {
-            "icon": "shield",
-            "title": "10 year warranty",
-            "text": "On every frame"
+            "title": "Bordeaux wool",
+            "note": "Dense, warm, moth-treated.",
+            "color": "#6E1F2F"
           }
         },
         "b4": {
-          "type": "item",
+          "type": "material",
           "settings": {
-            "icon": "chat",
-            "title": "Design help",
-            "text": "Talk to a real person"
+            "title": "Sage boucle",
+            "note": "Soft loops, tight weave.",
+            "color": "#8E9A84"
+          }
+        },
+        "b5": {
+          "type": "material",
+          "settings": {
+            "title": "Black steel",
+            "note": "Powder coated by hand.",
+            "color": "#2B2527"
           }
         }
       },
       "block_order": [
+        "b0",
         "b1",
         "b2",
         "b3",
-        "b4"
+        "b4",
+        "b5"
       ]
     },
-    "statement": {
-      "type": "rich-text",
-      "settings": {
-        "eyebrow": "Our idea",
-        "text": "<p>We make fewer things, and we make them properly. Furniture should get better with use, not worse.</p>",
-        "center": true,
-        "button": "Read our story",
-        "link": "shopify://pages/about-us"
-      }
-    },
-    "new": {
-      "type": "product-slider",
-      "settings": {
-        "eyebrow": "New in",
-        "heading": "Just arrived",
-        "text": "The latest pieces from the workshop",
-        "collection": "all"
-      }
-    },
-    "sofa": {
-      "type": "sofa-showcase",
-      "settings": {
-        "eyebrow": "The Dune sofa",
-        "heading": "Deep seats, soft edges, built to last.",
-        "text": "A kiln-dried beech frame, high-resilience foam and washable linen covers. Sit down once and you will understand.",
-        "swatch_label": "Fabric",
-        "swatch_1": "#C7B8A3",
-        "swatch_2": "#6B7358",
-        "swatch_3": "#A9694B",
-        "swatch_4": "#3B3A36",
-        "link_label": "See the details",
-        "product": "dune-sofa"
-      },
+    "numbers": {
+      "type": "h-numbers",
+      "settings": {},
       "blocks": {
-        "b1": {
-          "type": "feature",
+        "b0": {
+          "type": "number",
           "settings": {
-            "label": "Solid beech frame",
-            "top": 62,
-            "left": 30
+            "value": "2400",
+            "suffix": "+",
+            "label": "Homes furnished"
+          }
+        },
+        "b1": {
+          "type": "number",
+          "settings": {
+            "value": "30",
+            "suffix": "",
+            "label": "Makers in the workshop"
           }
         },
         "b2": {
-          "type": "feature",
+          "type": "number",
           "settings": {
-            "label": "Washable linen cover",
-            "top": 38,
-            "left": 55
-          }
-        },
-        "b3": {
-          "type": "feature",
-          "settings": {
-            "label": "Oak legs, hand finished",
-            "top": 84,
-            "left": 72
-          }
-        }
-      },
-      "block_order": [
-        "b1",
-        "b2",
-        "b3"
-      ]
-    },
-    "categories": {
-      "type": "collection-tiles",
-      "settings": {
-        "heading": "Every piece, every room",
-        "text": "Browse by type and find the one that fits your space."
-      },
-      "blocks": {
-        "b1": {
-          "type": "tile",
-          "settings": {
-            "title": "Seating",
-            "text": "Sofas, armchairs and benches",
-            "collection": "living-room",
-            "button": "Shop seating"
-          }
-        },
-        "b2": {
-          "type": "tile",
-          "settings": {
-            "title": "Tables",
-            "text": "Dining, coffee and side tables",
-            "collection": "dining",
-            "button": "Shop tables"
-          }
-        },
-        "b3": {
-          "type": "tile",
-          "settings": {
-            "title": "Storage",
-            "text": "Shelves, sideboards and chests",
-            "collection": "workspace",
-            "button": "Shop storage"
-          }
-        }
-      },
-      "block_order": [
-        "b1",
-        "b2",
-        "b3"
-      ]
-    },
-    "edit": {
-      "type": "collection-tabs",
-      "settings": {
-        "heading": "The edit"
-      },
-      "blocks": {
-        "b1": {
-          "type": "tab",
-          "settings": {
-            "title": "Best sellers",
-            "collection": "best-sellers"
-          }
-        },
-        "b2": {
-          "type": "tab",
-          "settings": {
-            "title": "New in",
-            "collection": "all"
-          }
-        },
-        "b3": {
-          "type": "tab",
-          "settings": {
-            "title": "Living room",
-            "collection": "living-room"
-          }
-        }
-      },
-      "block_order": [
-        "b1",
-        "b2",
-        "b3"
-      ]
-    },
-    "stats": {
-      "type": "count-stats",
-      "settings": {
-        "heading": "Made to be kept, not replaced."
-      },
-      "blocks": {
-        "b1": {
-          "type": "stat",
-          "settings": {
-            "value": 10,
+            "value": "10",
             "suffix": " yr",
             "label": "Warranty on every frame"
           }
         },
-        "b2": {
-          "type": "stat",
-          "settings": {
-            "value": 100,
-            "suffix": " nights",
-            "label": "To try it at home"
-          }
-        },
         "b3": {
-          "type": "stat",
+          "type": "number",
           "settings": {
-            "value": 24,
-            "suffix": " days",
-            "label": "From order to your door"
+            "value": "98",
+            "suffix": "%",
+            "label": "Would buy again"
           }
         }
       },
       "block_order": [
+        "b0",
         "b1",
         "b2",
         "b3"
       ]
     },
-    "spotlight": {
-      "type": "product-spotlight",
+    "craft": {
+      "type": "h-craft-stack",
       "settings": {
-        "badge": "Piece of the month",
-        "product": "dune-sofa"
-      }
-    },
-    "process": {
-      "type": "craft-process",
-      "settings": {
-        "eyebrow": "How it's made",
-        "heading": "Slow work, done properly.",
-        "text": "Every piece passes through the same four steps, in the same workshop, by the same hands."
+        "eyebrow": "How it is made",
+        "heading": "Five steps, no shortcuts."
       },
       "blocks": {
+        "b0": {
+          "type": "step",
+          "settings": {
+            "title": "Design",
+            "text": "Every piece starts as a full-size drawing, tested in cardboard before a single plank is cut."
+          }
+        },
         "b1": {
           "type": "step",
           "settings": {
-            "title": "Choose the timber",
-            "text": "We pick kiln-dried oak and beech from certified forests and let it rest before cutting."
+            "title": "Source",
+            "text": "Kiln-dried oak from certified forests, wool and linen from mills we have visited ourselves."
           }
         },
         "b2": {
           "type": "step",
           "settings": {
-            "title": "Cut and join",
-            "text": "Joints are cut by hand and fitted without shortcuts, so they hold for decades."
+            "title": "Build",
+            "text": "Joined, not nailed. Mortise and tenon frames that can be tightened for decades."
           }
         },
         "b3": {
           "type": "step",
           "settings": {
-            "title": "Finish by hand",
-            "text": "Each frame is sanded three times and finished with a hard-wax oil."
+            "title": "Finish",
+            "text": "Hand sanded, oiled twice, and checked under raking light by someone who cares."
           }
         },
         "b4": {
           "type": "step",
           "settings": {
-            "title": "Check and pack",
-            "text": "Every piece is inspected, wrapped in recycled padding and sent to you."
+            "title": "Deliver",
+            "text": "Two people bring it, place it, unwrap it and take the packaging away."
           }
         }
       },
       "block_order": [
+        "b0",
         "b1",
         "b2",
         "b3",
         "b4"
-      ]
-    },
-    "sale": {
-      "type": "promo-bento",
-      "settings": {
-        "eyebrow": "Season sale",
-        "heading": "Up to 30% off\nselected pieces",
-        "link_label": "Shop the sale",
-        "countdown_label": "Ends in",
-        "end_date": "2027-03-01T18:00:00Z",
-        "countdown_link_label": "See all offers",
-        "link": "shopify://collections/best-sellers",
-        "countdown_link": "shopify://collections/all"
-      }
-    },
-    "look": {
-      "type": "shop-the-look",
-      "settings": {
-        "heading": "Shop the room"
-      },
-      "blocks": {
-        "b1": {
-          "type": "hotspot",
-          "settings": {
-            "top": 34,
-            "left": 28,
-            "product": "dune-sofa"
-          }
-        },
-        "b2": {
-          "type": "hotspot",
-          "settings": {
-            "top": 58,
-            "left": 62,
-            "product": "round-coffee-table"
-          }
-        },
-        "b3": {
-          "type": "hotspot",
-          "settings": {
-            "top": 78,
-            "left": 40,
-            "product": "ember-floor-lamp"
-          }
-        }
-      },
-      "block_order": [
-        "b1",
-        "b2",
-        "b3"
       ]
     },
     "film": {
-      "type": "video-banner",
+      "type": "h-film",
       "settings": {
         "eyebrow": "The workshop",
-        "heading": "Where it all begins",
-        "text": "A short look at how a Hearth table is made."
+        "heading": "Made slowly, on purpose.",
+        "text": "Thirty makers, one workshop and a rule that nothing leaves until we would put it in our own home.",
+        "button": "Visit the workshop",
+        "link": "shopify://pages/about"
       }
     },
-    "materials": {
-      "type": "icon-cards",
+    "look": {
+      "type": "h-lookbook",
       "settings": {
-        "heading": "Materials we trust"
+        "eyebrow": "Shop the room",
+        "heading": "Everything you see.",
+        "text": "Tap a dot to meet the piece. Every item in the room is available separately."
       },
       "blocks": {
-        "b1": {
-          "type": "card",
+        "b0": {
+          "type": "hotspot",
           "settings": {
-            "icon": "leaf",
-            "title": "Solid oak",
-            "text": "<p>Certified timber that gets better with age.</p>"
+            "product": "dune-sofa",
+            "label": "Dune Sofa",
+            "top": 58,
+            "left": 32
+          }
+        },
+        "b1": {
+          "type": "hotspot",
+          "settings": {
+            "product": "round-coffee-table",
+            "label": "Coffee table",
+            "top": 74,
+            "left": 54
           }
         },
         "b2": {
-          "type": "card",
+          "type": "hotspot",
           "settings": {
-            "icon": "drop",
-            "title": "Washable linen",
-            "text": "<p>Natural fibre, easy to take off and clean.</p>"
-          }
-        },
-        "b3": {
-          "type": "card",
-          "settings": {
-            "icon": "shield",
-            "title": "Hard-wax oil",
-            "text": "<p>A tough finish that is safe for family homes.</p>"
-          }
-        },
-        "b4": {
-          "type": "card",
-          "settings": {
-            "icon": "sun",
-            "title": "Wool blends",
-            "text": "<p>Warm, durable and naturally stain resistant.</p>"
+            "product": "ember-floor-lamp",
+            "label": "Floor lamp",
+            "top": 30,
+            "left": 82
           }
         }
       },
       "block_order": [
+        "b0",
         "b1",
-        "b2",
-        "b3",
-        "b4"
+        "b2"
       ]
     },
-    "designers": {
-      "type": "team",
+    "best": {
+      "type": "h-bestsellers",
       "settings": {
-        "heading": "The people behind the pieces"
+        "eyebrow": "Most loved",
+        "heading": "Best sellers.",
+        "collection": "best-sellers"
+      }
+    },
+    "promo": {
+      "type": "h-promo",
+      "settings": {
+        "eyebrow": "Winter edit",
+        "big": "−30%",
+        "heading": "On every floor sample.",
+        "text": "Showroom pieces, in perfect condition, going to new homes before the new season arrives.",
+        "button": "Shop the sale",
+        "link": "shopify://collections/all"
+      }
+    },
+    "designers": {
+      "type": "h-designers",
+      "settings": {
+        "eyebrow": "The designers",
+        "heading": "Drawn by people who sit on them."
       },
       "blocks": {
-        "b1": {
-          "type": "person",
+        "b0": {
+          "type": "designer",
           "settings": {
-            "name": "Lina Haddad",
-            "role": "Lead designer"
+            "name": "Nour Aziz",
+            "role": "Seating",
+            "text": "A chair is only finished when someone forgets it is there."
+          }
+        },
+        "b1": {
+          "type": "designer",
+          "settings": {
+            "name": "Omar Fahmy",
+            "role": "Tables",
+            "text": "A good table gets better the more dinners it hosts."
           }
         },
         "b2": {
-          "type": "person",
+          "type": "designer",
           "settings": {
-            "name": "Omar Salem",
-            "role": "Master joiner"
-          }
-        },
-        "b3": {
-          "type": "person",
-          "settings": {
-            "name": "Sara Nabil",
-            "role": "Textile studio"
-          }
-        },
-        "b4": {
-          "type": "person",
-          "settings": {
-            "name": "Youssef Adel",
-            "role": "Finishing"
+            "name": "Layla Mansour",
+            "role": "Storage",
+            "text": "Storage should disappear, and leave the room calmer."
           }
         }
       },
       "block_order": [
+        "b0",
         "b1",
-        "b2",
-        "b3",
-        "b4"
+        "b2"
       ]
     },
     "story": {
-      "type": "brand-story",
+      "type": "h-story",
       "settings": {
-        "eyebrow": "Our story",
-        "heading": "A small workshop with a long view",
-        "text": "<p>Hearth started with one table and a promise to build things that last. Today we still work in small batches and repair what we sell.</p>",
-        "button": "About us"
+        "eyebrow": "Since 2014",
+        "text": "<p>Hearth began with one workbench and one question: why does good furniture have to be <strong>so far away</strong> from the people who use it?</p>",
+        "small": "Today thirty makers work in our Cairo workshop. We still draw, build and finish every piece ourselves, and we still answer every email.",
+        "button": "About Hearth",
+        "link": "shopify://pages/about"
+      }
+    },
+    "compare": {
+      "type": "h-compare",
+      "settings": {
+        "eyebrow": "Why Hearth",
+        "heading": "Built different, on paper too.",
+        "col_1": "Hearth",
+        "col_2": "Flat-pack"
       },
       "blocks": {
-        "b1": {
-          "type": "stat",
+        "b0": {
+          "type": "row",
           "settings": {
-            "value": "2014",
-            "label": "Founded"
+            "label": "Frame",
+            "ours": "Solid oak",
+            "theirs": "Particle board"
+          }
+        },
+        "b1": {
+          "type": "row",
+          "settings": {
+            "label": "Joinery",
+            "ours": "Mortise and tenon",
+            "theirs": "Cam locks"
           }
         },
         "b2": {
-          "type": "stat",
+          "type": "row",
           "settings": {
-            "value": "12",
-            "label": "Makers"
+            "label": "Lifespan",
+            "ours": "20 years and more",
+            "theirs": "3 to 5 years"
           }
         },
         "b3": {
-          "type": "stat",
+          "type": "row",
           "settings": {
-            "value": "40k+",
-            "label": "Homes furnished"
+            "label": "Delivery",
+            "ours": "Placed in your room",
+            "theirs": "Left at the door"
+          }
+        },
+        "b4": {
+          "type": "row",
+          "settings": {
+            "label": "Warranty",
+            "ours": "10 years",
+            "theirs": "1 year"
           }
         }
       },
       "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ]
+    },
+    "services": {
+      "type": "h-services",
+      "settings": {
+        "eyebrow": "Services",
+        "heading": "We help before and after."
+      },
+      "blocks": {
+        "b0": {
+          "type": "service",
+          "settings": {
+            "title": "Design call",
+            "text": "Thirty minutes with a designer, free, no obligation.",
+            "link": "shopify://pages/contact"
+          }
+        },
+        "b1": {
+          "type": "service",
+          "settings": {
+            "title": "Fabric samples",
+            "text": "Up to six swatches posted to you within two days.",
+            "link": "shopify://pages/contact"
+          }
+        },
+        "b2": {
+          "type": "service",
+          "settings": {
+            "title": "White glove delivery",
+            "text": "We carry it in, assemble it and take the packaging away.",
+            "link": "shopify://pages/contact"
+          }
+        },
+        "b3": {
+          "type": "service",
+          "settings": {
+            "title": "Free returns",
+            "text": "Sleep on it for 100 nights. If it is not right, we collect it.",
+            "link": "shopify://pages/contact"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
         "b1",
         "b2",
         "b3"
       ]
     },
-    "consult": {
-      "type": "cta-banner",
+    "journal": {
+      "type": "h-journal",
       "settings": {
-        "style": "dark",
-        "eyebrow": "Free design call",
-        "heading": "Not sure where to start?",
-        "text": "Book 20 minutes with a designer. We will help you choose, measure and plan.",
-        "button": "Book a call",
-        "link": "shopify://pages/contact"
+        "eyebrow": "Journal",
+        "heading": "Good reading for a good room.",
+        "button": "All articles"
       }
     },
     "reviews": {
-      "type": "testimonials",
+      "type": "h-reviews",
       "settings": {
         "eyebrow": "Reviews",
-        "heading": "What our customers say",
+        "heading": "Said at the dinner table.",
         "score": "4.9",
-        "score_text": "Based on 1,200+ reviews",
-        "speed": 8
+        "score_note": "from 1,800 reviews",
+        "speed": 70
       },
       "blocks": {
+        "b0": {
+          "type": "review",
+          "settings": {
+            "quote": "Best purchase we have made for the flat. It still feels new after two years.",
+            "name": "Salma K.",
+            "place": "New Cairo",
+            "rating": 5
+          }
+        },
         "b1": {
           "type": "review",
           "settings": {
-            "rating": 5,
-            "title": "Worth every penny",
-            "quote": "The sofa is even better than the photos. Deep, comfortable and the cover washes perfectly.",
-            "author": "Mona A.",
-            "location": "Cairo"
+            "quote": "The delivery team placed everything and even took the boxes. Unreal.",
+            "name": "Karim A.",
+            "place": "Maadi",
+            "rating": 5
           }
         },
         "b2": {
           "type": "review",
           "settings": {
-            "rating": 5,
-            "title": "Beautifully made",
-            "quote": "Our dining table arrived early and the finish is flawless.",
-            "author": "Karim S.",
-            "location": "Alexandria"
+            "quote": "Heavy, solid and beautiful. You can feel the difference the first time you sit.",
+            "name": "Mona R.",
+            "place": "Zamalek",
+            "rating": 5
           }
         },
         "b3": {
           "type": "review",
           "settings": {
-            "rating": 5,
-            "title": "Great support",
-            "quote": "The design call saved us from buying the wrong size. Thank you.",
-            "author": "Nour H.",
-            "location": "Giza"
+            "quote": "Ordered samples first, chose the oat linen and never looked back.",
+            "name": "Youssef H.",
+            "place": "Sheikh Zayed",
+            "rating": 5
           }
         },
         "b4": {
           "type": "review",
           "settings": {
-            "rating": 5,
-            "title": "Solid and simple",
-            "quote": "You can feel the quality as soon as you lift it.",
-            "author": "Tarek M.",
-            "location": "Mansoura"
-          }
-        }
-      },
-      "block_order": [
-        "b1",
-        "b2",
-        "b3",
-        "b4"
-      ]
-    },
-    "press": {
-      "type": "logo-list",
-      "settings": {
-        "heading": "As featured in"
-      },
-      "blocks": {
-        "b1": {
-          "type": "logo",
-          "settings": {
-            "name": "Home Journal"
-          }
-        },
-        "b2": {
-          "type": "logo",
-          "settings": {
-            "name": "Design Weekly"
-          }
-        },
-        "b3": {
-          "type": "logo",
-          "settings": {
-            "name": "Living Magazine"
-          }
-        },
-        "b4": {
-          "type": "logo",
-          "settings": {
-            "name": "Studio Review"
+            "quote": "Our dining table is the centre of the house now.",
+            "name": "Dina S.",
+            "place": "Heliopolis",
+            "rating": 5
           }
         },
         "b5": {
-          "type": "logo",
+          "type": "review",
           "settings": {
-            "name": "Interior Today"
-          }
-        },
-        "b6": {
-          "type": "logo",
-          "settings": {
-            "name": "The Maker"
+            "quote": "Quiet, honest furniture. Exactly as described.",
+            "name": "Tarek M.",
+            "place": "Alexandria",
+            "rating": 4
           }
         }
       },
       "block_order": [
-        "b1",
-        "b2",
-        "b3",
-        "b4",
-        "b5",
-        "b6"
-      ]
-    },
-    "homes": {
-      "type": "ugc-gallery",
-      "settings": {
-        "heading": "#HearthHomes",
-        "text": "Real rooms from real customers.",
-        "button": "Follow us",
-        "cta_heading": "Tag @hearth",
-        "cta_text": "Share your room and we may feature it."
-      },
-      "blocks": {
-        "b1": {
-          "type": "photo",
-          "settings": {
-            "handle": "#HearthHomes"
-          }
-        },
-        "b2": {
-          "type": "photo",
-          "settings": {
-            "handle": "#HearthHomes"
-          }
-        },
-        "b3": {
-          "type": "photo",
-          "settings": {
-            "handle": "#HearthHomes"
-          }
-        },
-        "b4": {
-          "type": "photo",
-          "settings": {
-            "handle": "#HearthHomes"
-          }
-        },
-        "b5": {
-          "type": "photo",
-          "settings": {
-            "handle": "#HearthHomes"
-          }
-        },
-        "b6": {
-          "type": "photo",
-          "settings": {
-            "handle": "#HearthHomes"
-          }
-        }
-      },
-      "block_order": [
-        "b1",
-        "b2",
-        "b3",
-        "b4",
-        "b5",
-        "b6"
-      ]
-    },
-    "faq": {
-      "type": "faq",
-      "settings": {
-        "heading": "Questions",
-        "text": "<p>Can't find the answer? Talk to us.</p>",
-        "button": "Contact us"
-      },
-      "blocks": {
-        "b1": {
-          "type": "question",
-          "settings": {
-            "question": "How long does delivery take?",
-            "answer": "<p>Most pieces arrive in 3 to 4 weeks. Made to order items take up to 6 weeks.</p>"
-          }
-        },
-        "b2": {
-          "type": "question",
-          "settings": {
-            "question": "Can I return a piece?",
-            "answer": "<p>Yes. You have 100 nights to try it at home and return it if it is not right.</p>"
-          }
-        },
-        "b3": {
-          "type": "question",
-          "settings": {
-            "question": "Do you assemble the furniture?",
-            "answer": "<p>White glove delivery includes placing and assembling every piece in your room.</p>"
-          }
-        },
-        "b4": {
-          "type": "question",
-          "settings": {
-            "question": "What does the warranty cover?",
-            "answer": "<p>Every frame has a 10 year warranty against defects in materials and workmanship.</p>"
-          }
-        },
-        "b5": {
-          "type": "question",
-          "settings": {
-            "question": "Can I see fabrics before I order?",
-            "answer": "<p>Yes. We send free swatches so you can check colour and texture at home.</p>"
-          }
-        }
-      },
-      "block_order": [
+        "b0",
         "b1",
         "b2",
         "b3",
@@ -810,65 +670,266 @@
         "b5"
       ]
     },
-    "showrooms": {
-      "type": "stores",
+    "press": {
+      "type": "h-press",
       "settings": {
-        "heading": "Visit a showroom"
+        "eyebrow": "As seen in"
       },
       "blocks": {
-        "b1": {
-          "type": "store",
+        "b0": {
+          "type": "name",
           "settings": {
-            "title": "Cairo showroom",
-            "address": "<p>Add your address here<br>Sat to Thu, 10am to 9pm</p>"
+            "name": "Elle Decor",
+            "link": ""
+          }
+        },
+        "b1": {
+          "type": "name",
+          "settings": {
+            "name": "Wallpaper",
+            "link": ""
           }
         },
         "b2": {
-          "type": "store",
+          "type": "name",
           "settings": {
-            "title": "Alexandria showroom",
-            "address": "<p>Add your address here<br>Sat to Thu, 10am to 9pm</p>"
+            "name": "Dezeen",
+            "link": ""
+          }
+        },
+        "b3": {
+          "type": "name",
+          "settings": {
+            "name": "Vogue Living",
+            "link": ""
+          }
+        },
+        "b4": {
+          "type": "name",
+          "settings": {
+            "name": "Architectural Digest",
+            "link": ""
           }
         }
       },
       "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ]
+    },
+    "homes": {
+      "type": "h-homes",
+      "settings": {
+        "eyebrow": "In your homes",
+        "heading": "Seen in the wild.",
+        "text": "Tag your room with #HearthAtHome and we may feature it."
+      },
+      "blocks": {
+        "b0": {
+          "type": "home",
+          "settings": {
+            "name": "The Hassan flat",
+            "place": "Zamalek"
+          }
+        },
+        "b1": {
+          "type": "home",
+          "settings": {
+            "name": "Casa Mona",
+            "place": "Maadi"
+          }
+        },
+        "b2": {
+          "type": "home",
+          "settings": {
+            "name": "The Atelier",
+            "place": "Downtown"
+          }
+        },
+        "b3": {
+          "type": "home",
+          "settings": {
+            "name": "Villa Nour",
+            "place": "Sheikh Zayed"
+          }
+        },
+        "b4": {
+          "type": "home",
+          "settings": {
+            "name": "Studio 9",
+            "place": "Garden City"
+          }
+        },
+        "b5": {
+          "type": "home",
+          "settings": {
+            "name": "The Fahmy house",
+            "place": "New Cairo"
+          }
+        },
+        "b6": {
+          "type": "home",
+          "settings": {
+            "name": "Loft 14",
+            "place": "Heliopolis"
+          }
+        },
+        "b7": {
+          "type": "home",
+          "settings": {
+            "name": "Sea House",
+            "place": "Alexandria"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7"
+      ]
+    },
+    "faq": {
+      "type": "h-faq",
+      "settings": {
+        "eyebrow": "Questions",
+        "heading": "Before you buy.",
+        "text": "Cannot find your answer? Our team replies within a working day.",
+        "button": "Contact us",
+        "link": "shopify://pages/contact"
+      },
+      "blocks": {
+        "b0": {
+          "type": "question",
+          "settings": {
+            "question": "How long does delivery take?",
+            "answer": "In-stock pieces arrive in three to five days. Made-to-order pieces take four to six weeks."
+          }
+        },
+        "b1": {
+          "type": "question",
+          "settings": {
+            "question": "Can I try a sofa at home?",
+            "answer": "Yes. Every sofa comes with a 100 night trial. If it is not right, we collect it for free."
+          }
+        },
+        "b2": {
+          "type": "question",
+          "settings": {
+            "question": "Do you assemble the furniture?",
+            "answer": "Our delivery team carries, assembles and places every piece, then removes all packaging."
+          }
+        },
+        "b3": {
+          "type": "question",
+          "settings": {
+            "question": "What is covered by the warranty?",
+            "answer": "Frames are covered for ten years against structural faults. Fabrics for two years."
+          }
+        },
+        "b4": {
+          "type": "question",
+          "settings": {
+            "question": "Can I order fabric samples?",
+            "answer": "Up to six swatches, posted free within two working days."
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ]
+    },
+    "showrooms": {
+      "type": "h-showrooms",
+      "settings": {
+        "eyebrow": "Showrooms",
+        "heading": "Sit on it first.",
+        "button": "Directions"
+      },
+      "blocks": {
+        "b0": {
+          "type": "showroom",
+          "settings": {
+            "city": "Cairo",
+            "address": "12 Brazil Street\nZamalek",
+            "hours": "Daily 10:00 to 21:00",
+            "link": "https://maps.google.com"
+          }
+        },
+        "b1": {
+          "type": "showroom",
+          "settings": {
+            "city": "New Cairo",
+            "address": "Fifth Settlement\nSouth 90 Street",
+            "hours": "Daily 11:00 to 22:00",
+            "link": "https://maps.google.com"
+          }
+        },
+        "b2": {
+          "type": "showroom",
+          "settings": {
+            "city": "Alexandria",
+            "address": "Gleem Bay\nEl Geish Road",
+            "hours": "Daily 11:00 to 21:00",
+            "link": "https://maps.google.com"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
         "b1",
         "b2"
       ]
     },
-    "newsletter": {
-      "type": "newsletter",
+    "cta": {
+      "type": "h-cta-final",
       "settings": {
-        "heading": "Join the list.",
-        "text": "New pieces, workshop news and 10% off your first order."
+        "eyebrow": "Ready when you are",
+        "heading": "Let us furnish your home.",
+        "text": "Browse the collection, order samples, or book a free call with a designer.",
+        "button_1": "Shop everything",
+        "link_1": "shopify://collections/all",
+        "button_2": "Book a design call",
+        "link_2": "shopify://pages/contact"
       }
     }
   },
   "order": [
     "hero",
     "ticker",
+    "intro",
     "rooms",
-    "trust",
-    "statement",
     "new",
-    "sofa",
-    "categories",
-    "edit",
-    "stats",
-    "spotlight",
-    "process",
-    "sale",
-    "look",
-    "film",
+    "piece",
+    "mosaic",
     "materials",
+    "numbers",
+    "craft",
+    "film",
+    "look",
+    "best",
+    "promo",
     "designers",
     "story",
-    "consult",
+    "compare",
+    "services",
+    "journal",
     "reviews",
     "press",
     "homes",
     "faq",
     "showrooms",
-    "newsletter"
+    "cta"
   ]
 }

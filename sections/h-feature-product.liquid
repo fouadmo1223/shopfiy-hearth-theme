@@ -1,0 +1,62 @@
+{%- assign s = section.settings -%}
+{%- assign p = s.product -%}
+<section class="container-x section-y" data-parallax-scope>
+  <div class="grid gap-10 lg:grid-cols-2 lg:gap-[clamp(40px,7vw,120px)]">
+    <a href="{{ p.url | default: '#' }}" class="relative block aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-card bg-surface lg:sticky lg:top-28 lg:self-start" data-clip data-cursor="{{ 'general.view' | t }}">
+      <div class="absolute -inset-y-[6%] inset-x-0" data-parallax="0.08">
+        {%- if p.featured_image -%}
+          {{ p.featured_image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '600, 900, 1400', sizes: '(min-width: 990px) 45vw, 90vw', class: 'size-full object-cover' }}
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'size-full fill-muted/20' }}
+        {%- endif -%}
+      </div>
+    </a>
+    <div class="flex flex-col justify-center py-4">
+      <p class="eyebrow mb-5 text-accent" data-reveal="fade">{{ s.eyebrow }}</p>
+      <h2 class="font-heading text-[clamp(44px,6.6vw,112px)] leading-[0.92] tracking-tight" data-split>{{ p.title | default: s.fallback_title }}</h2>
+      <p class="mt-6 text-2xl tabular-nums" data-reveal>{% if p != blank %}{{ p.price | money }}{% else %}{{ 24900 | money }}{% endif %}</p>
+      <p class="mt-6 max-w-[46ch] text-[17px] leading-relaxed text-muted" data-reveal>{{ s.text | default: p.description | strip_html | truncatewords: 40 }}</p>
+      {%- if section.blocks.size > 0 -%}
+        <dl class="mt-10 border-t border-line" data-lines>
+          {%- for block in section.blocks -%}
+            <div class="flex items-baseline justify-between gap-6 border-b border-line py-4" {{ block.shopify_attributes }}>
+              <dt class="text-sm text-muted">{{ block.settings.label }}</dt>
+              <dd class="text-end text-[17px]">{{ block.settings.value }}</dd>
+            </div>
+          {%- endfor -%}
+        </dl>
+      {%- endif -%}
+      <div class="mt-10 flex flex-wrap items-center gap-5" data-reveal>
+        <a href="{{ p.url | default: routes.all_products_collection_url }}" class="btn-light" data-magnetic>{{ s.button }}</a>
+        {%- if s.link_label != blank -%}<a href="{{ s.link | default: '#' }}" class="h-link text-[15px] font-medium">{{ s.link_label }}</a>{%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Piece of the season",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Piece of the season" },
+    { "type": "product", "id": "product", "label": "Product" },
+    { "type": "text", "id": "fallback_title", "label": "Title when no product", "default": "Dune Sofa" },
+    { "type": "textarea", "id": "text", "label": "Text (leave empty to use the product description)", "default": "Deep, low and impossibly comfortable. A solid oak frame, loose wool-blend cushions and a 100 night trial in your own home." },
+    { "type": "text", "id": "button", "label": "Button label", "default": "View the piece" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "Order fabric samples" },
+    { "type": "url", "id": "link", "label": "Link" }
+  ],
+  "blocks": [
+    {
+      "type": "spec",
+      "name": "Detail",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Frame" },
+        { "type": "text", "id": "value", "label": "Value", "default": "Solid European oak" }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [{ "name": "Piece of the season" }]
+}
+{% endschema %}

@@ -1,0 +1,52 @@
+{%- assign s = section.settings -%}
+{%- assign tones = 'bg-fg text-bg,bg-surface text-fg,bg-accent text-on-accent,bg-surface-2 text-fg,bg-fg text-bg' | split: ',' -%}
+<section class="container-x section-y">
+  <div class="mb-[clamp(28px,4vw,56px)] max-w-3xl">
+    <p class="eyebrow mb-4 text-accent" data-reveal="fade">{{ s.eyebrow }}</p>
+    <h2 class="font-heading text-[clamp(40px,6.4vw,104px)] leading-[0.95] tracking-tight" data-split>{{ s.heading }}</h2>
+  </div>
+  <div class="flex flex-col gap-6" data-stack>
+    {%- for block in section.blocks -%}
+      <article class="sticky top-[calc(96px+var(--stack-i,0)*22px)] grid min-h-[clamp(380px,62vh,560px)] gap-8 overflow-hidden rounded-card p-6 sm:p-10 lg:grid-cols-[1fr_0.8fr] lg:p-14 {{ tones[forloop.index0] | default: 'bg-surface text-fg' }}" data-stack-card {{ block.shopify_attributes }}>
+        <div class="flex flex-col justify-between gap-10">
+          <span class="font-heading text-[clamp(64px,9vw,150px)] leading-none opacity-30 tabular-nums">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+          <div>
+            <h3 class="font-heading text-[clamp(32px,4.2vw,64px)] leading-none tracking-tight">{{ block.settings.title }}</h3>
+            <p class="mt-5 max-w-[44ch] text-[17px] leading-relaxed opacity-75">{{ block.settings.text }}</p>
+          </div>
+        </div>
+        <div class="relative min-h-[220px] overflow-hidden rounded-t-[999px] rounded-b-card bg-black/10">
+          {%- if block.settings.image != blank -%}
+            {{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '450, 900', class: 'absolute inset-0 size-full object-cover' }}
+          {%- else -%}
+            {%- capture ph -%}lifestyle-{{ forloop.index | modulo: 2 | plus: 1 }}{%- endcapture -%}
+            {{ ph | placeholder_svg_tag: 'absolute inset-0 size-full fill-current opacity-10' }}
+          {%- endif -%}
+        </div>
+      </article>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Craft steps",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "How it is made" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Five steps, no shortcuts." }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Design" },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "Every piece starts as a full-size drawing, tested in cardboard before a single plank is cut." },
+        { "type": "image_picker", "id": "image", "label": "Image" }
+      ]
+    }
+  ],
+  "max_blocks": 5,
+  "presets": [{ "name": "Craft steps" }]
+}
+{% endschema %}

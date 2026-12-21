@@ -1,0 +1,60 @@
+{%- assign s = section.settings -%}
+<section class="container-x section-y">
+  <div class="mb-[clamp(28px,4vw,56px)] grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
+    <div>
+      <p class="eyebrow mb-4 text-accent" data-reveal="fade">{{ s.eyebrow }}</p>
+      <h2 class="font-heading text-[clamp(40px,6.4vw,104px)] leading-[0.95] tracking-tight" data-split>{{ s.heading }}</h2>
+    </div>
+    <p class="max-w-sm text-[15px] text-muted">{{ s.text }}</p>
+  </div>
+  <div class="relative aspect-[4/5] overflow-hidden rounded-card bg-surface sm:aspect-[16/10]" data-clip>
+    {%- if s.image != blank -%}
+      {{ s.image | image_url: width: 2000 | image_tag: loading: 'lazy', widths: '800, 1200, 1600, 2000', sizes: '100vw', class: 'absolute inset-0 size-full object-cover' }}
+    {%- else -%}
+      {{ 'lifestyle-1' | placeholder_svg_tag: 'absolute inset-0 size-full fill-muted/20' }}
+    {%- endif -%}
+    {%- for block in section.blocks -%}
+      {%- assign p = block.settings.product -%}
+      <div class="group/h absolute z-10 {% if block.settings.left > 60 %}[--shift:-100%]{% endif %}" style="top: {{ block.settings.top }}%; left: {{ block.settings.left }}%" {{ block.shopify_attributes }}>
+        <button type="button" class="h-hotspot relative grid size-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-bg text-fg shadow-lg" aria-label="{{ p.title | escape }}">
+          <span class="text-lg leading-none">+</span>
+        </button>
+        <a href="{{ p.url | default: '#' }}" class="invisible absolute start-1/2 top-full z-20 mt-4 flex w-[260px] -translate-x-1/2 translate-y-2 items-center gap-4 rounded-card bg-bg p-3 opacity-0 shadow-[0_24px_60px_-20px_rgb(36_26_29/0.5)] transition duration-500 group-hover/h:visible group-hover/h:translate-y-0 group-hover/h:opacity-100 group-focus-within/h:visible group-focus-within/h:translate-y-0 group-focus-within/h:opacity-100 {% if block.settings.left > 60 %}max-sm:-translate-x-[85%]{% endif %}">
+          <span class="size-16 shrink-0 overflow-hidden rounded-[3px] bg-surface">
+            {%- if p.featured_image -%}{{ p.featured_image | image_url: width: 200 | image_tag: loading: 'lazy', class: 'size-full object-cover' }}{%- else -%}{{ 'product-1' | placeholder_svg_tag: 'size-full fill-muted/20' }}{%- endif -%}
+          </span>
+          <span class="min-w-0">
+            <span class="block truncate font-heading text-lg leading-tight">{{ p.title | default: block.settings.label }}</span>
+            <span class="mt-0.5 block text-sm text-muted tabular-nums">{% if p != blank %}{{ p.price | money }}{% endif %}</span>
+          </span>
+        </a>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Shop the room",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Shop the room" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Everything you see." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Tap a dot to meet the piece. Every item in the room is available separately." },
+    { "type": "image_picker", "id": "image", "label": "Room image" }
+  ],
+  "blocks": [
+    {
+      "type": "hotspot",
+      "name": "Hotspot",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "text", "id": "label", "label": "Label when no product", "default": "Piece" },
+        { "type": "range", "id": "top", "label": "Top", "min": 5, "max": 95, "step": 1, "unit": "%", "default": 50 },
+        { "type": "range", "id": "left", "label": "Left", "min": 5, "max": 95, "step": 1, "unit": "%", "default": 50 }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [{ "name": "Shop the room" }]
+}
+{% endschema %}

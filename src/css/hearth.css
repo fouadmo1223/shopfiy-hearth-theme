@@ -140,3 +140,6 @@
 .font-heading.font-bold { font-weight: 400; }
 .font-heading.uppercase { text-transform: none; }
 footer .font-heading { letter-spacing: -0.02em; }
+
+@keyframes h-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { [style*="h-spin"] { animation: none !important; } }

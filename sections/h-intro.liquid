@@ -1,0 +1,23 @@
+{%- assign s = section.settings -%}
+<section class="container-x section-y">
+  <div class="grid gap-10 lg:grid-cols-[220px_1fr]">
+    <p class="eyebrow text-accent lg:pt-4" data-reveal="fade">{{ s.eyebrow }}</p>
+    <div>
+      <div class="font-heading text-[clamp(30px,4.7vw,76px)] leading-[1.06] tracking-tight [&_strong]:text-accent [&_strong]:italic" data-scrub>{{ s.text }}</div>
+      {%- if s.button != blank -%}<a href="{{ s.link | default: '#' }}" class="btn-outline mt-10" data-reveal data-magnetic>{{ s.button }}</a>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Statement",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Our idea" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>We make fewer things, <strong>better</strong>. Each piece starts as a drawing, becomes solid wood and honest fabric, and arrives at your door ready to stay for life.</p>" },
+    { "type": "text", "id": "button", "label": "Button label", "default": "Read our story" },
+    { "type": "url", "id": "link", "label": "Button link" }
+  ],
+  "presets": [{ "name": "Statement" }]
+}
+{% endschema %}

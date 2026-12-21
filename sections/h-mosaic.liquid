@@ -1,0 +1,57 @@
+{%- assign s = section.settings -%}
+{%- assign spans = 'lg:col-span-7 lg:row-span-2,lg:col-span-5,lg:col-span-5,lg:col-span-4,lg:col-span-4,lg:col-span-4' | split: ',' -%}
+<section class="container-x section-y">
+  <div class="mb-[clamp(28px,4vw,56px)] flex flex-wrap items-end justify-between gap-6">
+    <div>
+      <p class="eyebrow mb-4 text-accent" data-reveal="fade">{{ s.eyebrow }}</p>
+      <h2 class="font-heading text-[clamp(40px,6.4vw,104px)] leading-[0.95] tracking-tight" data-split>{{ s.heading }}</h2>
+    </div>
+    <a href="{{ routes.all_products_collection_url }}" class="h-link text-[15px] font-medium" data-reveal>{{ s.button }}</a>
+  </div>
+  <div class="grid gap-3 lg:auto-rows-[clamp(220px,22vw,320px)] lg:grid-cols-12 lg:gap-4">
+    {%- for block in section.blocks -%}
+      {%- assign c = block.settings.collection -%}
+      <a href="{{ c.url | default: '#' }}" class="group/t relative min-h-[260px] overflow-hidden rounded-card bg-surface {{ spans[forloop.index0] }}" data-clip data-cursor="{{ 'general.view' | t }}" {{ block.shopify_attributes }}>
+        {%- assign img = block.settings.image | default: c.featured_image -%}
+        {%- if img -%}
+          {{ img | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '500, 900, 1200', class: 'absolute inset-0 size-full object-cover transition duration-[1400ms] group-hover/t:scale-105' }}
+        {%- else -%}
+          {%- capture ph -%}lifestyle-{{ forloop.index | modulo: 2 | plus: 1 }}{%- endcapture -%}
+          {{ ph | placeholder_svg_tag: 'absolute inset-0 size-full fill-muted/20 transition duration-[1400ms] group-hover/t:scale-105' }}
+        {%- endif -%}
+        <div class="absolute inset-0 bg-gradient-to-t from-fg/70 via-transparent to-transparent"></div>
+        <div class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 text-bg">
+          <div>
+            <h3 class="font-heading text-[clamp(26px,3vw,48px)] leading-none">{{ block.settings.title | default: c.title }}</h3>
+            {%- if c != blank -%}<p class="mt-2 text-sm opacity-75">{{ c.products_count }} {{ 'general.pieces' | t }}</p>{%- endif -%}
+          </div>
+          <span class="grid size-11 shrink-0 place-items-center rounded-full bg-bg text-fg transition duration-500 group-hover/t:bg-accent group-hover/t:text-on-accent">{% render 'icon', name: 'arrow-up-right', class: 'size-5' %}</span>
+        </div>
+      </a>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection mosaic",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Collections" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Browse by piece." },
+    { "type": "text", "id": "button", "label": "Link label", "default": "All products" }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Tile",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "text", "id": "title", "label": "Title (optional)" },
+        { "type": "image_picker", "id": "image", "label": "Image (optional)" }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [{ "name": "Collection mosaic" }]
+}
+{% endschema %}

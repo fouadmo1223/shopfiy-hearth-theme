@@ -1,0 +1,35 @@
+{%- assign s = section.settings -%}
+<section class="container-x section-y">
+  <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-[clamp(40px,8vw,140px)]">
+    <div class="relative aspect-[3/4] w-full max-w-[520px] overflow-hidden rounded-t-[999px] rounded-b-card bg-surface lg:sticky lg:top-28 lg:self-start" data-clip>
+      <div class="absolute -inset-y-[6%] inset-x-0" data-parallax="0.08">
+        {%- if s.image != blank -%}
+          {{ s.image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '500, 800, 1200', class: 'size-full object-cover' }}
+        {%- else -%}
+          {{ 'lifestyle-2' | placeholder_svg_tag: 'size-full fill-muted/20' }}
+        {%- endif -%}
+      </div>
+    </div>
+    <div class="flex flex-col justify-center gap-10 py-6">
+      <p class="eyebrow text-accent" data-reveal="fade">{{ s.eyebrow }}</p>
+      <div class="font-heading text-[clamp(28px,3.8vw,60px)] leading-[1.1] tracking-tight [&_strong]:text-accent [&_strong]:italic" data-scrub>{{ s.text }}</div>
+      <p class="max-w-[52ch] text-[17px] leading-relaxed text-muted" data-reveal>{{ s.small }}</p>
+      {%- if s.button != blank -%}<a href="{{ s.link | default: '#' }}" class="btn-outline self-start" data-reveal data-magnetic>{{ s.button }}</a>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Brand story",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Since 2014" },
+    { "type": "richtext", "id": "text", "label": "Statement", "default": "<p>Hearth began with one workbench and one question: why does good furniture have to be <strong>so far away</strong> from the people who use it?</p>" },
+    { "type": "textarea", "id": "small", "label": "Small text", "default": "Today thirty makers work in our Cairo workshop. We still draw, build and finish every piece ourselves, and we still answer every email." },
+    { "type": "text", "id": "button", "label": "Button label", "default": "About Hearth" },
+    { "type": "url", "id": "link", "label": "Button link" }
+  ],
+  "presets": [{ "name": "Brand story" }]
+}
+{% endschema %}
