@@ -3,9 +3,9 @@
     <div class="relative min-h-[60svh] lg:sticky lg:top-0 lg:h-screen"><div class="absolute inset-0" data-d1-wipe>{% render 'd-img', image: section.settings.image, cls: 'size-full object-cover', width: 1800, sizes: '50vw', n: 8 %}</div></div>
     <div class="relative flex flex-col justify-between gap-16 px-[clamp(24px,5vw,96px)] py-[clamp(48px,10vw,140px)]">
       <p class="d1-lab">{{ section.settings.label }}</p>
-      <div class="flex gap-8">
-        <span class="d1-vert d1-h text-[clamp(60px,12vw,200px)] leading-[0.85] text-line">{{ section.settings.word }}</span>
-        <div class="self-end">
+      <div class="flex items-end gap-8">
+        <span class="d1-vert d1-h max-h-[min(60svh,520px)] shrink-0 overflow-hidden text-[clamp(56px,8vw,128px)] leading-[0.85] text-line">{{ section.settings.word }}</span>
+        <div class="min-w-0 pb-1">
           <h2 class="d1-h d1-hm mb-6" data-d1-fade>{{ section.settings.heading }}</h2>
           <p class="max-w-sm text-[15px] leading-[1.9] text-muted" data-d1-fade="0.15">{{ section.settings.text }}</p>
           {%- if section.settings.button_label != blank -%}<a href="{{ section.settings.button_link }}" class="d1-link mt-10">{{ section.settings.button_label }} {% render 'icon', name: 'arrow-right', class: 'size-4' %}</a>{%- endif -%}

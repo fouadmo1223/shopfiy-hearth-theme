@@ -40,7 +40,7 @@ D1 = [
  ('best', S('d1-bestsellers', collection='best-sellers', limit=8)),
  ('new', S('d1-new-arrivals', collection='all', limit=8)),
  ('look', S('d1-lookbook', image_1=I('bed1'), image_2=I('chair'), image_3=I('dine1'), image_4=I('bed3'))),
- ('type', S('d1-type-image', image=I('room'))),
+ ('type', S('d1-type-image', image=I('living2'))),
  ('spot', S('d1-spotlight', [B('note', text='Solid oak', x=8, y=14)], product='round-coffee-table')),
  ('pins', S('d1-hotspots', [B('pin', product='dune-sofa', x=34, y=62), B('pin', product='round-coffee-table', x=55, y=76), B('pin', product='ember-floor-lamp', x=82, y=45)], image=I('living3'))),
  ('quote', S('d1-testimonials', [B('quote'), B('quote', quote='Quiet, solid and beautifully made. Our dining table is the centre of the house now.', name='Omar K.', place='New Cairo'), B('quote', quote='They delivered, placed and took the packaging away. Nothing else compares.', name='Layla M.', place='Maadi')])),
