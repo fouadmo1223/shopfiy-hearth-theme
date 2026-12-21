@@ -1,5 +1,5 @@
 /* Design 03: Experimental Editorial. Heavy borders, mono captions, giant type, collage and rotation. */
-.d3 { padding-block: var(--pt, 80px) var(--pb, 80px); position: relative; }
+@layer components { .d3 { padding-block: var(--pt, 80px) var(--pb, 80px); position: relative; } }
 .d3-lab { font: 400 11px/1.3 var(--v-font-body); letter-spacing: 0.06em; text-transform: uppercase; }
 .d3-h { font-family: var(--v-font-heading); font-weight: 700; line-height: 0.88; letter-spacing: -0.045em; text-transform: uppercase; }
 .d3-hxl { font-size: clamp(56px, 13vw, 240px); }
@@ -7,7 +7,7 @@
 .d3-hm { font-size: clamp(30px, 4.4vw, 72px); }
 .d3-mask { display: block; overflow: hidden; padding-bottom: 0.06em; }
 .d3-m { display: block; will-change: transform; }
-.d3-img { position: relative; overflow: hidden; background: var(--v-surface); }
+@layer components { .d3-img { position: relative; overflow: hidden; background: var(--v-surface); } }
 .d3-img > img, .d3-img > .d-ph { width: 100%; height: 100%; object-fit: cover; }
 .d3-bd { border: 2px solid var(--v-fg); }
 .d3-bt { border-top: 2px solid var(--v-fg); }

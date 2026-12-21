@@ -1,5 +1,5 @@
 /* Design 04: Organic Contemporary. Soft radii, blobs, pill buttons, earthy greens, gentle floating motion. */
-.d4 { padding-block: var(--pt, 96px) var(--pb, 96px); position: relative; }
+@layer components { .d4 { padding-block: var(--pt, 96px) var(--pb, 96px); position: relative; } }
 .d4-lab { font: 500 12px/1.3 var(--v-font-body); letter-spacing: 0.1em; text-transform: uppercase; color: var(--v-accent); }
 .d4-h { font-family: var(--v-font-heading); font-weight: 400; line-height: 1.04; letter-spacing: -0.02em; font-variation-settings: "SOFT" 100, "WONK" 1; }
 .d4-h em { font-style: italic; color: var(--v-accent); }
@@ -8,7 +8,7 @@
 .d4-hm { font-size: clamp(28px, 3.4vw, 54px); }
 .d4-mask { display: block; overflow: hidden; padding-bottom: 0.1em; }
 .d4-m { display: block; will-change: transform; }
-.d4-img { position: relative; overflow: hidden; background: var(--v-surface); border-radius: var(--d4-r, 32px); }
+@layer components { .d4-img { position: relative; overflow: hidden; background: var(--v-surface); border-radius: var(--d4-r, 32px); } }
 .d4-img > img, .d4-img > .d-ph { width: 100%; height: 100%; object-fit: cover; }
 .d4-blob { border-radius: 58% 42% 55% 45% / 48% 56% 44% 52%; }
 .d4-pill { border-radius: 999px; }

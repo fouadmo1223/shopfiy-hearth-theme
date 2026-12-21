@@ -1,5 +1,5 @@
 /* Design 01: Architectural Minimalism. Hairlines, numbered captions, light type, square corners. */
-.d1 { padding-block: var(--pt, 96px) var(--pb, 96px); position: relative; }
+@layer components { .d1 { padding-block: var(--pt, 96px) var(--pb, 96px); position: relative; } }
 .d1-lab { font: 500 11px/1.2 var(--v-font-body); letter-spacing: 0.22em; text-transform: uppercase; color: var(--v-muted); }
 .d1-idx { font-variant-numeric: tabular-nums; }
 .d1-h { font-family: var(--v-font-heading); font-weight: 300; letter-spacing: -0.025em; line-height: 1.02; text-transform: var(--v-heading-case, none); }
@@ -10,7 +10,7 @@
 [dir="rtl"] .d1-rule { transform-origin: right center; }
 .d1-mask { display: block; overflow: hidden; }
 .d1-m { display: block; will-change: transform; }
-.d1-img { position: relative; overflow: hidden; background: var(--v-surface); }
+@layer components { .d1-img { position: relative; overflow: hidden; background: var(--v-surface); } }
 .d1-img > img, .d1-img > .d-ph { width: 100%; height: 100%; object-fit: cover; }
 .d1-tag { background: var(--v-bg); color: var(--v-fg); font: 500 10px/1 var(--v-font-body); letter-spacing: 0.18em; text-transform: uppercase; padding: 6px 8px; }
 .d1-cap { font: 400 11px/1.5 var(--v-font-body); letter-spacing: 0.08em; color: var(--v-muted); }

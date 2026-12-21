@@ -1,5 +1,5 @@
 /* Design 02: Contemporary Luxury. Dark, warm gold, centred serif, arches, slow cinematic reveals. */
-.d2 { padding-block: var(--pt, 120px) var(--pb, 120px); position: relative; }
+@layer components { .d2 { padding-block: var(--pt, 120px) var(--pb, 120px); position: relative; } }
 .d2-lab { font: 500 11px/1.3 var(--v-font-body); letter-spacing: 0.34em; text-transform: uppercase; color: var(--v-accent); }
 .d2-h { font-family: var(--v-font-heading); font-weight: 300; line-height: 1.04; letter-spacing: 0; }
 .d2-h em { font-style: italic; color: var(--v-accent); }
@@ -8,7 +8,7 @@
 .d2-hm { font-size: clamp(30px, 3.6vw, 58px); }
 .d2-mask { display: block; overflow: hidden; padding-bottom: 0.08em; }
 .d2-m { display: block; will-change: transform; }
-.d2-img { position: relative; overflow: hidden; background: var(--v-surface); }
+@layer components { .d2-img { position: relative; overflow: hidden; background: var(--v-surface); } }
 .d2-img > img, .d2-img > .d-ph { width: 100%; height: 100%; object-fit: cover; }
 .d2-arch { border-radius: 999px 999px 0 0; }
 .d2-frame { position: relative; }
