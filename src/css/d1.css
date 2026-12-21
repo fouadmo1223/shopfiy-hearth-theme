@@ -102,3 +102,6 @@
   @keyframes d1-unveil { from { clip-path: inset(18% 0 0 0); } to { clip-path: inset(0); } }
 }
 @media (prefers-reduced-motion: reduce) { .d1-asym .d1-img { animation: none; } }
+
+/* unlayered .d1-link would otherwise override the Tailwind "absolute" utility */
+.d1-link.absolute { position: absolute; }
