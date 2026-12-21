@@ -1,10 +1,10 @@
 <section class="d1 " id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
   <div class="container-x">
     <header class="mb-10 flex flex-wrap items-end justify-between gap-4"><h2 class="d1-h d1-hm" data-d1-fade>{{ section.settings.heading }}</h2><a href="{{ section.settings.link }}" class="d1-link">{{ section.settings.handle }} {% render 'icon', name: 'arrow-up-right', class: 'size-4' %}</a></header>
-    <div class="columns-2 gap-3 md:columns-3 md:gap-4 lg:columns-4" data-stagger="0.07">
+    <div class="d1-ig grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4" data-stagger="0.07">
       {%- for block in section.blocks -%}
-        <a href="{{ section.settings.link }}" class="group relative mb-3 block break-inside-avoid overflow-hidden bg-surface md:mb-4" {{ block.shopify_attributes }}>
-          {% render 'd-img', image: block.settings.image, cls: 'block h-auto w-full min-h-40 object-cover transition duration-[1400ms] group-hover:scale-105', width: 900, sizes: '(min-width:1024px) 25vw, (min-width:768px) 33vw, 50vw', n: forloop.index %}
+        <a href="{{ section.settings.link }}" class="d1-ig-t group relative block overflow-hidden bg-surface" {{ block.shopify_attributes }}>
+          {% render 'd-img', image: block.settings.image, cls: 'absolute inset-0 size-full object-cover transition duration-[1400ms] group-hover:scale-105', width: 900, sizes: '(min-width:1024px) 25vw, (min-width:768px) 33vw, 50vw', n: forloop.index %}
           <span class="absolute inset-0 grid place-items-center bg-fg/55 text-bg opacity-0 transition-opacity duration-500 group-hover:opacity-100">{% render 'icon', name: 'instagram', class: 'size-6' %}</span>
         </a>
       {%- endfor -%}

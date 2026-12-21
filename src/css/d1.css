@@ -119,3 +119,12 @@
 
 /* swiper css is unlayered, so it beats lg:hidden; hide the phone slider on desktop explicitly */
 @media (min-width: 1024px) { [data-d1-swiper] { display: none !important; } }
+
+/* social gallery: fixed grid so rows end flush (tall tiles on 1st and 4th) */
+@layer components {
+  .d1-ig { grid-auto-rows: clamp(150px, 42vw, 240px); }
+  @media (min-width: 768px) {
+    .d1-ig { grid-auto-rows: clamp(200px, 17vw, 320px); }
+    .d1-ig-t:nth-child(6n+1), .d1-ig-t:nth-child(6n+4) { grid-row: span 2; }
+  }
+}
