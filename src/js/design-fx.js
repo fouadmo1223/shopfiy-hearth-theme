@@ -290,7 +290,7 @@ function write(scope) {
   all(scope, '[data-write]').forEach((el) => {
     if (motionOff()) return;
     const letters = [...el.children];
-    letters.forEach((l) => { l.style.clipPath = isRTL() ? 'inset(-10% 0 -10% 100%)' : 'inset(-10% 100% -10% 0)'; });
+    letters.forEach((l) => { l.style.clipPath = rtl() ? 'inset(-10% 0 -10% 100%)' : 'inset(-10% 100% -10% 0)'; });
     keep(scope, inView(el, () => {
       letters.forEach((l, i) => animate(l, { clipPath: [l.style.clipPath, 'inset(-10% 0% -10% 0%)'] }, { duration: 0.9, delay: i * 0.3, ease: [0.45, 0, 0.2, 1] }));
     }, { amount: 0.4 }));
