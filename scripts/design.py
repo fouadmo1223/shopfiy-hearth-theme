@@ -49,9 +49,37 @@ D1 = [
  ('promo', S('d1-promo', image=I('dine1'))),
  ('news', S('d1-newsletter')),
 ]
-DESIGNS = {'d1': D1}
+D2 = [
+ ('hero', S('d2-hero', image=I('living2'), collection='living-room')),
+ ('statement', S('d2-statement')),
+ ('arches', S('d2-arches', [B('arch', collection='living-room', image=I('living1')), B('arch', collection='dining', image=I('dine2')), B('arch', collection='bedroom', image=I('bed1'))])),
+ ('doors', S('d2-doors', image_a=I('chair'), image_b=I('fire'))),
+ ('carousel', S('d2-carousel', [B('slide', collection=c, image=I(k)) for c,k in [('living-room','living3'),('bedroom','bed3'),('dining','dine1'),('workspace','shelf'),('entryway','side'),('best-sellers','cab')]])),
+ ('spot', S('d2-spotlight', [B('spec'), B('spec', text='Hand-rubbed oil finish'), B('spec', text='Ten-year guarantee')], product='arch-dining-table')),
+ ('tabs', S('d2-tabs', [B('tab', collection=c, image=I(k)) for c,k in [('living-room','living2'),('bedroom','bed1'),('dining','dine2')]])),
+ ('best', S('d2-bestsellers', collection='best-sellers', limit=4)),
+ ('zoom', S('d2-zoom', image=I('fire'))),
+ ('reel', S('d2-reel', [B('frame', image=I(k), caption=c) for k,c in [('living1','The sitting room'),('dine1','The long table'),('bed2','The quiet bedroom'),('cab','The reading wall'),('chair','The corner chair')]])),
+ ('time', S('d2-timeline', [B('moment', image=I('wood')), B('moment', year='2016', title='A showroom in Cairo', text='Our first space where you can sit, touch and take samples home.', image=I('room')), B('moment', year='Today', title='Made to order', text='Each piece is built for one home, finished by hand and delivered with care.', image=I('side'))])),
+ ('duo', S('d2-duo', [B('item', product='dune-sofa', label='Living'), B('item', product='arch-dining-table', label='Dining')])),
+ ('quote', S('d2-quote', [B('quote'), B('quote', quote='The oak table has a presence that photographs cannot capture.', name='Karim S.', place='Zamalek')])),
+ ('pillars', S('d2-pillars', [B('pillar'), B('pillar', icon='shield', title='Ten-year guarantee', text='Frames and joinery covered for a decade.'), B('pillar', icon='leaf', title='Honest materials', text='Solid wood, natural fibres and low-impact oils.'), B('pillar', icon='chat', title='Private concierge', text='Advice from a designer, by appointment or chat.')])),
+ ('swatch', S('d2-swatches', [B('finish', image=I('wood')), B('finish', name='Natural walnut', color='#6b4a32', image=I('linen')), B('finish', name='Ivory linen', color='#d8cdb8', image=I('vase'))])),
+ ('arrivals', S('d2-arrivals', collection='all')),
+ ('atelier', S('d2-atelier', image_a=I('dine2'), image_b=I('wood'))),
+ ('numbers', S('d2-numbers', [B('stat'), B('stat', value='4200', suffix='', label='Homes furnished'), B('stat', value='12', suffix='', label='Master makers'), B('stat', value='10', suffix='-year', label='Guarantee')])),
+ ('press', S('d2-press')),
+ ('private', S('d2-private', image=I('bed1'))),
+ ('sale', S('d2-sale', image=I('living3'))),
+ ('faq', S('d2-faq', [B('qa'), B('qa', question='Can I see fabrics before I order?', answer='Yes. We send up to six free samples to your door.'), B('qa', question='What is your return policy?', answer='Stock pieces can be returned within 14 days. Made-to-order pieces are covered by our guarantee.')])),
+ ('journal', S('d2-journal')),
+ ('gallery', S('d2-gallery', [B('image', image=I(k)) for k in ['living1','bed1','dine1','cab','chair']])),
+ ('news', S('d2-newsletter')),
+]
+DESIGNS = {'d1': D1, 'd2': D2}
 if __name__ == '__main__':
     d = sys.argv[1] if len(sys.argv) > 1 else 'd1'
     # replace handle strings with real handles only where the setting is a resource: Shopify stores the handle
-    json.dump(build(d, DESIGNS[d]), open('templates/index.json', 'w'), indent=2, ensure_ascii=False)
-    print('wrote templates/index.json for', d, len(DESIGNS[d]), 'sections')
+    out = build(d, DESIGNS[d])
+    json.dump(out, open(f'src/designs/index.{d}.json', 'w'), indent=2, ensure_ascii=False)
+    print('wrote src/designs/index.'+d+'.json for', d, len(DESIGNS[d]), 'sections')

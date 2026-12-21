@@ -1,0 +1,90 @@
+<section class="d2 !py-0" id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="relative isolate overflow-hidden bg-surface py-24 text-center"><div class="absolute inset-0 -z-10 opacity-30" data-d2-par="0.08">{% render 'd-img', image: section.settings.image, cls: 'size-full object-cover', width: 2000, sizes: '100vw', n: 7 %}</div>
+    <p class="d2-lab mb-5">{{ section.settings.eyebrow }}</p><h2 class="d2-h d2-hxl" data-d2-rise>{{ section.settings.heading }}</h2><p class="mx-auto mt-4 max-w-md text-fg/75">{{ section.settings.text }}</p>
+    <div class="mt-8 flex items-center justify-center gap-5" data-d2-count data-end="{{ section.settings.end_date }}">{%- assign units = 'days,hours,minutes' | split: ',' -%}{%- for u in units -%}<div class="min-w-[72px] border border-line px-3 py-4"><b class="d2-h block text-4xl font-light" data-unit="{{ u }}">00</b><span class="d2-lab !text-[9px] !text-muted">{{ u }}</span></div>{%- endfor -%}</div>
+    <a href="{{ section.settings.button_link }}" class="d2-btn mt-10">{{ section.settings.button_label }}</a>
+    <script>(function(){var s=document.getElementById('s-{{ section.id }}');var b=s&&s.querySelector('[data-d2-count]');var e=b&&Date.parse(b.dataset.end);if(!e)return;function t(){var d=Math.max(0,e-Date.now());var v={days:Math.floor(d/864e5),hours:Math.floor(d%864e5/36e5),minutes:Math.floor(d%36e5/6e4)};for(var k in v){var n=b.querySelector('[data-unit="'+k+'"]');if(n)n.textContent=String(v[k]).padStart(2,'0');}}t();setInterval(t,30000);})();</script>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "D2 Private sale",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Members only"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The Winter Sale"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Up to 20% on selected pieces, until the last day of the month."
+    },
+    {
+      "type": "text",
+      "id": "end_date",
+      "label": "End date (YYYY-MM-DD)",
+      "default": "2027-01-31"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Shop the sale"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "D2 Private sale"
+    }
+  ]
+}
+{% endschema %}

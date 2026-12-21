@@ -1,0 +1,104 @@
+<section class="d2 " id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="container-x grid gap-14 lg:grid-cols-12"><div class="lg:col-span-4"><p class="d2-lab mb-5">{{ section.settings.eyebrow }}</p><h2 class="d2-h d2-hl" data-d2-rise>{{ section.settings.heading }}</h2><p class="mt-6 max-w-xs leading-[1.9] text-muted">{{ section.settings.text }}</p></div>
+    <div class="d2-acc lg:col-span-8">{%- for block in section.blocks -%}<details {% if forloop.first %}open{% endif %} {{ block.shopify_attributes }}><summary>{{ block.settings.question }}</summary><div>{{ block.settings.answer }}</div></details>{%- endfor -%}</div></div>
+</section>
+{% schema %}
+{
+  "name": "D2 Concierge FAQ",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Concierge"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Questions, answered"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Anything else, our team replies within a day."
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "qa",
+      "name": "Question",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "How long does delivery take?"
+        },
+        {
+          "type": "textarea",
+          "id": "answer",
+          "label": "Answer",
+          "default": "Made-to-order pieces ship in four to six weeks. In-stock pieces arrive within a week."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "D2 Concierge FAQ",
+      "blocks": [
+        {
+          "type": "qa"
+        },
+        {
+          "type": "qa",
+          "settings": {
+            "question": "Can I see fabrics before I order?",
+            "answer": "Yes. We send up to six free samples to your door."
+          }
+        },
+        {
+          "type": "qa",
+          "settings": {
+            "question": "What is your return policy?",
+            "answer": "Stock pieces can be returned within 14 days. Made-to-order pieces are covered by our guarantee."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

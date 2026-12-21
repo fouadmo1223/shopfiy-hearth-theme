@@ -10,7 +10,8 @@
     "build:js": "esbuild src/js/theme.js --bundle --format=iife --target=es2020 --minify --outfile=assets/theme.js",
     "build": "npm run build:css && npm run build:js",
     "check": "shopify theme check",
-    "push": "npm run build && shopify theme push --unpublished"
+    "push": "npm run build && shopify theme push --unpublished",
+    "design": "node scripts/design.js"
   },
   "keywords": [],
   "author": "",

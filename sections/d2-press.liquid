@@ -1,0 +1,60 @@
+<section class="d2 !py-0" id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="overflow-hidden border-y border-line py-10" aria-hidden="true"><div class="v-marquee" data-marquee="{{ 3600 | divided_by: section.settings.speed }}"><div class="v-marquee-track flex w-max" data-marquee-track>{%- for i in (1..2) -%}<div class="flex shrink-0 items-center gap-16 ps-16">{%- assign names = section.settings.names | newline_to_br | split: '<br />' -%}{%- for j in (1..3) -%}{%- for n in names -%}<span class="d2-h whitespace-nowrap text-[clamp(26px,3vw,46px)] italic text-muted">{{ n | strip }}</span><i class="size-[7px] shrink-0 rotate-45 border border-accent"></i>{%- endfor -%}{%- endfor -%}</div>{%- endfor -%}</div></div></div>
+</section>
+{% schema %}
+{
+  "name": "D2 Press ticker",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "names",
+      "label": "Names (one per line)",
+      "default": "Architectural Digest\nElle Decor\nVogue Living\nDwell\nWallpaper"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Seconds per loop",
+      "min": 20,
+      "max": 100,
+      "step": 10,
+      "default": 60
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "D2 Press ticker"
+    }
+  ]
+}
+{% endschema %}

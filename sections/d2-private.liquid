@@ -1,0 +1,88 @@
+<section class="d2 " id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="container-x"><div class="d2-glow relative overflow-hidden border border-line px-6 py-24 text-center md:py-32" data-d2-glow>
+    <div class="absolute inset-0 opacity-25">{% render 'd-img', image: section.settings.image, cls: 'size-full object-cover', width: 1800, sizes: '100vw', n: 8 %}</div>
+    <div class="relative"><p class="d2-lab mb-6">{{ section.settings.eyebrow }}</p><h2 class="d2-h d2-hl mx-auto max-w-[18ch]" data-d2-rise>{{ section.settings.heading }}</h2><p class="mx-auto mt-6 max-w-lg leading-[1.9] text-fg/75">{{ section.settings.text }}</p><div class="mt-10 flex flex-wrap justify-center gap-4"><a href="{{ section.settings.button_link }}" class="d2-btn is-solid" data-magnetic>{{ section.settings.button_label }}</a>{%- if section.settings.phone != blank -%}<a href="tel:{{ section.settings.phone | replace: ' ', '' }}" class="d2-btn">{{ section.settings.phone }}</a>{%- endif -%}</div></div>
+  </div></div>
+</section>
+{% schema %}
+{
+  "name": "D2 Private consultation",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Background image"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "By appointment"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "A private consultation with our designers"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Bring your floor plan or a few photographs. We will propose a composed room, piece by piece."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Book a visit"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "Phone",
+      "default": "+20 100 000 0000"
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "D2 Private consultation"
+    }
+  ]
+}
+{% endschema %}

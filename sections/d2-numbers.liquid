@@ -1,0 +1,103 @@
+<section class="d2 " id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="container-x"><div class="grid grid-cols-2 gap-y-14 text-center lg:grid-cols-4">
+    {%- for block in section.blocks -%}<div class="{% unless forloop.first %}lg:border-s lg:border-line{% endunless %} px-4" {{ block.shopify_attributes }}><p class="d2-h text-[clamp(52px,7vw,112px)] italic leading-none text-accent tabular-nums"><span data-count="{{ block.settings.value | strip }}" data-count-suffix="{{ block.settings.suffix }}">0</span></p><p class="d2-lab mt-5 !text-fg/70">{{ block.settings.label }}</p></div>{%- endfor -%}
+  </div></div>
+</section>
+{% schema %}
+{
+  "name": "D2 Numbers",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat",
+      "settings": [
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Number",
+          "default": "15"
+        },
+        {
+          "type": "text",
+          "id": "suffix",
+          "label": "Suffix",
+          "default": "+"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Years of craft"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "D2 Numbers",
+      "blocks": [
+        {
+          "type": "stat"
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "value": "4200",
+            "suffix": "",
+            "label": "Homes furnished"
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "value": "12",
+            "suffix": "",
+            "label": "Master makers"
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "value": "10",
+            "suffix": "-year",
+            "label": "Guarantee"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -23,6 +23,23 @@
     </div>
   </div>
 </header>
+  {%- when 'd2' -%}
+<header class="d2-hd sticky top-0 z-50 border-b border-transparent bg-bg/80 backdrop-blur-xl transition-colors data-[scrolled]:border-line" data-sticky-header>
+  <div class="container-x grid h-[84px] grid-cols-[1fr_auto_1fr] items-center gap-4">
+    <div class="flex items-center gap-8">
+      <button type="button" class="group/mb flex items-center gap-3 xl:hidden" data-drawer-open="MenuDrawer" aria-controls="MenuDrawer" aria-expanded="false" aria-label="{{ 'general.menu' | t }}"><span class="relative block h-[9px] w-7" aria-hidden="true"><span class="absolute inset-x-0 top-0 h-px bg-current"></span><span class="absolute inset-x-0 bottom-0 h-px bg-current transition-all duration-500 group-hover/mb:w-4"></span></span></button>
+      <nav aria-label="{{ 'general.main_menu' | t }}" class="hidden xl:block"><ul class="flex items-center gap-9" role="list">
+        {%- for link in menu.links limit: 3 -%}<li><a href="{{ link.url }}" class="d2-lab !text-fg relative py-3 transition-colors hover:!text-accent {% if link.active %}!text-accent{% endif %}">{{ link.title }}</a></li>{%- endfor -%}
+      </ul></nav>
+    </div>
+    <a href="{{ routes.root_url }}" class="d2-h text-[26px] tracking-[0.3em] uppercase ps-[0.3em]" aria-label="{{ shop.name | escape }}">{{ settings.logo_text | default: shop.name }}</a>
+    <div class="flex items-center justify-end gap-7">
+      <nav class="hidden xl:block"><ul class="flex items-center gap-9" role="list">{%- for link in menu.links offset: 3 limit: 2 -%}<li><a href="{{ link.url }}" class="d2-lab !text-fg transition-colors hover:!text-accent">{{ link.title }}</a></li>{%- endfor -%}</ul></nav>
+      {%- if section.settings.show_search -%}<a href="{{ routes.search_url }}" class="grid size-10 place-items-center transition-colors hover:text-accent" aria-label="{{ 'general.search' | t }}">{% render 'icon', name: 'search', class: 'size-[18px]' %}</a>{%- endif -%}
+      <a href="{{ routes.cart_url }}" class="relative grid size-10 place-items-center transition-colors hover:text-accent" data-cart-open aria-label="{{ 'general.cart' | t }}">{% render 'icon', name: 'bag', class: 'size-[20px]' %}<span data-cart-count class="absolute -end-0.5 -top-0.5 grid size-[18px] place-items-center rounded-full bg-accent text-[10px] font-semibold text-on-accent">{{ cart.item_count }}</span></a>
+    </div>
+  </div>
+</header>
   {%- else -%}
 <header class="group/hd sticky top-0 z-50 border-b border-transparent bg-bg/85 backdrop-blur-xl transition-colors data-[scrolled]:border-line" data-sticky-header>
   <div class="container-x">

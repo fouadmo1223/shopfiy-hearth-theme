@@ -1,0 +1,101 @@
+<section class="d2 " id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="container-x"><header class="mb-14 text-center"><p class="d2-lab mb-5">{{ section.settings.eyebrow }}</p><h2 class="d2-h d2-hl" data-d2-rise>{{ section.settings.heading }}</h2></header>
+    <div class="grid gap-px bg-line md:grid-cols-2">
+      {%- for block in section.blocks -%}{%- assign p = block.settings.product -%}
+        <a href="{{ p.url }}" class="d2-glow group relative block overflow-hidden bg-bg p-8 text-center md:p-14" data-d2-glow {{ block.shopify_attributes }}>
+          <div class="d2-img d2-arch mx-auto w-full max-w-[380px]" style="aspect-ratio: 3 / 4">{%- assign nn = forloop.index | plus: 11 -%}{% render 'd-img', product: p, image: block.settings.image, cls: 'size-full object-cover transition-transform duration-[2000ms] group-hover:scale-105', width: 900, sizes: '(min-width:768px) 380px, 90vw', n: nn %}</div>
+          <p class="d2-lab mt-8">{{ block.settings.label }}</p><h3 class="d2-h mt-3 text-[clamp(28px,3vw,44px)]">{{ p.title | default: 'Product' }}</h3><p class="mt-2 italic text-muted">{% if p != blank %}{% render 'price', product: p %}{% endif %}</p>
+        </a>
+      {%- endfor -%}
+    </div></div>
+</section>
+{% schema %}
+{
+  "name": "D2 Product duo",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "A pair"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Made to be together"
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Product",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image override"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Living"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 2,
+  "presets": [
+    {
+      "name": "D2 Product duo",
+      "blocks": [
+        {
+          "type": "item"
+        },
+        {
+          "type": "item",
+          "settings": {
+            "label": "Dining"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

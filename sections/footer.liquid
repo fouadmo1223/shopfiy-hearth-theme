@@ -42,6 +42,22 @@
     </div>
   </div>
 </footer>
+  {%- when 'd2' -%}
+<footer class="relative mt-auto border-t border-line bg-bg text-center" data-footer>
+  <div class="container-x py-[clamp(64px,9vw,120px)]">
+    <div class="d2-orn mb-10"><i></i></div>
+    <a href="{{ routes.root_url }}" class="d2-h text-[clamp(34px,5vw,72px)] tracking-[0.3em] uppercase ps-[0.3em]">{{ settings.logo_text | default: shop.name }}</a>
+    <p class="mx-auto mt-6 max-w-md leading-[1.9] text-muted">{{ s.heading }}</p>
+    <div class="mx-auto mt-14 grid max-w-4xl gap-10 text-start sm:grid-cols-2 lg:grid-cols-4">
+      {%- for block in section.blocks -%}<nav aria-label="{{ block.settings.heading | escape }}" {{ block.shopify_attributes }}><h2 class="d2-lab mb-5">{{ block.settings.heading }}</h2><ul class="space-y-3 text-[15px]" role="list">{%- if block.type == 'policies' -%}{%- for policy in shop.policies -%}<li><a href="{{ policy.url }}" class="transition-colors hover:text-accent">{{ policy.title }}</a></li>{%- endfor -%}{%- elsif block.settings.menu != blank -%}{%- for link in block.settings.menu.links -%}<li><a href="{{ link.url }}" class="transition-colors hover:text-accent">{{ link.title }}</a></li>{%- endfor -%}{%- endif -%}</ul></nav>{%- endfor -%}
+      <div><h2 class="d2-lab mb-5">{{ 'general.follow' | t }}</h2><div class="footer-social">{% render 'social-links' %}</div></div>
+    </div>
+  </div>
+  <div class="container-x flex flex-wrap items-center justify-between gap-4 border-t border-line py-6 text-[12px] tracking-[0.12em] text-muted">
+    <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | link_to: routes.root_url }}. {{ powered_by_link }}</p>
+    <div class="flex flex-wrap items-center gap-5">{% render 'localization-form', id: 'FooterLocalization', class: 'flex flex-wrap gap-2', show_country: true %}{%- if s.show_payment_icons -%}<ul class="flex flex-wrap gap-1.5" role="list">{%- for type in shop.enabled_payment_types -%}<li>{{ type | payment_type_svg_tag: class: 'h-5 w-auto' }}</li>{%- endfor -%}</ul>{%- endif -%}<button type="button" class="d2-link" onclick="window.scrollTo({top:0,behavior:'smooth'})">{{ 'general.back_to_top' | t }}</button></div>
+  </div>
+</footer>
   {%- else -%}
 <footer class="relative mt-auto overflow-hidden bg-fg text-bg" data-footer>
   {%- comment -%} 1. Invitation band {%- endcomment -%}
