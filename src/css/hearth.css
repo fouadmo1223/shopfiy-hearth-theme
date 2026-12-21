@@ -158,3 +158,9 @@ footer .font-heading { letter-spacing: -0.02em; }
 
 @keyframes h-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { [style*="h-spin"] { animation: none !important; } }
+
+/* Drag rails: stop the browser dragging the images and selecting text while dragging */
+[data-d1-drag], [data-d2-drag], [data-d3-drag], [data-d4-drag], [data-d5-drag] { user-select: none; -webkit-user-select: none; touch-action: pan-x pan-y; }
+[data-d1-drag] img, [data-d2-drag] img, [data-d3-drag] img, [data-d4-drag] img, [data-d5-drag] img { -webkit-user-drag: none; user-drag: none; pointer-events: none; }
+[data-d1-drag] a, [data-d2-drag] a, [data-d3-drag] a, [data-d4-drag] a, [data-d5-drag] a { -webkit-user-drag: none; }
+[data-d1-drag].is-drag, [data-d2-drag].is-drag, [data-d3-drag].is-drag, [data-d4-drag].is-drag, [data-d5-drag].is-drag { scroll-snap-type: none; scroll-behavior: auto; }

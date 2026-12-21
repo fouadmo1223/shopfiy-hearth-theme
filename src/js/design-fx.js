@@ -67,9 +67,11 @@ function d1(scope) {
     rail.addEventListener('scroll', upd, { passive: true }); upd();
     if (!fine()) return;
     let down = false, sx = 0, sl = 0, moved = 0;
-    rail.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; down = true; moved = 0; sx = e.clientX; sl = rail.scrollLeft; rail.classList.add('is-drag'); });
+    rail.addEventListener('dragstart', (e) => e.preventDefault());
+    rail.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' || e.button !== 0) return; down = true; moved = 0; sx = e.clientX; sl = rail.scrollLeft; rail.classList.add('is-drag'); });
     window.addEventListener('pointermove', (e) => { if (!down) return; const dx = e.clientX - sx; moved = Math.max(moved, Math.abs(dx)); rail.scrollLeft = sl - dx; });
     window.addEventListener('pointerup', () => { down = false; rail.classList.remove('is-drag'); });
+    window.addEventListener('pointercancel', () => { down = false; rail.classList.remove('is-drag'); });
     rail.addEventListener('click', (e) => { if (moved > 6) e.preventDefault(); }, true);
   });
   all(scope, '[data-d1-steps]').forEach((box) => {
@@ -238,9 +240,11 @@ function gen(scope, p) {
     rail.addEventListener('scroll', upd, { passive: true }); upd();
     if (!fine()) return;
     let down = false, sx = 0, sl = 0, moved = 0;
-    rail.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; down = true; moved = 0; sx = e.clientX; sl = rail.scrollLeft; rail.classList.add('is-drag'); });
+    rail.addEventListener('dragstart', (e) => e.preventDefault());
+    rail.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' || e.button !== 0) return; down = true; moved = 0; sx = e.clientX; sl = rail.scrollLeft; rail.classList.add('is-drag'); });
     window.addEventListener('pointermove', (e) => { if (!down) return; const dx = e.clientX - sx; moved = Math.max(moved, Math.abs(dx)); rail.scrollLeft = sl - dx; });
     window.addEventListener('pointerup', () => { down = false; rail.classList.remove('is-drag'); });
+    window.addEventListener('pointercancel', () => { down = false; rail.classList.remove('is-drag'); });
     rail.addEventListener('click', (e) => { if (moved > 6) e.preventDefault(); }, true);
   });
   all(scope, sel('tilt3d')).forEach((el) => {
