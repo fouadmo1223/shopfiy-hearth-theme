@@ -300,7 +300,8 @@ function write(scope) {
 /* data-d1-swiper: touch-friendly slider for the phone version of the horizontal galleries */
 function swipers(scope) {
   all(scope, '[data-d1-swiper]').forEach((el) => {
-    const sw = new Swiper(el, { modules: [FreeMode], slidesPerView: 'auto', spaceBetween: 16, freeMode: { enabled: true, momentumRatio: 0.7 }, grabCursor: true, resistanceRatio: 0.6, touchStartPreventDefault: false });
+    const sw = new Swiper(el, { modules: [FreeMode], slidesPerView: 'auto', spaceBetween: 16, slidesOffsetBefore: 24, slidesOffsetAfter: 24, freeMode: { enabled: true, momentumRatio: 0.7, sticky: false }, grabCursor: true, resistanceRatio: 0.6, threshold: 4, touchStartPreventDefault: false });
+    el.addEventListener('dragstart', (e) => e.preventDefault());
     keep(scope, () => sw.destroy(true, true));
   });
 }

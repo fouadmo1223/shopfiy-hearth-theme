@@ -2,7 +2,7 @@
   <div data-hscroll class="relative">
     <div class="lg:sticky lg:top-0 lg:flex lg:h-[100svh] lg:flex-col lg:justify-center lg:overflow-hidden">
       <div class="container-x mb-8 flex items-end justify-between gap-6"><h2 class="d1-h d1-hm" data-d1-fade>{{ section.settings.heading }}</h2><p class="d1-lab max-lg:hidden">{{ section.settings.hint }}</p></div>
-      <div class="swiper w-full !px-6 lg:hidden" data-d1-swiper>
+      <div class="swiper w-full lg:hidden" data-d1-swiper>
         <div class="swiper-wrapper">
           {%- for block in section.blocks -%}
             <figure class="swiper-slide m-0 !w-[78vw] max-w-[400px]" {{ block.shopify_attributes }}>

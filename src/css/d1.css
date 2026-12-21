@@ -105,3 +105,7 @@
 
 /* unlayered .d1-link would otherwise override the Tailwind "absolute" utility */
 .d1-link.absolute { position: absolute; }
+
+/* swiper galleries: no native image drag ghost, vertical page scroll stays free */
+[data-d1-swiper] { touch-action: pan-y; }
+[data-d1-swiper] img { -webkit-user-drag: none; user-select: none; pointer-events: none; }

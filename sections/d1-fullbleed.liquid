@@ -1,6 +1,6 @@
 <section class="d1 !p-0" id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
   <div class="relative h-[92svh] min-h-[560px] overflow-hidden bg-surface-2" data-clip>
-    <div class="absolute -inset-y-[10%] inset-x-0" data-d1-par="0.1">{% render 'd-img', image: section.settings.image, cls: 'size-full object-cover', width: 2400, sizes: '100vw', n: 7 %}</div>
+    <div class="absolute -inset-y-[10%] inset-x-0" data-d1-par="0.1">{% render 'd-img', image: section.settings.image, cls: 'absolute inset-0 size-full object-cover', width: 2400, sizes: '100vw', n: 7 %}</div>
     <div class="absolute inset-0 bg-black/10"></div>
     <div class="container-x absolute inset-x-0 bottom-10 flex flex-wrap items-end justify-between gap-6 text-white">
       <p class="d1-h d1-hm max-w-[18ch]" data-d1-fade>{{ section.settings.caption }}</p>
