@@ -34,8 +34,6 @@
 .d3-track > * { flex: none; scroll-snap-align: start; }
 .d3-prog { height: 4px; background: var(--v-surface); border: 1px solid var(--v-fg); }
 .d3-prog > i { display: block; height: 100%; background: var(--v-fg); transform-origin: left; transform: scaleX(0); }
-.d3-tab { font: 700 clamp(18px, 2vw, 28px)/1 var(--v-font-heading); text-transform: uppercase; padding: 14px 18px; border: 2px solid var(--v-fg); background: var(--v-bg); text-align: start; transition: background 0.2s, transform 0.2s; }
-.d3-tab[aria-selected="true"] { background: var(--v-fg); color: var(--v-bg); transform: translateX(10px); }
 .d3-panel { display: none; }
 .d3-panel.on { display: block; animation: d3-pop 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
 @keyframes d3-pop { from { opacity: 0; transform: translateY(14px) rotate(-0.6deg); } to { opacity: 1; transform: none; } }
@@ -53,3 +51,29 @@
 .d3-hov-img { position: fixed; left: 0; top: 0; width: 300px; aspect-ratio: 4 / 5; z-index: 60; pointer-events: none; opacity: 0; overflow: hidden; border: 2px solid var(--v-fg); }
 .d3-track { scroll-snap-type: none; overscroll-behavior-x: contain; }
 .d3-track > * { scroll-snap-align: none; }
+
+/* "pick a room" tabs */
+.d3-tab { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: 2.4em 1fr auto 1.2em; align-items: center; gap: 12px; width: 100%; padding: 16px 18px; border: 2px solid var(--v-fg); background: var(--v-bg); color: var(--v-fg); text-align: start; font: 700 clamp(18px, 1.9vw, 26px)/1 var(--v-font-heading); text-transform: uppercase; box-shadow: 4px 4px 0 var(--v-fg); transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s, background 0.3s, color 0.3s; }
+.d3-tab::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--v-accent); transform: scaleX(0); transform-origin: left; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+[dir="rtl"] .d3-tab::before { transform-origin: right; }
+.d3-tab:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--v-fg); }
+.d3-tab:hover::before { transform: scaleX(1); }
+.d3-tab:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--v-fg); }
+.d3-tab__i { font: 700 11px/1 var(--v-font-body); letter-spacing: 0.14em; opacity: 0.6; }
+.d3-tab__n { min-width: 2em; padding: 4px 8px; border: 2px solid currentColor; border-radius: 999px; font: 700 11px/1 var(--v-font-body); text-align: center; letter-spacing: 0.04em; }
+.d3-tab__a { font-size: 0.8em; opacity: 0; transform: translate(-8px, 8px); transition: opacity 0.3s, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+.d3-tab:hover .d3-tab__a { opacity: 1; transform: none; }
+.d3-tab[aria-selected="true"] { background: var(--v-fg); color: var(--v-bg); transform: translateX(14px); box-shadow: 6px 6px 0 var(--v-accent); }
+.d3-tab[aria-selected="true"]::before { transform: scaleX(0); }
+.d3-tab[aria-selected="true"] .d3-tab__i { color: var(--v-accent); opacity: 1; }
+.d3-tab[aria-selected="true"] .d3-tab__a { opacity: 1; transform: none; color: var(--v-accent); }
+[dir="rtl"] .d3-tab[aria-selected="true"] { transform: translateX(-14px); }
+/* panel contents pop in one by one each time a tab opens */
+.d3-panel.on { animation: none; }
+.d3-panel.on .d3-pgrid > * { animation: d3-card-in 0.75s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.d3-panel.on .d3-pgrid > *:nth-child(2) { animation-delay: 0.1s; }
+.d3-panel.on .d3-pgrid > *:nth-child(3) { animation-delay: 0.2s; }
+.d3-panel.on .d3-pgrid > *:nth-child(n+4) { animation-delay: 0.3s; }
+.d3-panel.on > .d3-btn { animation: d3-card-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both; }
+@keyframes d3-card-in { from { opacity: 0; transform: translateY(46px) rotate(-3deg) scale(0.92); clip-path: inset(0 0 100% 0); } to { opacity: 1; transform: none; clip-path: inset(0 0 0 0); } }
+@media (prefers-reduced-motion: reduce) { .d3-panel.on .d3-pgrid > *, .d3-panel.on > .d3-btn { animation: none; } }
