@@ -1,0 +1,116 @@
+<section class="d5 !py-0" id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+<div class="container-x"><div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{%- for block in section.blocks -%}<div class="d5-box group p-7 transition-transform duration-500 hover:-rotate-1 {% cycle 'd5-yellow', 'd5-bg', 'd5-blue', 'd5-bg' %}" data-d5-rise="{{ forloop.index0 | times: 0.08 }}" {{ block.shopify_attributes }}><span class="d5-arrow mb-6 !bg-bg text-fg transition-transform duration-500 group-hover:rotate-[360deg]">{% render 'icon', name: block.settings.icon, class: 'size-5' %}</span><h3 class="d5-h text-[24px] leading-tight">{{ block.settings.title }}</h3><p class="mt-2 text-[15px] font-medium leading-[1.55] opacity-85">{{ block.settings.text }}</p></div>{%- endfor -%}</div></div>
+</section>
+{% schema %}
+{
+  "name": "D5 Perks",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "perk",
+      "name": "Perk",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "truck",
+              "label": "Truck"
+            },
+            {
+              "value": "return",
+              "label": "Return"
+            },
+            {
+              "value": "shield",
+              "label": "Shield"
+            },
+            {
+              "value": "leaf",
+              "label": "Leaf"
+            },
+            {
+              "value": "chat",
+              "label": "Chat"
+            },
+            {
+              "value": "heart",
+              "label": "Heart"
+            },
+            {
+              "value": "box",
+              "label": "Box"
+            }
+          ],
+          "default": "truck"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Free delivery"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "On every order over 5,000 EGP, straight to your door."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "D5 Perks",
+      "blocks": [
+        {
+          "type": "perk"
+        },
+        {
+          "type": "perk"
+        },
+        {
+          "type": "perk"
+        },
+        {
+          "type": "perk"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,88 @@
+<section class="d5 " id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+<div class="container-x"><div class="d5-box d5-yellow relative p-7 md:p-16" data-d5-quotes><span class="d5-h absolute end-8 top-4 text-[clamp(90px,14vw,220px)] leading-none text-accent" aria-hidden="true">”</span><div class="d5-quote relative">{%- for block in section.blocks -%}<figure class="m-0" {{ block.shopify_attributes }}><blockquote class="d5-h max-w-4xl text-[clamp(26px,3.8vw,58px)] leading-[1.05]">{{ block.settings.quote }}</blockquote><figcaption class="mt-8 flex items-center gap-4"><span class="d5-img size-14 !rounded-full">{% render 'd-img', image: block.settings.avatar, cls: 'size-full object-cover', width: 160, sizes: '56px', n: forloop.index %}</span><span class="font-bold">{{ block.settings.name }}<br><span class="font-medium opacity-70">{{ block.settings.place }}</span></span></figcaption></figure>{%- endfor -%}</div><div class="relative mt-10 flex items-center gap-3"><button type="button" class="d5-arrow" data-d5-prev aria-label="{{ 'general.slider.previous' | t }}">{% render 'icon', name: 'arrow-left', class: 'size-4' %}</button><button type="button" class="d5-arrow" data-d5-next aria-label="{{ 'general.slider.next' | t }}">{% render 'icon', name: 'arrow-right', class: 'size-4' %}</button><span class="d5-chip !bg-bg" data-d5-qnum>01</span></div></div></div>
+</section>
+{% schema %}
+{
+  "name": "D5 Quote slider",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "quote",
+      "name": "Quote",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Quote",
+          "default": "It arrived on time, it was heavier than expected, and it looks better than the photos."
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Sara A."
+        },
+        {
+          "type": "text",
+          "id": "place",
+          "label": "Place",
+          "default": "Cairo"
+        },
+        {
+          "type": "image_picker",
+          "id": "avatar",
+          "label": "Image"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "D5 Quote slider",
+      "blocks": [
+        {
+          "type": "quote"
+        },
+        {
+          "type": "quote"
+        },
+        {
+          "type": "quote"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

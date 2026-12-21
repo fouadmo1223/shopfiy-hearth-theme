@@ -1,0 +1,721 @@
+{
+  "sections": {
+    "d501": {
+      "type": "d5-hero",
+      "settings": {
+        "image": "shopify://shop_images/photo-1705326701287-346fc37a2c86.jpg",
+        "collection": "living-room"
+      },
+      "blocks": {
+        "b0": {
+          "type": "float",
+          "settings": {
+            "product": "oslo-armchair"
+          }
+        },
+        "b1": {
+          "type": "float",
+          "settings": {
+            "product": "ember-floor-lamp"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1"
+      ]
+    },
+    "d502": {
+      "type": "d5-ticker",
+      "settings": {}
+    },
+    "d503": {
+      "type": "d5-bento",
+      "settings": {},
+      "blocks": {
+        "b0": {
+          "type": "tile",
+          "settings": {
+            "collection": "living-room",
+            "image": "shopify://shop_images/photo-1646987916641-1f3c8992daa2.jpg"
+          }
+        },
+        "b1": {
+          "type": "tile",
+          "settings": {
+            "collection": "dining",
+            "image": "shopify://shop_images/photo-1765021098997-9dad0afba661.jpg"
+          }
+        },
+        "b2": {
+          "type": "tile",
+          "settings": {
+            "collection": "bedroom",
+            "image": "shopify://shop_images/photo-1644057501622-dfa7dd26dbfb.jpg"
+          }
+        },
+        "b3": {
+          "type": "tile",
+          "settings": {
+            "collection": "workspace",
+            "image": "shopify://shop_images/photo-1778088442532-2a3ed3767931.jpg"
+          }
+        },
+        "b4": {
+          "type": "tile",
+          "settings": {
+            "collection": "entryway",
+            "image": "shopify://shop_images/photo-1628152371231-936cf45eb8f3.jpg"
+          }
+        },
+        "b5": {
+          "type": "tile",
+          "settings": {
+            "collection": "best-sellers",
+            "image": "shopify://shop_images/photo-1759722667550-81316a23d723.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ]
+    },
+    "d504": {
+      "type": "d5-numbers",
+      "settings": {},
+      "blocks": {
+        "b0": {
+          "type": "stat",
+          "settings": {}
+        },
+        "b1": {
+          "type": "stat",
+          "settings": {
+            "value": "48",
+            "suffix": "h",
+            "label": "Average delivery to Cairo"
+          }
+        },
+        "b2": {
+          "type": "stat",
+          "settings": {
+            "value": "10",
+            "suffix": "yr",
+            "label": "Guarantee on frames"
+          }
+        },
+        "b3": {
+          "type": "stat",
+          "settings": {
+            "value": "4.9",
+            "suffix": "/5",
+            "label": "Customer rating"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    "d505": {
+      "type": "d5-stack",
+      "settings": {},
+      "blocks": {
+        "b0": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/photo-1736506159776-22ca388780fa.jpg"
+          }
+        },
+        "b1": {
+          "type": "card",
+          "settings": {
+            "title": "Made by hand",
+            "text": "Joints are cut, sanded and oiled by people, not robots.",
+            "image": "shopify://shop_images/photo-1628152371231-936cf45eb8f3.jpg"
+          }
+        },
+        "b2": {
+          "type": "card",
+          "settings": {
+            "title": "Built to be moved",
+            "text": "Knock-down hardware that survives every apartment you will ever have.",
+            "image": "shopify://shop_images/photo-1713810958247-01dbd76b4a61.jpg"
+          }
+        },
+        "b3": {
+          "type": "card",
+          "settings": {
+            "title": "Delivered and placed",
+            "text": "Our team carries it up, builds it and takes the packaging away.",
+            "image": "shopify://shop_images/photo-1641159930908-e9eb9ccdc002.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    "d506": {
+      "type": "d5-pop",
+      "settings": {
+        "product": "arch-dining-table",
+        "image": "shopify://shop_images/photo-1765021098997-9dad0afba661.jpg"
+      },
+      "blocks": {
+        "b0": {
+          "type": "feat",
+          "settings": {}
+        },
+        "b1": {
+          "type": "feat",
+          "settings": {
+            "text": "Hand-rubbed oil"
+          }
+        },
+        "b2": {
+          "type": "feat",
+          "settings": {
+            "text": "Ten-year guarantee"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2"
+      ]
+    },
+    "d507": {
+      "type": "d5-rail",
+      "settings": {
+        "collection": "all",
+        "limit": 8
+      }
+    },
+    "d508": {
+      "type": "d5-split",
+      "settings": {
+        "image_a": "shopify://shop_images/photo-1550581190-9c1c48d21d6c.jpg",
+        "image_b": "shopify://shop_images/photo-1785528266148-c5fe8a2470a4.jpg"
+      }
+    },
+    "d509": {
+      "type": "d5-list",
+      "settings": {},
+      "blocks": {
+        "b0": {
+          "type": "item",
+          "settings": {
+            "collection": "living-room",
+            "image": "shopify://shop_images/photo-1646987916641-1f3c8992daa2.jpg"
+          }
+        },
+        "b1": {
+          "type": "item",
+          "settings": {
+            "collection": "bedroom",
+            "image": "shopify://shop_images/photo-1698517486200-e89403ea2738.jpg"
+          }
+        },
+        "b2": {
+          "type": "item",
+          "settings": {
+            "collection": "dining",
+            "image": "shopify://shop_images/photo-1765021098997-9dad0afba661.jpg"
+          }
+        },
+        "b3": {
+          "type": "item",
+          "settings": {
+            "collection": "workspace",
+            "image": "shopify://shop_images/photo-1778088442532-2a3ed3767931.jpg"
+          }
+        },
+        "b4": {
+          "type": "item",
+          "settings": {
+            "collection": "entryway",
+            "image": "shopify://shop_images/photo-1628152371231-936cf45eb8f3.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ]
+    },
+    "d510": {
+      "type": "d5-promo",
+      "settings": {
+        "collection": "living-room"
+      }
+    },
+    "d511": {
+      "type": "d5-tabs",
+      "settings": {},
+      "blocks": {
+        "b0": {
+          "type": "tab",
+          "settings": {
+            "collection": "living-room"
+          }
+        },
+        "b1": {
+          "type": "tab",
+          "settings": {
+            "collection": "bedroom"
+          }
+        },
+        "b2": {
+          "type": "tab",
+          "settings": {
+            "collection": "dining"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2"
+      ]
+    },
+    "d512": {
+      "type": "d5-best",
+      "settings": {
+        "collection": "best-sellers",
+        "limit": 8
+      }
+    },
+    "d513": {
+      "type": "d5-benefits",
+      "settings": {},
+      "blocks": {
+        "b0": {
+          "type": "perk",
+          "settings": {}
+        },
+        "b1": {
+          "type": "perk",
+          "settings": {
+            "icon": "return",
+            "title": "30-day returns",
+            "text": "Changed your mind? We collect it and refund you."
+          }
+        },
+        "b2": {
+          "type": "perk",
+          "settings": {
+            "icon": "shield",
+            "title": "Ten-year guarantee",
+            "text": "Frames are covered for a decade, no small print."
+          }
+        },
+        "b3": {
+          "type": "perk",
+          "settings": {
+            "icon": "chat",
+            "title": "Real humans",
+            "text": "Message us any time and a person answers."
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    "d514": {
+      "type": "d5-steps",
+      "settings": {},
+      "blocks": {
+        "b0": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/photo-1736506159776-22ca388780fa.jpg"
+          }
+        },
+        "b1": {
+          "type": "step",
+          "settings": {
+            "title": "Build",
+            "text": "We make it to order in our workshop.",
+            "image": "shopify://shop_images/photo-1628152371231-936cf45eb8f3.jpg"
+          }
+        },
+        "b2": {
+          "type": "step",
+          "settings": {
+            "title": "Enjoy",
+            "text": "Delivered, placed and guaranteed.",
+            "image": "shopify://shop_images/photo-1641159930908-e9eb9ccdc002.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2"
+      ]
+    },
+    "d515": {
+      "type": "d5-compare",
+      "settings": {},
+      "blocks": {
+        "b0": {
+          "type": "row",
+          "settings": {}
+        },
+        "b1": {
+          "type": "row",
+          "settings": {
+            "row": "Joinery",
+            "other": "Staples and glue"
+          }
+        },
+        "b2": {
+          "type": "row",
+          "settings": {
+            "row": "Finish",
+            "other": "Plastic lacquer"
+          }
+        },
+        "b3": {
+          "type": "row",
+          "settings": {
+            "row": "Repairs",
+            "other": "Throw it away"
+          }
+        },
+        "b4": {
+          "type": "row",
+          "settings": {
+            "row": "Guarantee",
+            "other": "One year"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ]
+    },
+    "d516": {
+      "type": "d5-quotes",
+      "settings": {},
+      "blocks": {
+        "b0": {
+          "type": "quote",
+          "settings": {
+            "avatar": "shopify://shop_images/photo-1612196808214-b8e1d6145a8c.jpg"
+          }
+        },
+        "b1": {
+          "type": "quote",
+          "settings": {
+            "quote": "The dining table is the heaviest, nicest thing I have ever bought online.",
+            "name": "Omar K.",
+            "place": "New Cairo",
+            "avatar": "shopify://shop_images/photo-1528458909336-e7a0adfed0a5.jpg"
+          }
+        },
+        "b2": {
+          "type": "quote",
+          "settings": {
+            "quote": "They carried the sofa up four floors and smiled. Hired.",
+            "name": "Nour H.",
+            "place": "Alexandria",
+            "avatar": "shopify://shop_images/photo-1572853566597-b83cde546912.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2"
+      ]
+    },
+    "d517": {
+      "type": "d5-faq",
+      "settings": {},
+      "blocks": {
+        "b0": {
+          "type": "qa",
+          "settings": {}
+        },
+        "b1": {
+          "type": "qa",
+          "settings": {
+            "question": "Can I see fabrics first?",
+            "answer": "Yes. We post free swatches to anywhere in Egypt."
+          }
+        },
+        "b2": {
+          "type": "qa",
+          "settings": {
+            "question": "Do you assemble it?",
+            "answer": "Always, and we take the packaging with us."
+          }
+        },
+        "b3": {
+          "type": "qa",
+          "settings": {
+            "question": "What if it does not fit?",
+            "answer": "Return it within 30 days for a full refund."
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    "d518": {
+      "type": "d5-gallery",
+      "settings": {},
+      "blocks": {
+        "b0": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/photo-1550581190-9c1c48d21d6c.jpg",
+            "caption": "Zamalek"
+          }
+        },
+        "b1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/photo-1713810958247-01dbd76b4a61.jpg",
+            "caption": "Maadi"
+          }
+        },
+        "b2": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/photo-1698517486200-e89403ea2738.jpg",
+            "caption": "Sheikh Zayed"
+          }
+        },
+        "b3": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/photo-1628152371231-936cf45eb8f3.jpg",
+            "caption": "Heliopolis"
+          }
+        },
+        "b4": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/photo-1785528266148-c5fe8a2470a4.jpg",
+            "caption": "New Cairo"
+          }
+        },
+        "b5": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/photo-1759722667550-81316a23d723.jpg",
+            "caption": "Dokki"
+          }
+        },
+        "b6": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/photo-1778088442532-2a3ed3767931.jpg",
+            "caption": "Nasr City"
+          }
+        },
+        "b7": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/photo-1750420556288-d0e32a6f517b.jpg",
+            "caption": "Giza"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7"
+      ]
+    },
+    "d519": {
+      "type": "d5-reel",
+      "settings": {},
+      "blocks": {
+        "b0": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/photo-1550581190-9c1c48d21d6c.jpg"
+          }
+        },
+        "b1": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/photo-1750420556288-d0e32a6f517b.jpg"
+          }
+        },
+        "b2": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/photo-1765021098997-9dad0afba661.jpg"
+          }
+        },
+        "b3": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/photo-1713810958247-01dbd76b4a61.jpg"
+          }
+        },
+        "b4": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/photo-1759722667550-81316a23d723.jpg"
+          }
+        },
+        "b5": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/photo-1666713838610-bbfe08cc930f.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ]
+    },
+    "d520": {
+      "type": "d5-arrivals",
+      "settings": {
+        "collection": "all"
+      }
+    },
+    "d521": {
+      "type": "d5-drop",
+      "settings": {
+        "collection": "best-sellers"
+      }
+    },
+    "d522": {
+      "type": "d5-journal",
+      "settings": {}
+    },
+    "d523": {
+      "type": "d5-cta",
+      "settings": {
+        "image_a": "shopify://shop_images/photo-1759722667550-81316a23d723.jpg",
+        "image_b": "shopify://shop_images/photo-1666713838610-bbfe08cc930f.jpg"
+      }
+    },
+    "d524": {
+      "type": "d5-social",
+      "settings": {},
+      "blocks": {
+        "b0": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/photo-1550581190-9c1c48d21d6c.jpg"
+          }
+        },
+        "b1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/photo-1750420556288-d0e32a6f517b.jpg"
+          }
+        },
+        "b2": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/photo-1765021098997-9dad0afba661.jpg"
+          }
+        },
+        "b3": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/photo-1713810958247-01dbd76b4a61.jpg"
+          }
+        },
+        "b4": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/photo-1759722667550-81316a23d723.jpg"
+          }
+        },
+        "b5": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/photo-1778088442532-2a3ed3767931.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ]
+    },
+    "d525": {
+      "type": "d5-newsletter",
+      "settings": {}
+    }
+  },
+  "order": [
+    "d501",
+    "d502",
+    "d503",
+    "d504",
+    "d505",
+    "d506",
+    "d507",
+    "d508",
+    "d509",
+    "d510",
+    "d511",
+    "d512",
+    "d513",
+    "d514",
+    "d515",
+    "d516",
+    "d517",
+    "d518",
+    "d519",
+    "d520",
+    "d521",
+    "d522",
+    "d523",
+    "d524",
+    "d525"
+  ]
+}

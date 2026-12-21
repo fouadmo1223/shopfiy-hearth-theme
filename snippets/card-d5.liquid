@@ -1,0 +1,19 @@
+{% doc %} Design 05 card: ink border, hard offset shadow that grows on hover, sticker price, bouncy quick-add. {% enddoc %}
+{%- assign sizes = sizes | default: '(min-width: 1200px) 25vw, (min-width: 750px) 40vw, 80vw' -%}
+<article class="group relative" data-cursor="{{ 'general.view' | t }}">
+  {%- if product != blank -%}
+    <div class="d5-tile bg-bg" style="box-shadow: 4px 4px 0 var(--v-fg)">
+      <a href="{{ product.url }}" class="absolute inset-0 z-[1]" aria-label="{{ product.title | escape }}"></a>
+      <div class="relative border-b-2 border-fg bg-surface-2" style="aspect-ratio: var(--v-card-ratio)">
+        {%- if product.featured_media -%}
+          {{ product.featured_media | image_url: width: 1000 | image_tag: loading: 'lazy', sizes: sizes, widths: '400, 600, 800, 1000', class: 'absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-110', alt: product.featured_media.alt }}
+        {%- else -%}{{ 'product-1' | placeholder_svg_tag: 'absolute inset-0 size-full fill-muted/30' }}{%- endif -%}
+        {%- if product.available == false -%}<span class="d5-chip absolute start-3 top-3 z-[2] !bg-bg">{{ 'products.sold_out' | t }}</span>{%- elsif product.compare_at_price > product.price -%}<span class="d5-chip absolute start-3 top-3 z-[2] !bg-sale !text-white">{{ 'products.sale' | t }}</span>{%- endif -%}
+        {%- if settings.card_quick_add and product.available and product.has_only_default_variant -%}<button type="button" class="d5-btn absolute inset-x-3 bottom-3 z-[2] translate-y-[160%] !py-3 !text-[14px] transition-transform duration-500 group-hover:translate-y-0" data-add-to-cart="{{ product.selected_or_first_available_variant.id }}">{{ 'products.quick_add' | t }}</button>{%- endif -%}
+      </div>
+      <div class="flex items-start justify-between gap-3 p-4"><h3 class="d5-h text-[19px] leading-[1.05]">{{ product.title }}</h3><span class="d5-chip shrink-0 !bg-surface">{% render 'price', product: product %}</span></div>
+    </div>
+  {%- else -%}
+    <div class="d5-tile bg-bg"><div class="border-b-2 border-fg" style="aspect-ratio: var(--v-card-ratio)">{{ 'product-1' | placeholder_svg_tag: 'size-full fill-muted/30' }}</div><h3 class="d5-h p-4 text-[19px]">{{ 'products.placeholder_title' | t }}</h3></div>
+  {%- endif -%}
+</article>

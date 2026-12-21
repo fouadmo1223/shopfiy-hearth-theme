@@ -1,0 +1,111 @@
+<section class="d5 " id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+<div class="container-x"><div class="d5-box d5-yellow relative grid items-center gap-10 overflow-hidden p-6 md:p-14 lg:grid-cols-2"><div class="relative z-[2]"><span class="d5-lab !bg-bg mb-6">{{ section.settings.tag }}</span><h2 class="d5-h d5-hl" data-d5-mask>{%- assign lines = section.settings.heading | default: section.settings.product.title | newline_to_br | split: '<br />' -%}{%- for l in lines -%}<span class="d5-mask"><span class="d5-m">{{ l | strip }}</span></span>{%- endfor -%}</h2><p class="mt-5 max-w-md text-[18px] font-medium leading-[1.6]">{{ section.settings.text | default: section.settings.product.description | strip_html | truncate: 160 }}</p><ul class="mt-6 flex flex-wrap gap-2" role="list">{%- for block in section.blocks -%}<li class="d5-chip !bg-bg" {{ block.shopify_attributes }}>{{ block.settings.text }}</li>{%- endfor -%}</ul><a href="{{ section.settings.product.url | default: routes.all_products_collection_url }}" class="d5-btn is-ink mt-9" data-magnetic>{{ section.settings.button_label }} {% render 'icon', name: 'arrow-right', class: 'size-4' %}</a></div><div class="relative"><div class="d5-img" style="aspect-ratio: 1 / 1" data-d5-tilt3d>{% render 'd-img', product: section.settings.product, image: section.settings.image, cls: 'size-full object-cover', width: 1200, sizes: '(min-width:1024px) 45vw, 90vw', n: 3 %}</div><div class="d5-sticker absolute -end-2 -top-6 size-[clamp(90px,11vw,150px)] z-[3]">{% if section.settings.product != blank %}{{ section.settings.product.price | money_without_trailing_zeros }}{% else %}{{ section.settings.sticker }}{% endif %}</div></div></div></div>
+</section>
+{% schema %}
+{
+  "name": "D5 Product pop",
+  "settings": [
+    {
+      "type": "text",
+      "id": "tag",
+      "label": "Label",
+      "default": "Product of the week"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading override",
+      "default": ""
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text override",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button",
+      "default": "See it in the flesh"
+    },
+    {
+      "type": "text",
+      "id": "sticker",
+      "label": "Sticker (no product)",
+      "default": "Only\nthis week"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Fallback image"
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feat",
+      "name": "Feature",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Solid oak"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 5,
+  "presets": [
+    {
+      "name": "D5 Product pop",
+      "blocks": [
+        {
+          "type": "feat"
+        },
+        {
+          "type": "feat"
+        },
+        {
+          "type": "feat"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

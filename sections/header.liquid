@@ -58,6 +58,14 @@
     <div class="flex items-center gap-2">{%- if section.settings.show_search -%}<a href="{{ routes.search_url }}" class="d4-arrow !size-11" aria-label="{{ 'general.search' | t }}">{% render 'icon', name: 'search', class: 'size-[18px]' %}</a>{%- endif -%}<a href="{{ routes.cart_url }}" class="d4-btn !gap-2 !px-5 !py-3 !text-[14px]" data-cart-open>{% render 'icon', name: 'bag', class: 'size-[18px]' %}<span data-cart-count>{{ cart.item_count }}</span></a></div>
   </div>
 </header>
+  {%- when 'd5' -%}
+<header class="sticky top-0 z-50 border-b-2 border-fg bg-bg" data-sticky-header>
+  <div class="mx-auto flex h-[72px] max-w-[1600px] items-center justify-between gap-4 px-4 md:px-8">
+    <div class="flex items-center gap-3"><button type="button" class="d5-arrow xl:hidden" data-drawer-open="MenuDrawer" aria-controls="MenuDrawer" aria-expanded="false" aria-label="{{ 'general.menu' | t }}">{% render 'icon', name: 'menu', class: 'size-5' %}</button><a href="{{ routes.root_url }}" class="d5-h d5-blue inline-block -rotate-2 rounded-[14px] border-2 border-fg px-4 py-2 text-[24px] leading-none shadow-[3px_3px_0_var(--v-fg)] transition-transform hover:rotate-2" aria-label="{{ shop.name | escape }}">{{ settings.logo_text | default: shop.name }}</a></div>
+    <nav aria-label="{{ 'general.main_menu' | t }}" class="hidden xl:block"><ul class="flex items-center gap-1" role="list">{%- for link in menu.links limit: 6 -%}<li><a href="{{ link.url }}" class="d5-hd-link block" {% if link.active %}aria-current="page"{% endif %}>{{ link.title }}</a></li>{%- endfor -%}</ul></nav>
+    <div class="flex items-center gap-2">{%- if section.settings.show_search -%}<a href="{{ routes.search_url }}" class="d5-arrow" aria-label="{{ 'general.search' | t }}">{% render 'icon', name: 'search', class: 'size-[18px]' %}</a>{%- endif -%}<a href="{{ routes.cart_url }}" class="d5-btn is-yellow !gap-2 !px-5 !py-3 !text-[14px]" data-cart-open>{% render 'icon', name: 'bag', class: 'size-[18px]' %}<span data-cart-count>{{ cart.item_count }}</span></a></div>
+  </div>
+</header>
   {%- else -%}
 <header class="group/hd sticky top-0 z-50 border-b border-transparent bg-bg/85 backdrop-blur-xl transition-colors data-[scrolled]:border-line" data-sticky-header>
   <div class="container-x">

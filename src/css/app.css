@@ -9,6 +9,7 @@
 @import "./d2.css";
 @import "./d3.css";
 @import "./d4.css";
+@import "./d5.css";
 
 @source "../../layout/**/*.liquid";
 @source "../../sections/**/*.liquid";

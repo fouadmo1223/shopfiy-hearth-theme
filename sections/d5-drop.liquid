@@ -1,0 +1,79 @@
+<section class="d5 !py-0" id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+<div class="d5-ink relative overflow-hidden border-y-2 border-fg px-4 py-16 md:py-28"><p class="d5-giant text-center text-surface" data-d5-rise>{{ section.settings.big }}</p><div class="container-x relative mt-8 grid items-center gap-8 md:grid-cols-[1fr_auto]"><div><p class="d5-h text-[clamp(26px,3.4vw,50px)]">{{ section.settings.heading }}</p><p class="mt-3 max-w-lg font-medium opacity-80">{{ section.settings.text }}</p></div><a href="{{ section.settings.collection.url | default: section.settings.link }}" class="d5-btn is-yellow" data-magnetic>{{ section.settings.button_label }} {% render 'icon', name: 'arrow-right', class: 'size-4' %}</a></div></div>
+</section>
+{% schema %}
+{
+  "name": "D5 Drop teaser",
+  "settings": [
+    {
+      "type": "text",
+      "id": "big",
+      "label": "Giant word",
+      "default": "NEW DROP"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Autumn pieces, now live."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Limited runs, made in small batches. When they are gone, they are gone."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button",
+      "default": "Get yours"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "D5 Drop teaser"
+    }
+  ]
+}
+{% endschema %}

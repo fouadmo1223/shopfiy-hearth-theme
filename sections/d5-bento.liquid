@@ -1,0 +1,108 @@
+<section class="d5 " id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+<div class="container-x"><header class="mb-10 flex flex-wrap items-end justify-between gap-6"><h2 class="d5-h d5-hl" data-d5-rise>{{ section.settings.heading }}</h2><span class="d5-chip" data-d5-rise="0.2">{{ section.settings.tag }}</span></header>
+<div class="grid auto-rows-[220px] grid-cols-2 gap-4 md:grid-cols-6 md:auto-rows-[260px]">{%- for block in section.blocks -%}{%- assign c = block.settings.collection -%}{%- assign nn = forloop.index | plus: 2 -%}<a href="{{ c.url | default: block.settings.link }}" class="d5-tile group {% cycle 'col-span-2 row-span-2 md:col-span-3', 'md:col-span-3', 'md:col-span-2', 'md:col-span-2', 'md:col-span-2', 'col-span-2 md:col-span-4' %}" data-d5-rise="{{ forloop.index0 | times: 0.08 }}" {{ block.shopify_attributes }}>{% render 'd-img', image: block.settings.image, collection: c, cls: 'absolute inset-0 size-full object-cover transition-transform duration-[1200ms] group-hover:scale-110', width: 1200, sizes: '(min-width:768px) 40vw, 50vw', n: nn %}<span class="d5-chip absolute start-3 top-3 {% cycle '', '!bg-accent !text-on-accent', '', '!bg-sale !text-white', '', '' %}">{{ block.settings.title | default: c.title }}</span><span class="d5-arrow absolute end-3 bottom-3 transition-transform duration-500 group-hover:rotate-45">{% render 'icon', name: 'arrow-up-right', class: 'size-5' %}</span></a>{%- endfor -%}</div></div>
+</section>
+{% schema %}
+{
+  "name": "D5 Bento rooms",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Pick a room."
+    },
+    {
+      "type": "text",
+      "id": "tag",
+      "label": "Tag",
+      "default": "06 collections"
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Tile",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title override",
+          "default": ""
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "D5 Bento rooms",
+      "blocks": [
+        {
+          "type": "tile"
+        },
+        {
+          "type": "tile"
+        },
+        {
+          "type": "tile"
+        },
+        {
+          "type": "tile"
+        },
+        {
+          "type": "tile"
+        },
+        {
+          "type": "tile"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

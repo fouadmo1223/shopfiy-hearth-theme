@@ -1,0 +1,89 @@
+<section class="d5 " id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+<div class="container-x"><div class="d5-box d5-blue relative grid items-center gap-10 overflow-hidden p-7 md:p-16 lg:grid-cols-2"><div class="relative z-[2]"><h2 class="d5-h d5-hl" data-d5-mask>{%- assign lines = section.settings.heading | newline_to_br | split: '<br />' -%}{%- for l in lines -%}<span class="d5-mask"><span class="d5-m">{{ l | strip }}</span></span>{%- endfor -%}</h2><p class="mt-5 max-w-md text-[18px] font-medium leading-[1.6]">{{ section.settings.text }}</p><div class="mt-8 flex flex-wrap gap-3"><a href="{{ section.settings.button_link }}" class="d5-btn is-yellow" data-magnetic>{{ section.settings.button_label }}</a><a href="{{ section.settings.link_2 }}" class="d5-btn is-white">{{ section.settings.link_label }}</a></div></div><div class="relative mx-auto h-[360px] w-full max-w-[520px] md:h-[460px]"><div class="d5-img absolute start-0 top-0 w-[58%] -rotate-6" style="aspect-ratio: 4 / 5" data-d5-par="0.08">{% render 'd-img', image: section.settings.image_a, cls: 'size-full object-cover', width: 700, sizes: '30vw', n: 7 %}</div><div class="d5-img absolute end-0 bottom-0 w-[58%] rotate-6" style="aspect-ratio: 4 / 5" data-d5-par="0.14">{% render 'd-img', image: section.settings.image_b, cls: 'size-full object-cover', width: 700, sizes: '30vw', n: 9 %}</div></div></div></div>
+</section>
+{% schema %}
+{
+  "name": "D5 Overlap CTA",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Make it\nyours."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Choose your finish, your fabric and your size. We build it in our workshop."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button",
+      "default": "Start customising"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Second button",
+      "default": "Talk to us"
+    },
+    {
+      "type": "url",
+      "id": "link_2",
+      "label": "Second link"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_a",
+      "label": "Image A"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_b",
+      "label": "Image B"
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "D5 Overlap CTA"
+    }
+  ]
+}
+{% endschema %}

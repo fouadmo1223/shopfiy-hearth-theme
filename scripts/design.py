@@ -130,7 +130,34 @@ D4 = [
  ('social', S('d4-circles-social', [B('image', image=I(k)) for k in ['living1','bed1','dine1','cab','chair','shelf']])),
  ('news', S('d4-newsletter')),
 ]
-DESIGNS = {'d1': D1, 'd2': D2, 'd3': D3, 'd4': D4}
+D5 = [
+ ('hero', S('d5-hero', [B('float', product='oslo-armchair'), B('float', product='ember-floor-lamp')], image=I('living2'), collection='living-room')),
+ ('ticker', S('d5-ticker')),
+ ('bento', S('d5-bento', [B('tile', collection=c, image=I(k)) for c,k in [('living-room','living3'),('dining','dine1'),('bedroom','bed3'),('workspace','shelf'),('entryway','side'),('best-sellers','chair')]])),
+ ('numbers', S('d5-numbers', [B('stat'), B('stat', value='48', suffix='h', label='Average delivery to Cairo'), B('stat', value='10', suffix='yr', label='Guarantee on frames'), B('stat', value='4.9', suffix='/5', label='Customer rating')])),
+ ('stack', S('d5-stack', [B('card', image=I('wood')), B('card', title='Made by hand', text='Joints are cut, sanded and oiled by people, not robots.', image=I('side')), B('card', title='Built to be moved', text='Knock-down hardware that survives every apartment you will ever have.', image=I('cab')), B('card', title='Delivered and placed', text='Our team carries it up, builds it and takes the packaging away.', image=I('room'))])),
+ ('pop', S('d5-pop', [B('feat'), B('feat', text='Hand-rubbed oil'), B('feat', text='Ten-year guarantee')], product='arch-dining-table', image=I('dine1'))),
+ ('rail', S('d5-rail', collection='all', limit=8)),
+ ('split', S('d5-split', image_a=I('living1'), image_b=I('dine2'))),
+ ('list', S('d5-list', [B('item', collection=c, image=I(k)) for c,k in [('living-room','living3'),('bedroom','bed2'),('dining','dine1'),('workspace','shelf'),('entryway','side')]])),
+ ('promo', S('d5-promo', collection='living-room')),
+ ('tabs', S('d5-tabs', [B('tab', collection=c) for c in ['living-room','bedroom','dining']])),
+ ('best', S('d5-best', collection='best-sellers', limit=8)),
+ ('perks', S('d5-benefits', [B('perk'), B('perk', icon='return', title='30-day returns', text='Changed your mind? We collect it and refund you.'), B('perk', icon='shield', title='Ten-year guarantee', text='Frames are covered for a decade, no small print.'), B('perk', icon='chat', title='Real humans', text='Message us any time and a person answers.')])),
+ ('steps', S('d5-steps', [B('step', image=I('wood')), B('step', title='Build', text='We make it to order in our workshop.', image=I('side')), B('step', title='Enjoy', text='Delivered, placed and guaranteed.', image=I('room'))])),
+ ('compare', S('d5-compare', [B('row'), B('row', row='Joinery', other='Staples and glue'), B('row', row='Finish', other='Plastic lacquer'), B('row', row='Repairs', other='Throw it away'), B('row', row='Guarantee', other='One year')])),
+ ('quotes', S('d5-quotes', [B('quote', avatar=I('vase')), B('quote', quote='The dining table is the heaviest, nicest thing I have ever bought online.', name='Omar K.', place='New Cairo', avatar=I('linen')), B('quote', quote='They carried the sofa up four floors and smiled. Hired.', name='Nour H.', place='Alexandria', avatar=I('vases'))])),
+ ('faq', S('d5-faq', [B('qa'), B('qa', question='Can I see fabrics first?', answer='Yes. We post free swatches to anywhere in Egypt.'), B('qa', question='Do you assemble it?', answer='Always, and we take the packaging with us.'), B('qa', question='What if it does not fit?', answer='Return it within 30 days for a full refund.')])),
+ ('gallery', S('d5-gallery', [B('image', image=I(k), caption=c) for k,c in [('living1','Zamalek'),('cab','Maadi'),('bed2','Sheikh Zayed'),('side','Heliopolis'),('dine2','New Cairo'),('chair','Dokki'),('shelf','Nasr City'),('bed1','Giza')]])),
+ ('reel', S('d5-reel', [B('photo', image=I(k)) for k in ['living1','bed1','dine1','cab','chair','fire']])),
+ ('arrivals', S('d5-arrivals', collection='all')),
+ ('drop', S('d5-drop', collection='best-sellers')),
+ ('journal', S('d5-journal')),
+ ('cta', S('d5-cta', image_a=I('chair'), image_b=I('fire'))),
+ ('social', S('d5-social', [B('image', image=I(k)) for k in ['living1','bed1','dine1','cab','chair','shelf']])),
+ ('news', S('d5-newsletter')),
+]
+DESIGNS = {'d1': D1, 'd2': D2, 'd3': D3, 'd4': D4, 'd5': D5}
 if __name__ == '__main__':
     d = sys.argv[1] if len(sys.argv) > 1 else 'd1'
     # replace handle strings with real handles only where the setting is a resource: Shopify stores the handle

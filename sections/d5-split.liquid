@@ -1,0 +1,101 @@
+<section class="d5 !py-0" id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+<div class="grid lg:grid-cols-2"><div class="d5-blue relative flex flex-col justify-between gap-10 overflow-hidden border-y-2 border-fg p-8 md:p-14 lg:min-h-[640px] lg:border-e-2"><h2 class="d5-h d5-hl" data-d5-mask>{%- assign lines = section.settings.heading_a | newline_to_br | split: '<br />' -%}{%- for l in lines -%}<span class="d5-mask"><span class="d5-m">{{ l | strip }}</span></span>{%- endfor -%}</h2><div><p class="max-w-sm text-[18px] font-medium leading-[1.6]">{{ section.settings.text_a }}</p><a href="{{ section.settings.link_a }}" class="d5-btn is-yellow mt-7">{{ section.settings.label_a }}</a></div><div class="d5-img absolute -bottom-10 -end-10 hidden w-[44%] rotate-6 md:block" style="aspect-ratio: 4 / 5">{% render 'd-img', image: section.settings.image_a, cls: 'size-full object-cover', width: 700, sizes: '25vw', n: 5 %}</div></div><div class="d5-yellow relative flex flex-col justify-between gap-10 overflow-hidden border-b-2 border-fg p-8 md:p-14 lg:min-h-[640px] lg:border-t-2"><h2 class="d5-h d5-hl" data-d5-mask>{%- assign lines = section.settings.heading_b | newline_to_br | split: '<br />' -%}{%- for l in lines -%}<span class="d5-mask"><span class="d5-m">{{ l | strip }}</span></span>{%- endfor -%}</h2><div><p class="max-w-sm text-[18px] font-medium leading-[1.6]">{{ section.settings.text_b }}</p><a href="{{ section.settings.link_b }}" class="d5-btn mt-7">{{ section.settings.label_b }}</a></div><div class="d5-img absolute -bottom-10 -end-10 hidden w-[44%] -rotate-6 md:block" style="aspect-ratio: 4 / 5">{% render 'd-img', image: section.settings.image_b, cls: 'size-full object-cover', width: 700, sizes: '25vw', n: 6 %}</div></div></div>
+</section>
+{% schema %}
+{
+  "name": "D5 Colour split",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "heading_a",
+      "label": "Heading A",
+      "default": "Sit\ndown."
+    },
+    {
+      "type": "textarea",
+      "id": "text_a",
+      "label": "Text A",
+      "default": "Sofas and armchairs built deep, firm and made to be flopped on."
+    },
+    {
+      "type": "text",
+      "id": "label_a",
+      "label": "Button A",
+      "default": "Seating"
+    },
+    {
+      "type": "url",
+      "id": "link_a",
+      "label": "Link A"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_a",
+      "label": "Image A"
+    },
+    {
+      "type": "textarea",
+      "id": "heading_b",
+      "label": "Heading B",
+      "default": "Eat\nup."
+    },
+    {
+      "type": "textarea",
+      "id": "text_b",
+      "label": "Text B",
+      "default": "Tables and chairs that survive Friday lunch and Sunday homework."
+    },
+    {
+      "type": "text",
+      "id": "label_b",
+      "label": "Button B",
+      "default": "Dining"
+    },
+    {
+      "type": "url",
+      "id": "link_b",
+      "label": "Link B"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_b",
+      "label": "Image B"
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "D5 Colour split"
+    }
+  ]
+}
+{% endschema %}

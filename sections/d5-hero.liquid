@@ -1,0 +1,125 @@
+<section class="d5 !pt-6 !pb-0" id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+<div class="container-x"><div class="grid items-end gap-8 lg:grid-cols-12"><div class="lg:col-span-8"><span class="d5-lab mb-6" data-d5-rise>{{ section.settings.chip }}</span><h1 class="d5-h d5-hxl" data-d5-mask>{%- assign lines = section.settings.heading | newline_to_br | split: '<br />' -%}{%- for l in lines -%}<span class="d5-mask"><span class="d5-m">{{ l | strip }}</span></span>{%- endfor -%}</h1></div><div class="lg:col-span-4"><p class="max-w-sm text-[18px] font-medium leading-[1.6]" data-d5-rise="0.3">{{ section.settings.text }}</p><div class="mt-7 flex flex-wrap gap-3" data-d5-rise="0.45"><a href="{{ section.settings.button_link }}" class="d5-btn" data-magnetic>{{ section.settings.button_label }} {% render 'icon', name: 'arrow-right', class: 'size-4' %}</a><a href="{{ section.settings.link_2 }}" class="d5-btn is-yellow">{{ section.settings.link_label }}</a></div></div></div>
+<div class="relative mt-10"><div class="d5-img" style="aspect-ratio: 21 / 9; min-height: 280px" data-d5-wipe>{% render 'd-img', image: section.settings.image, collection: section.settings.collection, cls: 'size-full object-cover', width: 1800, sizes: '96vw', n: 1, eager: true %}</div><div class="d5-sticker absolute -top-10 end-[4%] size-[clamp(96px,12vw,170px)] z-[3]">{{ section.settings.sticker }}</div>
+{%- for block in section.blocks -%}<a href="{{ block.settings.product.url }}" class="d5-box d5-wob absolute z-[3] flex items-center gap-3 p-2 pe-5 {% cycle 'start-[3%] bottom-[10%]', 'end-[6%] bottom-[18%] !delay-1000' %}" {{ block.shopify_attributes }}><span class="d5-img size-14 !rounded-[12px]">{% render 'd-img', product: block.settings.product, cls: 'size-full', width: 200, sizes: '56px', n: forloop.index %}</span><span class="text-[13px] font-bold leading-tight">{{ block.settings.product.title }}<br>{% if block.settings.product != blank %}{{ block.settings.product.price | money }}{% endif %}</span></a>{%- endfor -%}</div></div>
+</section>
+{% schema %}
+{
+  "name": "D5 Bold hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "chip",
+      "label": "Label",
+      "default": "New season, new noise"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Furniture\nwith a\nloud voice."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Bold shapes, honest materials and colours that make a room talk back."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button",
+      "default": "Shop the drop"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Second button",
+      "default": "All rooms"
+    },
+    {
+      "type": "url",
+      "id": "link_2",
+      "label": "Second link"
+    },
+    {
+      "type": "text",
+      "id": "sticker",
+      "label": "Sticker text",
+      "default": "Free\ndelivery\nover 5k"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "float",
+      "name": "Floating product",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 2,
+  "presets": [
+    {
+      "name": "D5 Bold hero",
+      "blocks": [
+        {
+          "type": "float"
+        },
+        {
+          "type": "float"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
