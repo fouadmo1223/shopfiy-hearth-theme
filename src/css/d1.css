@@ -73,3 +73,10 @@
 [dir="rtl"] .d1-vert { transform: none; }
 .d1 input.d1-field { background: transparent; border: 0; border-bottom: 1px solid var(--v-fg); border-radius: 0; padding: 18px 0; font: 300 clamp(22px, 3vw, 40px)/1.1 var(--v-font-heading); width: 100%; outline: none; }
 .d1 input.d1-field:focus { border-color: var(--v-accent); }
+
+/* hero frame draws itself, then the corner marks fade in */
+.d1-frame svg rect { stroke-opacity: 0.5; stroke-dasharray: 1; stroke-dashoffset: 1; animation: d1-draw 2.4s cubic-bezier(0.65, 0, 0.35, 1) 1.1s forwards; }
+.d1-frame::before, .d1-frame::after { opacity: 0; animation: d1-mark 0.8s ease 2.6s forwards; }
+@keyframes d1-draw { to { stroke-dashoffset: 0; } }
+@keyframes d1-mark { to { opacity: 0.7; } }
+@media (prefers-reduced-motion: reduce) { .d1-frame svg rect { animation: none; stroke-dashoffset: 0; } .d1-frame::before, .d1-frame::after { animation: none; opacity: 0.7; } }

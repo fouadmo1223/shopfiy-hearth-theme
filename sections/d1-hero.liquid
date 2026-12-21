@@ -4,7 +4,7 @@
       {% render 'd-img', image: section.settings.image, collection: section.settings.collection, cls: 'size-full object-cover', eager: true, width: 2400, sizes: '100vw', n: 1 %}
     </div>
     <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-black/25"></div>
-    <div class="d1-marks pointer-events-none absolute inset-6 border border-white/40 md:inset-10"></div>
+    <div class="d1-marks d1-frame pointer-events-none absolute inset-6 text-white md:inset-10"><svg class="absolute inset-0 size-full overflow-visible" preserveAspectRatio="none" aria-hidden="true"><rect x="0.5" y="0.5" width="calc(100% - 1px)" height="calc(100% - 1px)" pathLength="1" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/></svg></div>
     <div class="absolute inset-x-8 top-[88px] flex justify-between md:inset-x-14 d1-lab !text-white/80">
       <span>{{ section.settings.coord_a }}</span><span class="hidden md:inline">{{ section.settings.coord_b }}</span><span>{{ section.settings.season }}</span>
     </div>
