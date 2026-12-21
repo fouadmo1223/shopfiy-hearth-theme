@@ -8,8 +8,17 @@
   <div class="container-x grid h-[68px] grid-cols-[1fr_auto_1fr] items-center gap-4">
     <div class="flex items-center gap-8">
       <button type="button" class="group/mb flex items-center gap-3 bg-transparent p-0 hover:bg-transparent" data-drawer-open="MenuDrawer" aria-controls="MenuDrawer" aria-expanded="false" aria-label="{{ 'general.menu' | t }}">
-        <span class="relative block h-[9px] w-6" aria-hidden="true"><span class="absolute inset-x-0 top-0 h-px bg-current transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/mb:translate-x-[5px] rtl:group-hover/mb:-translate-x-[5px]"></span><span class="absolute inset-x-0 bottom-0 h-px bg-current transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/mb:-translate-x-[5px] rtl:group-hover/mb:translate-x-[5px]"></span></span>
-        <span class="d1-lab !text-current">{{ 'general.menu' | t }}</span>
+        <span class="relative grid size-11 place-items-center overflow-hidden rounded-full border border-current/30 transition-colors duration-500 group-hover/mb:border-fg" aria-hidden="true">
+          <span class="absolute inset-0 origin-bottom scale-y-0 rounded-full bg-fg transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/mb:scale-y-100"></span>
+          <span class="relative block h-[9px] w-5 text-current transition-colors duration-500 group-hover/mb:text-bg">
+            <span class="absolute start-0 top-0 h-px w-full bg-current transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/mb:w-3/4"></span>
+            <span class="absolute end-0 bottom-0 h-px w-3/4 bg-current transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/mb:w-full"></span>
+          </span>
+        </span>
+        <span class="relative block h-[1.4em] overflow-hidden" aria-hidden="true">
+          <span class="d1-lab block !text-current transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/mb:-translate-y-full">{{ 'general.menu' | t }}</span>
+          <span class="d1-lab absolute inset-x-0 top-full block !text-current transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/mb:-translate-y-full">{{ 'general.menu' | t }}</span>
+        </span>
       </button>
       <nav aria-label="{{ 'general.main_menu' | t }}" class="hidden xl:block"><ul class="flex items-center gap-8" role="list">
         {%- for link in menu.links limit: 4 -%}<li><a href="{{ link.url }}" class="d1-lab !text-current relative py-2 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-500 hover:after:scale-x-100 {% if link.active %}after:scale-x-100{% endif %}">{{ link.title }}</a></li>{%- endfor -%}
