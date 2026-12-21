@@ -283,8 +283,21 @@ function seq(scope) {
   });
 }
 
+/* data-write: the big wordmark is drawn letter by letter, left to right, like a pen */
+function write(scope) {
+  all(scope, '[data-write]').forEach((el) => {
+    if (motionOff()) return;
+    const letters = [...el.children];
+    letters.forEach((l) => { l.style.clipPath = isRTL() ? 'inset(-10% 0 -10% 100%)' : 'inset(-10% 100% -10% 0)'; });
+    keep(scope, inView(el, () => {
+      letters.forEach((l, i) => animate(l, { clipPath: [l.style.clipPath, 'inset(-10% 0% -10% 0%)'] }, { duration: 0.9, delay: i * 0.3, ease: [0.45, 0, 0.2, 1] }));
+    }, { amount: 0.4 }));
+  });
+}
+
 export function initDesignFx(scope = document) {
   stagger2(scope);
+  write(scope);
   seq(scope);
   d1(scope);
   ['d2', 'd3', 'd4', 'd5'].forEach((p) => gen(scope, p));
