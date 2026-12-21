@@ -184,7 +184,8 @@ function openDrawer(drawer, opener) {
   lastOpener = opener || document.activeElement;
   drawer.setAttribute('data-open', '');
   window.voltLenis?.stop();
-  document.body.style.overflow = 'hidden';
+  // with Lenis the html element is locked by .lenis-stopped; a body lock would break the sticky header
+  if (!window.voltLenis) document.body.style.overflow = 'hidden';
   document.querySelectorAll(`[aria-controls="${drawer.id}"]`).forEach((b) => b.setAttribute('aria-expanded', 'true'));
   if (!reduceMotion.matches && panel) {
     animate(panel, { x: [slideFrom(panel), '0%'] }, { duration: 0.5, ease: [0.22, 1, 0.36, 1] });
@@ -206,7 +207,7 @@ function closeDrawer(drawer) {
     if (panel) panel.style.transform = '';
     document.body.style.overflow = '';
     document.querySelectorAll(`[aria-controls="${drawer.id}"]`).forEach((b) => b.setAttribute('aria-expanded', 'false'));
-    lastOpener?.focus?.();
+    lastOpener?.focus?.({ preventScroll: true });
   };
   if (reduceMotion.matches || !panel) return done();
   const backdrop = drawer.querySelector('[data-drawer-close]:not(button)');
