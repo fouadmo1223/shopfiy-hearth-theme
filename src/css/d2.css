@@ -38,8 +38,6 @@
 .d2-ring { animation: d2-spin 36s linear infinite; }
 @keyframes d2-spin { to { transform: rotate(360deg); } }
 /* tabs */
-.d2-tab { font: 300 clamp(24px, 3vw, 44px)/1.1 var(--v-font-heading); color: var(--v-muted); text-align: start; transition: color 0.5s, padding 0.5s; padding-block: 12px; }
-.d2-tab[aria-selected="true"] { color: var(--v-fg); font-style: italic; padding-inline-start: 24px; }
 .d2-panel { display: none; }
 .d2-panel.on { display: block; animation: d2-in 1.1s cubic-bezier(0.22, 1, 0.36, 1); }
 @keyframes d2-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
@@ -81,3 +79,10 @@
   .is-drag { cursor: grabbing !important; scroll-snap-type: none !important; scroll-behavior: auto; user-select: none; }
   .is-drag * { pointer-events: none; }
 }
+
+/* explore tabs */
+.d2-tab { font: 300 clamp(24px, 2.6vw, 38px)/1.1 var(--v-font-heading); color: var(--v-muted); text-align: start; transition: color 0.5s, padding 0.5s, border-color 0.5s; }
+.d2-tab:hover { color: var(--v-fg); }
+.d2-tab[aria-selected="true"] { color: var(--v-fg); font-style: italic; padding-inline-start: 16px; border-top-color: var(--v-accent, currentColor); }
+.d2-tab[aria-selected="true"] .d2-lab { color: var(--v-accent, inherit); opacity: 1; }
+.d2-tab[aria-selected="true"] > span:last-child { opacity: 1; }

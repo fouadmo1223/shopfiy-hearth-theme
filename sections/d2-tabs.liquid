@@ -1,19 +1,33 @@
 <section class="d2 " id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
   <div class="container-x" data-d2-tabs>
-    <div class="grid items-center gap-12 lg:grid-cols-12">
-      <div class="lg:col-span-5"><p class="d2-lab mb-6">{{ section.settings.eyebrow }}</p>
-        <div role="tablist" class="flex flex-col border-s border-line">
-          {%- for block in section.blocks -%}<button type="button" role="tab" class="d2-tab" data-d2-tab aria-selected="false" {{ block.shopify_attributes }}>{{ block.settings.collection.title }}</button>{%- endfor -%}
-        </div></div>
-      <div class="lg:col-span-7">
+    <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+      <div class="lg:col-span-4">
+        <p class="d2-lab mb-8">{{ section.settings.eyebrow }}</p>
+        <div role="tablist" class="flex flex-col">
+          {%- for block in section.blocks -%}
+            <button type="button" role="tab" class="d2-tab group flex w-full items-baseline gap-4 border-t border-line py-5 last:border-b" data-d2-tab aria-selected="false" {{ block.shopify_attributes }}>
+              <span class="d2-lab !tracking-[0.2em] opacity-70">{{ forloop.index | prepend: '0' }}</span>
+              <span class="flex-1">{{ block.settings.collection.title }}</span>
+              <span class="d2-lab !text-[10px] opacity-0 transition group-aria-selected:opacity-100">{{ block.settings.collection.products_count }} {{ 'general.pieces' | t }}</span>
+            </button>
+          {%- endfor -%}
+        </div>
+      </div>
+      <div class="lg:col-span-8">
         {%- for block in section.blocks -%}
           {%- assign c = block.settings.collection -%}
           <div role="tabpanel" class="d2-panel" data-d2-panel>
-            <div class="grid gap-6 sm:grid-cols-[1.2fr_1fr]">
-              <div class="d2-img d2-arch" style="aspect-ratio: 3 / 4">{%- assign nn = forloop.index | plus: 6 -%}{% render 'd-img', image: block.settings.image, collection: c, cls: 'size-full object-cover', width: 1000, sizes: '(min-width:1024px) 30vw, 90vw', n: nn %}</div>
-              <div class="flex flex-col justify-end gap-5">
-                {%- for p in c.products limit: 3 -%}<a href="{{ p.url }}" class="group flex items-center gap-4 border-b border-line pb-4"><span class="d2-img size-16 shrink-0 rounded-full">{% render 'd-img', product: p, cls: 'size-full', width: 200, sizes: '64px', n: forloop.index %}</span><span class="d2-h text-lg leading-tight transition group-hover:text-accent">{{ p.title }}</span></a>{%- endfor -%}
-                <a href="{{ c.url }}" class="d2-link self-start">{{ 'general.view_all' | t }} {% render 'icon', name: 'arrow-right', class: 'size-4' %}</a>
+            <div class="grid items-stretch gap-8 sm:grid-cols-[1.1fr_1fr] lg:gap-10">
+              <a href="{{ c.url }}" class="d2-img d2-arch group relative block min-h-[420px]" aria-label="{{ c.title }}">{%- assign nn = forloop.index | plus: 6 -%}{% render 'd-img', image: block.settings.image, collection: c, cls: 'absolute inset-0 size-full object-cover transition-transform duration-[1800ms] group-hover:scale-105', width: 1400, sizes: '(min-width:1024px) 34vw, 90vw', n: nn %}</a>
+              <div class="flex flex-col justify-center gap-2">
+                {%- for p in c.products limit: 3 -%}
+                  <a href="{{ p.url }}" class="group flex items-center gap-5 border-b border-line py-5 transition-[padding] duration-500 hover:ps-3">
+                    <span class="d2-img relative size-[88px] shrink-0 overflow-hidden rounded-2xl">{% render 'd-img', product: p, cls: 'absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-110', width: 300, sizes: '88px', n: forloop.index %}</span>
+                    <span class="min-w-0 flex-1"><span class="d2-h block text-xl leading-tight transition group-hover:text-accent">{{ p.title }}</span><span class="mt-1 block text-sm text-muted">{{ p.price | money }}</span></span>
+                    <span class="text-muted transition group-hover:translate-x-1 group-hover:text-accent rtl:rotate-180">{% render 'icon', name: 'arrow-right', class: 'size-4' %}</span>
+                  </a>
+                {%- endfor -%}
+                <a href="{{ c.url }}" class="d2-link mt-6 self-start">{{ 'general.view_all' | t }} {% render 'icon', name: 'arrow-right', class: 'size-4' %}</a>
               </div>
             </div>
           </div>
