@@ -4,9 +4,9 @@
     <div data-stack>
       {%- for block in section.blocks -%}
         {%- assign p = block.settings.product -%}
-        <article class="sticky top-[calc(88px+var(--stack-i,0)*18px)] mb-6 grid gap-0 border border-line bg-bg md:grid-cols-12" data-stack-card style="--stack-i: {{ forloop.index0 }}" {{ block.shopify_attributes }}>
-          <div class="d1-img aspect-[4/3] md:col-span-7 md:aspect-auto md:min-h-[520px]">{% render 'd-img', image: block.settings.image, product: p, cls: 'size-full object-cover', width: 1600, sizes: '(min-width:768px) 58vw, 100vw', n: forloop.index %}</div>
-          <div class="flex flex-col justify-between gap-10 p-8 md:col-span-5 md:p-12">
+        <article class="sticky top-[calc(88px+var(--stack-i,0)*18px)] mb-6 grid gap-0 overflow-hidden border border-line bg-bg md:h-[min(560px,calc(100svh-200px))] md:grid-cols-12" data-stack-card style="--stack-i: {{ forloop.index0 }}" {{ block.shopify_attributes }}>
+          <div class="d1-img aspect-[4/3] md:col-span-7 md:aspect-auto md:h-full">{% render 'd-img', image: block.settings.image, product: p, cls: 'absolute inset-0 size-full object-cover', width: 1600, sizes: '(min-width:768px) 58vw, 100vw', n: forloop.index %}</div>
+          <div class="flex min-h-0 flex-col justify-between gap-8 p-8 md:col-span-5 md:p-10 lg:p-12">
             <div class="flex items-baseline justify-between"><span class="d1-lab d1-idx">{{ forloop.index | prepend: '0' }} / {{ section.blocks.size | prepend: '0' }}</span><span class="d1-lab">{{ p.type }}</span></div>
             <div><h3 class="d1-h d1-hm mb-5">{{ p.title | default: 'Product' }}</h3><p class="max-w-sm text-[15px] leading-[1.8] text-muted">{{ block.settings.text | default: p.description | strip_html | truncate: 140 }}</p></div>
             <div class="flex items-center justify-between border-t border-line pt-6"><span class="text-lg">{% if p != blank %}{% render 'price', product: p %}{% endif %}</span>{%- if p != blank -%}<a href="{{ p.url }}" class="d1-link">{{ 'general.view' | t }} {% render 'icon', name: 'arrow-right', class: 'size-4' %}</a>{%- endif -%}</div>
