@@ -7,6 +7,7 @@ import { animate, inView, stagger } from 'motion';
 import Swiper from 'swiper';
 import { Navigation, Pagination, A11y, Keyboard, FreeMode, Autoplay, Thumbs } from 'swiper/modules';
 import { initFx, destroyFx, initSmoothScroll } from './motion-fx.js';
+import { initDesignFx, destroyDesignFx } from './design-fx.js';
 import { initHearthFx, destroyHearthFx, initCurtain, initProgress, initHeaderHide, initCursor } from './hearth-fx.js';
 
 const root = document.documentElement;
@@ -1002,6 +1003,7 @@ function init(scope = document) {
   initGallery(scope);
   initFx(scope);
   initHearthFx(scope);
+  initDesignFx(scope);
 }
 
 root.classList.add('js');
@@ -1032,7 +1034,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* Re-run when sections change in the theme editor */
-document.addEventListener('shopify:section:unload', (e) => { destroyFx(e.target); destroyHearthFx(e.target); });
+document.addEventListener('shopify:section:unload', (e) => { destroyFx(e.target); destroyHearthFx(e.target); destroyDesignFx(e.target); });
 document.addEventListener('shopify:section:load', (e) => {
   destroyFx(e.target);
   init(e.target);

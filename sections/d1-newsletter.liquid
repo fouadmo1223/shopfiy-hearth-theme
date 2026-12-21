@@ -1,0 +1,99 @@
+<section class="d1 " id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="container-x">
+    <span class="d1-rule mb-14" data-d1-rule></span>
+    <div class="grid gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-6"><p class="d1-lab mb-6">{{ section.settings.label }}</p><h2 class="d1-h d1-hxl !text-[clamp(44px,7vw,120px)]" data-d1-mask>{%- assign lines = section.settings.heading | newline_to_br | split: '<br />' -%}{%- for l in lines -%}<span class="d1-mask"><span class="d1-m">{{ l | strip }}</span></span>{%- endfor -%}</h2></div>
+      <div class="self-end lg:col-span-5 lg:col-start-8">
+        <p class="mb-8 max-w-sm text-[15px] leading-[1.8] text-muted">{{ section.settings.text }}</p>
+        {%- form 'customer', id: 'nl-' | append: section.id, class: 'relative' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          {%- if form.posted_successfully? -%}<p class="d1-h text-2xl text-accent">{{ section.settings.success }}</p>
+          {%- else -%}
+            <label class="sr-only" for="nl-email-{{ section.id }}">{{ 'general.email' | t | default: 'Email' }}</label>
+            <input id="nl-email-{{ section.id }}" type="email" name="contact[email]" required autocomplete="email" placeholder="{{ section.settings.placeholder }}" class="d1-field">
+            <button type="submit" class="d1-link absolute end-0 top-1/2 -translate-y-1/2">{{ section.settings.button_label }} {% render 'icon', name: 'arrow-right', class: 'size-4' %}</button>
+            {%- if form.errors -%}<p class="mt-3 text-sm text-sale">{{ form.errors | default_errors }}</p>{%- endif -%}
+          {%- endif -%}
+        {%- endform -%}
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "D1 Newsletter",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "25 — Letters"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Notes from\nthe studio"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "One quiet email a month. New pieces, restocks and a little about how we work."
+    },
+    {
+      "type": "text",
+      "id": "placeholder",
+      "label": "Placeholder",
+      "default": "Your email"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button",
+      "default": "Subscribe"
+    },
+    {
+      "type": "text",
+      "id": "success",
+      "label": "Success message",
+      "default": "Thank you. See you in your inbox."
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "D1 Newsletter"
+    }
+  ]
+}
+{% endschema %}

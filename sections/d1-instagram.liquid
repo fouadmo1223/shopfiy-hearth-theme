@@ -1,0 +1,106 @@
+<section class="d1 " id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="container-x">
+    <header class="mb-10 flex flex-wrap items-end justify-between gap-4"><h2 class="d1-h d1-hm" data-d1-fade>{{ section.settings.heading }}</h2><a href="{{ section.settings.link }}" class="d1-link">{{ section.settings.handle }} {% render 'icon', name: 'arrow-up-right', class: 'size-4' %}</a></header>
+    <div class="grid grid-cols-3 gap-px bg-line md:grid-cols-6">
+      {%- for block in section.blocks -%}
+        <a href="{{ section.settings.link }}" class="group relative block aspect-square overflow-hidden bg-bg" {{ block.shopify_attributes }}>
+          {% render 'd-img', image: block.settings.image, cls: 'size-full object-cover transition duration-[1400ms] group-hover:scale-110', width: 700, sizes: '(min-width:768px) 17vw, 34vw', n: forloop.index %}
+          <span class="absolute inset-0 grid place-items-center bg-fg/55 text-bg opacity-0 transition-opacity duration-500 group-hover:opacity-100">{% render 'icon', name: 'instagram', class: 'size-6' %}</span>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "D1 Social gallery",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "In your homes"
+    },
+    {
+      "type": "text",
+      "id": "handle",
+      "label": "Handle",
+      "default": "@hearth.studio"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Profile link"
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "D1 Social gallery",
+      "blocks": [
+        {
+          "type": "image"
+        },
+        {
+          "type": "image"
+        },
+        {
+          "type": "image"
+        },
+        {
+          "type": "image"
+        },
+        {
+          "type": "image"
+        },
+        {
+          "type": "image"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

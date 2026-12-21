@@ -1,0 +1,107 @@
+<section class="d1 " id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="container-x">
+    <div class="grid overflow-hidden border border-line md:grid-cols-12">
+      <div class="flex flex-col justify-between gap-12 p-8 md:col-span-6 md:p-14">
+        <p class="d1-lab">{{ section.settings.label }}</p>
+        <div>
+          <p class="d1-h text-[clamp(90px,16vw,260px)] leading-[0.8] text-accent" data-d1-fade>{{ section.settings.big }}</p>
+          <h2 class="d1-h d1-hm mt-8" data-d1-fade="0.15">{{ section.settings.heading }}</h2>
+          <p class="mt-4 max-w-sm text-[15px] leading-[1.8] text-muted">{{ section.settings.text }}</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-6">
+          <a href="{{ section.settings.button_link }}" class="d1-solid">{{ section.settings.button_label }}</a>
+          {%- if section.settings.code != blank -%}<span class="border border-dashed border-line px-4 py-3 text-[12px] uppercase tracking-[0.2em]">{{ section.settings.code }}</span>{%- endif -%}
+        </div>
+      </div>
+      <div class="d1-img min-h-[320px] md:col-span-6" data-d1-wipe>{% render 'd-img', image: section.settings.image, cls: 'size-full object-cover', width: 1400, sizes: '(min-width:768px) 50vw, 100vw', n: 12 %}</div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "D1 Promo banner",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "22 — Offer"
+    },
+    {
+      "type": "text",
+      "id": "big",
+      "label": "Big text",
+      "default": "−20%"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "On every dining collection"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Until the end of the month. Free delivery and placement included."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Shop dining"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "text",
+      "id": "code",
+      "label": "Code",
+      "default": "DINE20"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "D1 Promo banner"
+    }
+  ]
+}
+{% endschema %}

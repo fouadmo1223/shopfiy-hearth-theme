@@ -1,0 +1,125 @@
+<section class="d1 " id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="container-x" data-d1-steps>
+    <div class="grid gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-6">
+        <div class="sticky top-[110px]">
+          <p class="d1-lab mb-6">{{ section.settings.label }}</p>
+          <div class="d1-img d1-fig d1-marks aspect-[4/5] text-white" data-d1-fig>
+            {%- for block in section.blocks -%}
+              <div class="d1-f">{% render 'd-img', image: block.settings.image, cls: 'size-full object-cover', width: 1400, sizes: '50vw', n: forloop.index %}</div>
+            {%- endfor -%}
+          </div>
+        </div>
+      </div>
+      <div class="lg:col-span-6 lg:pt-24">
+        <h2 class="d1-h d1-hl mb-24" data-d1-mask><span class="d1-mask"><span class="d1-m">{{ section.settings.heading }}</span></span></h2>
+        {%- for block in section.blocks -%}
+          <div class="flex min-h-[48vh] flex-col justify-center border-t border-line py-14" data-d1-step {{ block.shopify_attributes }}>
+            <span class="d1-h text-[clamp(64px,9vw,140px)] text-line">{{ forloop.index | prepend: '0' }}</span>
+            <h3 class="mt-4 text-[26px] font-light">{{ block.settings.title }}</h3>
+            <p class="mt-4 max-w-md text-[15px] leading-[1.9] text-muted">{{ block.settings.text }}</p>
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "D1 Craftsmanship",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "11 — Craft"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "From timber to table"
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Select the timber"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "We pick each board by hand for grain, colour and weight."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "D1 Craftsmanship",
+      "blocks": [
+        {
+          "type": "step"
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "Cut the joints",
+            "text": "Mortise and tenon, glued and pegged. No screws in the frame."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "Finish by hand",
+            "text": "Three coats of hard-wax oil, rubbed in and buffed."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

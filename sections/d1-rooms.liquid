@@ -1,0 +1,105 @@
+<section class="d1 " id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="container-x">
+    <p class="d1-lab mb-10">{{ section.settings.label }}</p>
+    <ul class="border-t border-line" data-d1-float>
+      {%- for block in section.blocks -%}
+        {%- assign c = block.settings.collection -%}
+        {%- assign img = block.settings.image | default: c.image | default: c.products.first.featured_image -%}
+        <li class="border-b border-line" {{ block.shopify_attributes }} {% if img != blank %}data-img="{{ img | image_url: width: 700 }}"{% endif %}>
+          <a href="{{ c.url | default: routes.collections_url }}" class="group flex items-baseline gap-6 py-7 transition-[padding] duration-700 hover:ps-6 md:gap-10 md:py-10">
+            <span class="d1-lab d1-idx w-8">{{ forloop.index | prepend: '0' }}</span>
+            <span class="d1-h grow text-[clamp(40px,8vw,128px)] transition-colors duration-500 group-hover:text-accent">{{ block.settings.title | default: c.title }}</span>
+            <span class="d1-lab hidden md:block">{{ c.products_count }} {{ 'general.pieces' | t }}</span>
+            {% render 'icon', name: 'arrow-right', class: 'size-6 shrink-0 -translate-x-3 opacity-0 transition duration-500 group-hover:translate-x-0 group-hover:opacity-100 rtl:rotate-180' %}
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "D1 Shop by room",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "04 — Shop by room"
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "room",
+      "name": "Room",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Name (default: collection title)"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Hover image (default: collection image)"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "D1 Shop by room",
+      "blocks": [
+        {
+          "type": "room"
+        },
+        {
+          "type": "room"
+        },
+        {
+          "type": "room"
+        },
+        {
+          "type": "room"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

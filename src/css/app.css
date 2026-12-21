@@ -5,6 +5,7 @@
 @import "tailwindcss" source(none);
 @import "swiper/css";
 @import "./hearth.css";
+@import "./d1.css";
 
 @source "../../layout/**/*.liquid";
 @source "../../sections/**/*.liquid";

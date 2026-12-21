@@ -1,0 +1,130 @@
+<section class="d1 " id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  {%- assign p = section.settings.product -%}
+  <div class="container-x grid gap-10 lg:grid-cols-12">
+    <div class="lg:col-span-7">
+      <div class="grid grid-cols-[72px_1fr] gap-4">
+        <div class="flex flex-col gap-3" data-sp-thumbs>
+          {%- for m in p.media limit: 5 -%}<button type="button" class="d1-img aspect-square border border-transparent opacity-60 transition hover:opacity-100 data-[on=true]:border-fg data-[on=true]:opacity-100" data-on="{% if forloop.first %}true{% else %}false{% endif %}" data-sp="{{ m.preview_image | image_url: width: 1400 }}" aria-label="{{ p.title | escape }} {{ forloop.index }}">{{ m.preview_image | image_url: width: 160 | image_tag: loading: 'lazy', class: 'size-full object-cover', alt: '' }}</button>{%- endfor -%}
+        </div>
+        <div class="d1-img relative aspect-[4/5]">
+          {%- if p.featured_media -%}{{ p.featured_media | image_url: width: 1400 | image_tag: loading: 'lazy', class: 'size-full object-cover', id: 'sp-main-' | append: section.id, alt: p.title }}{%- else -%}{% render 'd-img', n: 1, cls: 'size-full' %}{%- endif -%}
+          {%- for block in section.blocks -%}<span class="d1-lab absolute rounded-none bg-bg px-2 py-1 text-fg" style="left:{{ block.settings.x }}%;top:{{ block.settings.y }}%" {{ block.shopify_attributes }}>{{ block.settings.text }}</span>{%- endfor -%}
+        </div>
+      </div>
+    </div>
+    <div class="lg:col-span-5 lg:pt-10">
+      <p class="d1-lab mb-5">{{ section.settings.label }}</p>
+      <h2 class="d1-h d1-hl mb-6" data-d1-mask><span class="d1-mask"><span class="d1-m">{{ p.title | default: 'Product' }}</span></span></h2>
+      <p class="mb-6 text-xl">{% if p != blank %}{% render 'price', product: p %}{% endif %}</p>
+      <p class="max-w-md text-[15px] leading-[1.9] text-muted">{{ p.description | strip_html | truncate: 220 }}</p>
+      {%- if p != blank -%}
+        <div class="mt-10 flex flex-wrap gap-4">
+          {%- if p.has_only_default_variant and p.available -%}<button type="button" class="d1-solid" data-add-to-cart="{{ p.selected_or_first_available_variant.id }}">{{ 'products.add_to_cart' | t }}</button>{%- endif -%}
+          <a href="{{ p.url }}" class="d1-link self-center">{{ 'general.view' | t }} {% render 'icon', name: 'arrow-right', class: 'size-4' %}</a>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+  <script>
+    (function () {
+      var main = document.getElementById('sp-main-{{ section.id }}'); if (!main) return;
+      document.querySelectorAll('#s-{{ section.id }} [data-sp]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          main.removeAttribute('srcset'); main.src = b.getAttribute('data-sp');
+          document.querySelectorAll('#s-{{ section.id }} [data-sp]').forEach(function (o) { o.setAttribute('data-on', o === b); });
+        });
+      });
+    })();
+  </script>
+</section>
+{% schema %}
+{
+  "name": "D1 Product spotlight",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "18 — In focus"
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "note",
+      "name": "Note on image",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Solid oak"
+        },
+        {
+          "type": "range",
+          "id": "x",
+          "label": "Horizontal position",
+          "min": 0,
+          "max": 90,
+          "default": 10,
+          "unit": "%"
+        },
+        {
+          "type": "range",
+          "id": "y",
+          "label": "Vertical position",
+          "min": 0,
+          "max": 90,
+          "default": 12,
+          "unit": "%"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "D1 Product spotlight",
+      "blocks": [
+        {
+          "type": "note"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

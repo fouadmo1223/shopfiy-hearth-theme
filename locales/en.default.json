@@ -34,7 +34,9 @@
     "verified_buyer": "Verified buyer",
     "view": "View",
     "back_to_top": "Back to top",
-    "pieces": "pieces"
+    "pieces": "pieces",
+    "email": "Email",
+    "follow": "Follow"
   },
   "products": {
     "add_to_cart": "Add to cart",
@@ -259,5 +261,8 @@
       "province": "Province/state",
       "phone": "Phone"
     }
+  },
+  "blogs": {
+    "sample_title": "Journal entry"
   }
 }

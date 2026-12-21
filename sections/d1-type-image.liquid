@@ -1,0 +1,99 @@
+<section class="d1 !py-0" id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="grid min-h-[100svh] lg:grid-cols-2">
+    <div class="relative min-h-[60svh] lg:sticky lg:top-0 lg:h-screen"><div class="absolute inset-0" data-d1-wipe>{% render 'd-img', image: section.settings.image, cls: 'size-full object-cover', width: 1800, sizes: '50vw', n: 8 %}</div></div>
+    <div class="relative flex flex-col justify-between gap-16 px-[clamp(24px,5vw,96px)] py-[clamp(48px,10vw,140px)]">
+      <p class="d1-lab">{{ section.settings.label }}</p>
+      <div class="flex gap-8">
+        <span class="d1-vert d1-h text-[clamp(60px,12vw,200px)] leading-[0.85] text-line">{{ section.settings.word }}</span>
+        <div class="self-end">
+          <h2 class="d1-h d1-hm mb-6" data-d1-fade>{{ section.settings.heading }}</h2>
+          <p class="max-w-sm text-[15px] leading-[1.9] text-muted" data-d1-fade="0.15">{{ section.settings.text }}</p>
+          {%- if section.settings.button_label != blank -%}<a href="{{ section.settings.button_link }}" class="d1-link mt-10">{{ section.settings.button_label }} {% render 'icon', name: 'arrow-right', class: 'size-4' %}</a>{%- endif -%}
+        </div>
+      </div>
+      <span class="d1-rule" data-d1-rule></span>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "D1 Image and type",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "15 — Proportion"
+    },
+    {
+      "type": "text",
+      "id": "word",
+      "label": "Large vertical word",
+      "default": "Calm"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Proportion over ornament"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Low lines, generous seats and quiet colours. We draw every piece so that it fits the room before it fills it."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Read the story"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "D1 Image and type"
+    }
+  ]
+}
+{% endschema %}

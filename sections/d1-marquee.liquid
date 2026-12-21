@@ -1,0 +1,74 @@
+<section class="d1 !py-0" id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  {%- assign words = section.settings.words | newline_to_br | split: '<br />' -%}
+  <div class="overflow-hidden border-y border-line py-[clamp(20px,3vw,40px)]" aria-hidden="true">
+    <div class="v-marquee" style="--v-marquee-speed: {{ section.settings.speed }}s" data-marquee="{{ 3600 | divided_by: section.settings.speed }}">
+      <div class="v-marquee-track flex w-max" data-marquee-track>
+        {%- for i in (1..2) -%}
+          <div class="flex shrink-0 items-center gap-10 ps-10">
+            {%- for j in (1..3) -%}{%- for w in words -%}{%- assign word = w | strip -%}{%- if word != blank -%}
+              <span class="d1-h whitespace-nowrap text-[clamp(36px,6vw,96px)] {% cycle 'text-fg', 'text-transparent [-webkit-text-stroke:1px_var(--v-fg)]' %}">{{ word }}</span>
+              <i class="size-2 shrink-0 bg-accent"></i>
+            {%- endif -%}{%- endfor -%}{%- endfor -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "D1 Marquee",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "words",
+      "label": "Words (one per line)",
+      "default": "Solid oak\nWashed linen\nMade to order\nPlaced in your room"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Seconds per loop",
+      "min": 10,
+      "max": 90,
+      "step": 2,
+      "default": 50
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "D1 Marquee"
+    }
+  ]
+}
+{% endschema %}

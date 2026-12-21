@@ -1,0 +1,120 @@
+<section class="d1 " id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="container-x">
+    <header class="mb-12 grid gap-4 md:grid-cols-12"><p class="d1-lab md:col-span-3">{{ section.settings.label }}</p><h2 class="d1-h d1-hl md:col-span-9" data-d1-fade>{{ section.settings.heading }}</h2></header>
+    <div class="d1-strips">
+      {%- for block in section.blocks -%}
+        <div tabindex="0" class="group" {{ block.shopify_attributes }}>
+          <div class="absolute inset-0">{% render 'd-img', image: block.settings.image, cls: 'size-full object-cover', width: 1000, sizes: '40vw', n: forloop.index %}</div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+          <div class="absolute inset-x-5 bottom-5 text-white"><span class="d1-lab !text-white/70 d1-idx">{{ forloop.index | prepend: '0' }}</span><p class="mt-2 whitespace-nowrap font-heading text-[clamp(20px,2vw,30px)] font-light">{{ block.settings.name }}</p><p class="mt-1 max-w-[26ch] text-[13px] text-white/80 opacity-0 transition-opacity duration-700 group-hover:opacity-100 group-focus:opacity-100">{{ block.settings.text }}</p></div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "D1 Materials",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "09 — Materials"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Honest materials, left to age"
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "material",
+      "name": "Material",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Texture image"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Solid oak"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Description",
+          "default": "Oiled, never lacquered, so scratches become patina."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "D1 Materials",
+      "blocks": [
+        {
+          "type": "material"
+        },
+        {
+          "type": "material",
+          "settings": {
+            "name": "Washed linen",
+            "text": "Soft from the first day and easy to launder."
+          }
+        },
+        {
+          "type": "material",
+          "settings": {
+            "name": "Brushed steel",
+            "text": "Powder-coated and quiet to the touch."
+          }
+        },
+        {
+          "type": "material",
+          "settings": {
+            "name": "Ceramic",
+            "text": "Hand-glazed in small batches."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

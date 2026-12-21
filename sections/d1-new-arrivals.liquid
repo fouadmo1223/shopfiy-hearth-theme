@@ -1,0 +1,81 @@
+<section class="d1 !px-0" id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="container-x mb-10 flex flex-wrap items-end justify-between gap-6">
+    <div><p class="d1-lab mb-4">{{ section.settings.label }}</p><h2 class="d1-h d1-hl" data-d1-mask><span class="d1-mask"><span class="d1-m">{{ section.settings.heading }}</span></span></h2></div>
+    <span class="d1-lab">{{ 'now' | date: '%B %Y' }}</span>
+  </div>
+  <div class="d1-rail" data-d1-drag data-cursor="Drag" style="--rail-pad: max(24px, calc((100vw - var(--v-page-width, 1400px)) / 2 + 24px))">
+    {%- for product in section.settings.collection.products limit: section.settings.limit -%}
+      <div class="w-[min(68vw,320px)]">{% render 'product-card', product: product, index: forloop.index %}</div>
+    {%- else -%}
+      {%- for i in (1..5) -%}<div class="w-[min(68vw,320px)]">{% render 'product-card', index: i %}</div>{%- endfor -%}
+    {%- endfor -%}
+  </div>
+  <div class="container-x mt-8"><div class="d1-prog" data-d1-prog><i></i></div></div>
+</section>
+{% schema %}
+{
+  "name": "D1 New arrivals",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "13 — Just in"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "New arrivals"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "Products",
+      "min": 4,
+      "max": 12,
+      "default": 8
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "D1 New arrivals"
+    }
+  ]
+}
+{% endschema %}

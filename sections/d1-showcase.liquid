@@ -1,0 +1,133 @@
+<section class="d1 " id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  {%- assign p = section.settings.product -%}
+  <div class="container-x">
+    <div class="grid items-center gap-10 lg:grid-cols-12">
+      <div class="order-2 lg:order-1 lg:col-span-3">
+        <p class="d1-lab mb-6">{{ section.settings.label }}</p>
+        <h2 class="d1-h d1-hm" data-d1-fade>{{ p.title | default: 'Dune Sofa' }}</h2>
+        <p class="mt-6 text-[15px] leading-[1.8] text-muted" data-d1-fade="0.15">{{ section.settings.text | default: p.description | strip_html | truncate: 160 }}</p>
+        <dl class="mt-8 divide-y divide-line border-y border-line text-[13px]">
+          {%- for i in (1..3) -%}
+            {%- assign kk = 'spec_' | append: i | append: '_k' -%}{%- assign vv = 'spec_' | append: i | append: '_v' -%}
+            {%- if section.settings[kk] != blank -%}<div class="flex justify-between py-3"><dt class="d1-lab">{{ section.settings[kk] }}</dt><dd>{{ section.settings[vv] }}</dd></div>{%- endif -%}
+          {%- endfor -%}
+        </dl>
+        <div class="mt-8 flex items-center gap-6">
+          {%- if p != blank -%}<span class="text-lg">{% render 'price', product: p %}</span><a href="{{ p.url }}" class="d1-solid">{{ 'general.view' | t }}</a>{%- endif -%}
+        </div>
+      </div>
+      <div class="order-1 lg:order-2 lg:col-span-9">
+        <div class="d1-img relative aspect-[4/3] bg-surface" data-d1-wipe>
+          <div class="absolute inset-0" data-d1-par="0.05">{% render 'd-img', image: section.settings.image, product: p, cls: 'size-full object-contain p-[6%]', width: 1800, sizes: '(min-width:1024px) 70vw, 100vw', n: 4 %}</div>
+          <span class="d1-cap absolute bottom-5 start-6">Fig. 03 — {{ p.title }}</span>
+          <span class="absolute inset-x-[10%] top-6 flex items-center gap-3 text-muted"><i class="h-px grow bg-current"></i><span class="d1-lab">{{ section.settings.width_note }}</span><i class="h-px grow bg-current"></i></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "D1 Product showcase",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image (default: product image)"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "02 — Featured piece"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text (default: product description)"
+    },
+    {
+      "type": "text",
+      "id": "width_note",
+      "label": "Dimension note on the image",
+      "default": "W 220 cm"
+    },
+    {
+      "type": "text",
+      "id": "spec_1_k",
+      "label": "Spec 1 name",
+      "default": "Frame"
+    },
+    {
+      "type": "text",
+      "id": "spec_1_v",
+      "label": "Spec 1 value",
+      "default": "Kiln-dried oak"
+    },
+    {
+      "type": "text",
+      "id": "spec_2_k",
+      "label": "Spec 2 name",
+      "default": "Cover"
+    },
+    {
+      "type": "text",
+      "id": "spec_2_v",
+      "label": "Spec 2 value",
+      "default": "Washed linen"
+    },
+    {
+      "type": "text",
+      "id": "spec_3_k",
+      "label": "Spec 3 name",
+      "default": "Lead time"
+    },
+    {
+      "type": "text",
+      "id": "spec_3_v",
+      "label": "Spec 3 value",
+      "default": "4 weeks"
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "D1 Product showcase"
+    }
+  ]
+}
+{% endschema %}

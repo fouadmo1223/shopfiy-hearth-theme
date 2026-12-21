@@ -1,0 +1,117 @@
+<section class="d1 " id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="container-x">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <p class="d1-lab lg:col-span-3">{{ section.settings.label }}</p>
+      <div class="lg:col-span-9">
+        <p class="d1-h text-[clamp(30px,4.6vw,76px)] leading-[1.12]" data-d1-mask>
+          {%- assign lines = section.settings.statement | newline_to_br | split: '<br />' -%}
+          {%- for l in lines -%}<span class="d1-mask"><span class="d1-m">{{ l | strip }}</span></span>{%- endfor -%}
+        </p>
+      </div>
+    </div>
+    <div class="mt-20 grid gap-0 md:grid-cols-3">
+      {%- for block in section.blocks -%}
+        <div class="pe-8 pt-6" {{ block.shopify_attributes }}>
+          <span class="d1-rule mb-6" data-d1-rule></span>
+          <span class="d1-lab d1-idx">{{ forloop.index | prepend: '0' }}</span>
+          <h3 class="mt-4 text-[22px] font-light">{{ block.settings.title }}</h3>
+          <p class="mt-3 max-w-xs text-[14px] leading-[1.8] text-muted">{{ block.settings.text }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "D1 Philosophy",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "10 — Philosophy"
+    },
+    {
+      "type": "textarea",
+      "id": "statement",
+      "label": "Statement (one line per row)",
+      "default": "We design fewer things,\nand we make them to last.\nA room should feel calm\nlong after the day is done."
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "principle",
+      "name": "Principle",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Fewer, better"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Every piece earns its place. Nothing is added for decoration."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "D1 Philosophy",
+      "blocks": [
+        {
+          "type": "principle"
+        },
+        {
+          "type": "principle",
+          "settings": {
+            "title": "Made by hand",
+            "text": "Joinery you can see and feel, finished one piece at a time."
+          }
+        },
+        {
+          "type": "principle",
+          "settings": {
+            "title": "Built to stay",
+            "text": "Repairable, refinishable and covered for ten years."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

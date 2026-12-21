@@ -1,0 +1,131 @@
+<section class="d1 " id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="container-x grid items-end gap-10 lg:grid-cols-12 lg:gap-8">
+    <div class="lg:col-span-4 lg:pb-8">
+      <p class="d1-lab d1-idx mb-8" data-d1-fade>{{ section.settings.index }} <span class="mx-2 inline-block w-8 border-t border-current align-middle"></span> {{ section.settings.label }}</p>
+      <h2 class="d1-h d1-hl" data-d1-mask>
+        {%- assign lines = section.settings.heading | newline_to_br | split: '<br />' -%}
+        {%- for l in lines -%}<span class="d1-mask"><span class="d1-m">{{ l | strip }}</span></span>{%- endfor -%}
+      </h2>
+      <span class="d1-rule my-8 w-24" data-d1-rule></span>
+      <p class="max-w-sm text-[15px] leading-[1.8] text-muted" data-d1-fade="0.2">{{ section.settings.text }}</p>
+      {%- if section.settings.button_label != blank -%}<a href="{{ section.settings.button_link }}" class="d1-link mt-10" data-d1-fade="0.3">{{ section.settings.button_label }} {% render 'icon', name: 'arrow-right', class: 'size-4' %}</a>{%- endif -%}
+    </div>
+    <figure class="relative lg:col-span-5">
+      <div class="d1-img d1-marks aspect-[4/5] text-white" data-d1-wipe>{% render 'd-img', image: section.settings.image_a, collection: section.settings.collection, cls: 'size-full object-cover', width: 1400, sizes: '(min-width:1024px) 42vw, 100vw', n: 2 %}</div>
+      <figcaption class="d1-cap mt-3 flex justify-between"><span>Fig. 01</span><span>{{ section.settings.caption_a }}</span></figcaption>
+    </figure>
+    <figure class="relative hidden lg:col-span-3 lg:block lg:translate-y-24">
+      <div class="d1-img aspect-[3/4]" data-d1-wipe>{% render 'd-img', image: section.settings.image_b, product: section.settings.product, cls: 'size-full object-cover', width: 900, sizes: '25vw', n: 3 %}</div>
+      <figcaption class="d1-cap mt-3 flex justify-between"><span>Fig. 02</span><span>{{ section.settings.caption_b }}</span></figcaption>
+    </figure>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "D1 Split editorial hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "index",
+      "label": "Number",
+      "default": "01"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "The studio"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Made slowly,\nplaced carefully"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Every piece starts as a drawing on paper. We choose the timber ourselves and finish it by hand, so that it ages the way good rooms do."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Our approach"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_a",
+      "label": "Large image"
+    },
+    {
+      "type": "text",
+      "id": "caption_a",
+      "label": "Large image caption",
+      "default": "Oak, linen, afternoon light"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Fallback collection"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_b",
+      "label": "Small image"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Fallback product"
+    },
+    {
+      "type": "text",
+      "id": "caption_b",
+      "label": "Small image caption",
+      "default": "Detail"
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "D1 Split editorial hero"
+    }
+  ]
+}
+{% endschema %}

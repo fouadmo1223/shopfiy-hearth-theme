@@ -1,0 +1,98 @@
+<section class="d1 " id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  {%- assign c = section.settings.collection -%}
+  <div class="container-x grid gap-10 lg:grid-cols-12" data-d1-steps-off>
+    <div class="relative lg:col-span-7">
+      <div class="d1-img d1-marks aspect-[5/6] text-white" data-d1-wipe id="cg-{{ section.id }}">
+        {%- for product in c.products limit: 6 -%}
+          <div class="absolute inset-0 {% unless forloop.first %}opacity-0{% endunless %} transition-opacity duration-700" data-cg-img="{{ forloop.index0 }}">{{ product.featured_media | image_url: width: 1600 | image_tag: loading: 'lazy', class: 'size-full object-cover', alt: product.title }}</div>
+        {%- else -%}
+          {% render 'd-img', collection: c, cls: 'size-full object-cover', n: 5 %}
+        {%- endfor -%}
+      </div>
+    </div>
+    <div class="lg:col-span-5 lg:pt-12">
+      <p class="d1-lab mb-6">{{ section.settings.label }}</p>
+      <h2 class="d1-h d1-hl mb-10" data-d1-mask><span class="d1-mask"><span class="d1-m">{{ c.title | default: section.settings.fallback_title }}</span></span></h2>
+      <ul class="divide-y divide-line border-y border-line" data-cg-list="cg-{{ section.id }}">
+        {%- for product in c.products limit: 6 -%}
+          <li><a href="{{ product.url }}" class="group flex items-baseline justify-between gap-6 py-5 transition-colors hover:text-accent" data-cg-row="{{ forloop.index0 }}"><span class="d1-lab d1-idx">{{ forloop.index | prepend: '0' }}</span><span class="grow text-[clamp(18px,1.8vw,26px)] font-light">{{ product.title }}</span><span class="text-[14px] text-muted">{{ product.price | money }}</span></a></li>
+        {%- endfor -%}
+      </ul>
+      <a href="{{ c.url | default: routes.collections_url }}" class="d1-link mt-10">{{ section.settings.link_label }} {% render 'icon', name: 'arrow-right', class: 'size-4' %}</a>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var box = document.getElementById('cg-{{ section.id }}'); if (!box) return;
+      document.querySelectorAll('#s-{{ section.id }} [data-cg-row]').forEach(function (row) {
+        function on() { var n = row.getAttribute('data-cg-row'); box.querySelectorAll('[data-cg-img]').forEach(function (im) { im.style.opacity = im.getAttribute('data-cg-img') === n ? 1 : 0; }); }
+        row.addEventListener('mouseenter', on); row.addEventListener('focus', on);
+      });
+    })();
+  </script>
+</section>
+{% schema %}
+{
+  "name": "D1 Collection gallery",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "03 — Collection"
+    },
+    {
+      "type": "text",
+      "id": "fallback_title",
+      "label": "Heading if no collection",
+      "default": "Living room"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link label",
+      "default": "Enter collection"
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "D1 Collection gallery"
+    }
+  ]
+}
+{% endschema %}

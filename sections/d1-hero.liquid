@@ -1,0 +1,125 @@
+<section class="d1 relative !p-0" id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="relative h-[100svh] min-h-[640px] overflow-hidden bg-surface-2 text-[#fbf8f2]">
+    <div class="absolute -inset-y-[8%] inset-x-0" data-d1-par="0.08">
+      {% render 'd-img', image: section.settings.image, collection: section.settings.collection, cls: 'size-full object-cover', eager: true, width: 2400, sizes: '100vw', n: 1 %}
+    </div>
+    <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-black/25"></div>
+    <div class="d1-marks pointer-events-none absolute inset-6 border border-white/40 md:inset-10"></div>
+    <div class="absolute inset-x-8 top-[88px] flex justify-between md:inset-x-14 d1-lab !text-white/80">
+      <span>{{ section.settings.coord_a }}</span><span class="hidden md:inline">{{ section.settings.coord_b }}</span><span>{{ section.settings.season }}</span>
+    </div>
+    <div class="absolute inset-x-8 bottom-12 md:inset-x-14 md:bottom-16">
+      <p class="d1-lab mb-6 !text-white/80" data-d1-fade>{{ section.settings.eyebrow }}</p>
+      <h1 class="d1-h d1-hxl max-w-[14ch]" data-d1-mask>
+        {%- assign lines = section.settings.heading | newline_to_br | split: '<br />' -%}
+        {%- for l in lines -%}<span class="d1-mask"><span class="d1-m">{{ l | strip }}</span></span>{%- endfor -%}
+      </h1>
+      <div class="mt-10 flex flex-wrap items-end justify-between gap-6">
+        <p class="max-w-md text-[15px] leading-relaxed text-white/85" data-d1-fade="0.4">{{ section.settings.text }}</p>
+        {%- if section.settings.button_label != blank -%}
+          <a href="{{ section.settings.button_link }}" class="d1-link text-white" data-d1-fade="0.6">{{ section.settings.button_label }} {% render 'icon', name: 'arrow-right', class: 'size-4' %}</a>
+        {%- endif -%}
+      </div>
+    </div>
+    <div class="absolute bottom-0 end-8 hidden h-20 w-px overflow-hidden bg-white/30 md:block"><i class="block h-full w-full -translate-y-full bg-white" style="animation: d1-drop 2.4s ease-in-out infinite"></i></div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "D1 Fullscreen hero",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Fallback collection image"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Label",
+      "default": "Furniture for quiet rooms"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading (one line per row)",
+      "default": "Rooms made of\nlight and oak"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Thoughtful pieces in solid wood, linen and wool, drawn in the studio and built to be lived with."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Enter the collection"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "text",
+      "id": "coord_a",
+      "label": "Corner note left",
+      "default": "Studio 01 / Cairo"
+    },
+    {
+      "type": "text",
+      "id": "coord_b",
+      "label": "Corner note centre",
+      "default": "30.0444 N, 31.2357 E"
+    },
+    {
+      "type": "text",
+      "id": "season",
+      "label": "Corner note right",
+      "default": "Collection 2027"
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "D1 Fullscreen hero"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,82 @@
+<section class="d1 !p-0" id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="relative h-[92svh] min-h-[560px] overflow-hidden bg-surface-2" data-clip>
+    <div class="absolute -inset-y-[10%] inset-x-0" data-d1-par="0.1">{% render 'd-img', image: section.settings.image, cls: 'size-full object-cover', width: 2400, sizes: '100vw', n: 7 %}</div>
+    <div class="absolute inset-0 bg-black/10"></div>
+    <div class="container-x absolute inset-x-0 bottom-10 flex flex-wrap items-end justify-between gap-6 text-white">
+      <p class="d1-h d1-hm max-w-[18ch]" data-d1-fade>{{ section.settings.caption }}</p>
+      <p class="d1-lab !text-white/80">{{ section.settings.credit }}</p>
+    </div>
+  </div>
+  <div class="container-x mt-4 flex justify-between"><span class="d1-cap">Fig. {{ section.settings.fig }}</span><span class="d1-cap">{{ section.settings.note }}</span></div>
+</section>
+{% schema %}
+{
+  "name": "D1 Full-width photo",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "caption",
+      "label": "Caption on image",
+      "default": "Light moves through the room all day."
+    },
+    {
+      "type": "text",
+      "id": "credit",
+      "label": "Credit",
+      "default": "Living room, Maadi"
+    },
+    {
+      "type": "text",
+      "id": "fig",
+      "label": "Figure number",
+      "default": "04"
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Note below",
+      "default": "Dune sofa, Oslo armchair, Round coffee table"
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "D1 Full-width photo"
+    }
+  ]
+}
+{% endschema %}
