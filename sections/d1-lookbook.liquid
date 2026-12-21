@@ -2,13 +2,33 @@
   <div class="container-x">
     <header class="mb-16 flex items-end justify-between gap-6"><h2 class="d1-h d1-hl" data-d1-mask><span class="d1-mask"><span class="d1-m">{{ section.settings.heading }}</span></span></h2><p class="d1-lab">{{ section.settings.label }}</p></header>
     <div class="grid gap-6 md:grid-cols-12 md:gap-8">
-      <figure class="md:col-span-7"><div class="d1-img aspect-[5/6]" data-d1-wipe>{% render 'd-img', image: section.settings.image_1, cls: 'size-full object-cover', width: 1500, sizes: '(min-width:768px) 56vw, 100vw', n: 1 %}</div><figcaption class="d1-cap mt-3">No. 01 — {{ section.settings.cap_1 }}</figcaption></figure>
+      {%- liquid
+          assign pr = section.settings.product_1
+          assign href = section.settings.link_1 | default: pr.url
+          assign cap = section.settings.cap_1 | default: pr.title
+        -%}
+        <figure class="group md:col-span-7"><{% if href != blank %}a href="{{ href }}" class="block"{% else %}div{% endif %}><div class="d1-img aspect-[5/6] overflow-hidden" data-d1-wipe>{% render 'd-img', image: section.settings.image_1, product: pr, cls: 'size-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.04]', width: 1500, sizes: '(min-width:768px) 56vw, 100vw', n: 1 %}</div><figcaption class="d1-cap mt-3 flex items-center justify-between gap-4"><span>No. 01 — {{ cap }}</span>{% if href != blank %}<span class="transition-transform duration-500 group-hover:translate-x-1 rtl:group-hover:-translate-x-1" aria-hidden="true">{% render 'icon', name: 'arrow-right', class: 'size-4', flip: true %}</span>{% endif %}</figcaption></{% if href != blank %}a{% else %}div{% endif %}></figure>
       <div class="flex flex-col gap-6 md:col-span-5 md:gap-8 md:pt-32">
-        <figure class="md:w-3/4 md:self-end"><div class="d1-img aspect-[4/5]" data-d1-wipe>{% render 'd-img', image: section.settings.image_2, cls: 'size-full object-cover', width: 1000, sizes: '(min-width:768px) 30vw, 100vw', n: 2 %}</div><figcaption class="d1-cap mt-3">No. 02 — {{ section.settings.cap_2 }}</figcaption></figure>
+        {%- liquid
+          assign pr = section.settings.product_2
+          assign href = section.settings.link_2 | default: pr.url
+          assign cap = section.settings.cap_2 | default: pr.title
+        -%}
+        <figure class="group md:w-3/4 md:self-end"><{% if href != blank %}a href="{{ href }}" class="block"{% else %}div{% endif %}><div class="d1-img aspect-[4/5] overflow-hidden" data-d1-wipe>{% render 'd-img', image: section.settings.image_2, product: pr, cls: 'size-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.04]', width: 1000, sizes: '(min-width:768px) 30vw, 100vw', n: 2 %}</div><figcaption class="d1-cap mt-3 flex items-center justify-between gap-4"><span>No. 02 — {{ cap }}</span>{% if href != blank %}<span class="transition-transform duration-500 group-hover:translate-x-1 rtl:group-hover:-translate-x-1" aria-hidden="true">{% render 'icon', name: 'arrow-right', class: 'size-4', flip: true %}</span>{% endif %}</figcaption></{% if href != blank %}a{% else %}div{% endif %}></figure>
         <p class="max-w-xs text-[15px] leading-[1.9] text-muted" data-d1-fade>{{ section.settings.text }}</p>
       </div>
-      <figure class="md:col-span-5 md:col-start-2 md:mt-12"><div class="d1-img aspect-[1/1]" data-d1-wipe>{% render 'd-img', image: section.settings.image_3, cls: 'size-full object-cover', width: 1000, sizes: '(min-width:768px) 40vw, 100vw', n: 3 %}</div><figcaption class="d1-cap mt-3">No. 03 — {{ section.settings.cap_3 }}</figcaption></figure>
-      <figure class="md:col-span-5 md:col-start-8 md:mt-24"><div class="d1-img aspect-[3/4]" data-d1-wipe>{% render 'd-img', image: section.settings.image_4, cls: 'size-full object-cover', width: 1000, sizes: '(min-width:768px) 40vw, 100vw', n: 4 %}</div><figcaption class="d1-cap mt-3">No. 04 — {{ section.settings.cap_4 }}</figcaption></figure>
+      {%- liquid
+          assign pr = section.settings.product_3
+          assign href = section.settings.link_3 | default: pr.url
+          assign cap = section.settings.cap_3 | default: pr.title
+        -%}
+        <figure class="group md:col-span-5 md:col-start-2 md:mt-12"><{% if href != blank %}a href="{{ href }}" class="block"{% else %}div{% endif %}><div class="d1-img aspect-[1/1] overflow-hidden" data-d1-wipe>{% render 'd-img', image: section.settings.image_3, product: pr, cls: 'size-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.04]', width: 1000, sizes: '(min-width:768px) 40vw, 100vw', n: 3 %}</div><figcaption class="d1-cap mt-3 flex items-center justify-between gap-4"><span>No. 03 — {{ cap }}</span>{% if href != blank %}<span class="transition-transform duration-500 group-hover:translate-x-1 rtl:group-hover:-translate-x-1" aria-hidden="true">{% render 'icon', name: 'arrow-right', class: 'size-4', flip: true %}</span>{% endif %}</figcaption></{% if href != blank %}a{% else %}div{% endif %}></figure>
+      {%- liquid
+          assign pr = section.settings.product_4
+          assign href = section.settings.link_4 | default: pr.url
+          assign cap = section.settings.cap_4 | default: pr.title
+        -%}
+        <figure class="group md:col-span-5 md:col-start-8 md:mt-24"><{% if href != blank %}a href="{{ href }}" class="block"{% else %}div{% endif %}><div class="d1-img aspect-[3/4] overflow-hidden" data-d1-wipe>{% render 'd-img', image: section.settings.image_4, product: pr, cls: 'size-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.04]', width: 1000, sizes: '(min-width:768px) 40vw, 100vw', n: 4 %}</div><figcaption class="d1-cap mt-3 flex items-center justify-between gap-4"><span>No. 04 — {{ cap }}</span>{% if href != blank %}<span class="transition-transform duration-500 group-hover:translate-x-1 rtl:group-hover:-translate-x-1" aria-hidden="true">{% render 'icon', name: 'arrow-right', class: 'size-4', flip: true %}</span>{% endif %}</figcaption></{% if href != blank %}a{% else %}div{% endif %}></figure>
     </div>
   </div>
 </section>
@@ -35,47 +55,107 @@
       "default": "Four rooms, one palette. Soft oak, bone linen and a little black."
     },
     {
+      "type": "header",
+      "content": "Item 1"
+    },
+    {
+      "type": "product",
+      "id": "product_1",
+      "label": "Product (optional)",
+      "info": "Used for the picture, caption and link when no image is set"
+    },
+    {
       "type": "image_picker",
       "id": "image_1",
-      "label": "Image 1"
+      "label": "Image (optional)"
+    },
+    {
+      "type": "url",
+      "id": "link_1",
+      "label": "Link (optional)"
     },
     {
       "type": "text",
       "id": "cap_1",
-      "label": "Caption 1",
+      "label": "Caption",
       "default": "Living room"
+    },
+    {
+      "type": "header",
+      "content": "Item 2"
+    },
+    {
+      "type": "product",
+      "id": "product_2",
+      "label": "Product (optional)",
+      "info": "Used for the picture, caption and link when no image is set"
     },
     {
       "type": "image_picker",
       "id": "image_2",
-      "label": "Image 2"
+      "label": "Image (optional)"
+    },
+    {
+      "type": "url",
+      "id": "link_2",
+      "label": "Link (optional)"
     },
     {
       "type": "text",
       "id": "cap_2",
-      "label": "Caption 2",
+      "label": "Caption",
       "default": "Reading corner"
+    },
+    {
+      "type": "header",
+      "content": "Item 3"
+    },
+    {
+      "type": "product",
+      "id": "product_3",
+      "label": "Product (optional)",
+      "info": "Used for the picture, caption and link when no image is set"
     },
     {
       "type": "image_picker",
       "id": "image_3",
-      "label": "Image 3"
+      "label": "Image (optional)"
+    },
+    {
+      "type": "url",
+      "id": "link_3",
+      "label": "Link (optional)"
     },
     {
       "type": "text",
       "id": "cap_3",
-      "label": "Caption 3",
+      "label": "Caption",
       "default": "Dining room"
+    },
+    {
+      "type": "header",
+      "content": "Item 4"
+    },
+    {
+      "type": "product",
+      "id": "product_4",
+      "label": "Product (optional)",
+      "info": "Used for the picture, caption and link when no image is set"
     },
     {
       "type": "image_picker",
       "id": "image_4",
-      "label": "Image 4"
+      "label": "Image (optional)"
+    },
+    {
+      "type": "url",
+      "id": "link_4",
+      "label": "Link (optional)"
     },
     {
       "type": "text",
       "id": "cap_4",
-      "label": "Caption 4",
+      "label": "Caption",
       "default": "Bedroom"
     },
     {
