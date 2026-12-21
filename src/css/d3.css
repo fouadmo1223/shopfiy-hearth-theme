@@ -41,11 +41,7 @@
 .d3-quote > .on { opacity: 1; visibility: visible; transform: none; }
 .d3-acc details { border-top: 2px solid var(--v-fg); }
 .d3-acc details:last-child { border-bottom: 2px solid var(--v-fg); }
-.d3-acc summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 20px; padding-block: 22px; font: 700 clamp(20px, 2.4vw, 36px)/1 var(--v-font-heading); text-transform: uppercase; }
 .d3-acc summary::-webkit-details-marker { display: none; }
-.d3-acc summary::after { content: "+"; font: 400 34px/1 var(--v-font-body); transition: transform 0.3s; }
-.d3-acc details[open] summary::after { transform: rotate(45deg); }
-.d3-acc details > div { padding-bottom: 24px; max-width: 60ch; font: 400 14px/1.8 var(--v-font-body); }
 .d3 input.d3-field { background: var(--v-bg); border: 2px solid var(--v-fg); border-radius: 0; padding: 18px; font: 400 16px/1 var(--v-font-body); width: 100%; outline: none; }
 .d3 input.d3-field:focus { box-shadow: 5px 5px 0 var(--v-accent); }
 .d3-hov-img { position: fixed; left: 0; top: 0; width: 300px; aspect-ratio: 4 / 5; z-index: 60; pointer-events: none; opacity: 0; overflow: hidden; border: 2px solid var(--v-fg); }
@@ -77,3 +73,22 @@
 .d3-panel.on > .d3-btn { animation: d3-card-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both; }
 @keyframes d3-card-in { from { opacity: 0; transform: translateY(46px) rotate(-3deg) scale(0.92); clip-path: inset(0 0 100% 0); } to { opacity: 1; transform: none; clip-path: inset(0 0 0 0); } }
 @media (prefers-reduced-motion: reduce) { .d3-panel.on .d3-pgrid > *, .d3-panel.on > .d3-btn { animation: none; } }
+
+/* FAQ accordion */
+:root { interpolate-size: allow-keywords; }
+.d3-acc { counter-reset: q; }
+.d3-acc details { transition: background 0.4s; }
+.d3-acc summary { counter-increment: q; list-style: none; cursor: pointer; display: grid; grid-template-columns: 2.6em 1fr auto; align-items: center; gap: 16px; padding: 24px 12px; font: 700 clamp(20px, 2.4vw, 34px)/1.05 var(--v-font-heading); text-transform: uppercase; background: linear-gradient(var(--v-accent), var(--v-accent)) no-repeat left / 0% 100%; transition: background-size 0.55s cubic-bezier(0.22, 1, 0.36, 1), padding 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+[dir="rtl"] .d3-acc summary { background-position: right; }
+.d3-acc summary::before { content: counter(q, decimal-leading-zero); font: 700 11px/1 var(--v-font-body); letter-spacing: 0.14em; opacity: 0.55; }
+.d3-acc summary::-webkit-details-marker { display: none; }
+.d3-acc summary:hover { background-size: 100% 100%; padding-inline: 22px 12px; }
+.d3-acc summary::after { content: ""; width: 44px; height: 44px; border: 2px solid var(--v-fg); border-radius: 50%; background: linear-gradient(var(--v-fg), var(--v-fg)) center / 16px 2px no-repeat, linear-gradient(var(--v-fg), var(--v-fg)) center / 2px 16px no-repeat; transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s; }
+.d3-acc details[open] summary::after { transform: rotate(135deg); background-color: var(--v-accent); }
+.d3-acc details[open] summary::before { opacity: 1; }
+.d3-acc details::details-content { block-size: 0; overflow: clip; transition: block-size 0.55s cubic-bezier(0.22, 1, 0.36, 1), content-visibility 0.55s allow-discrete; }
+.d3-acc details[open]::details-content { block-size: auto; }
+.d3-acc details > div { padding: 0 12px 28px calc(2.6em + 28px); max-width: 64ch; font: 400 14px/1.8 var(--v-font-body); opacity: 0; transform: translateY(-10px); transition: opacity 0.45s 0.1s, transform 0.55s 0.1s cubic-bezier(0.22, 1, 0.36, 1); }
+[dir="rtl"] .d3-acc details > div { padding: 0 calc(2.6em + 28px) 28px 12px; }
+.d3-acc details[open] > div { opacity: 1; transform: none; }
+@media (max-width: 640px) { .d3-acc summary { grid-template-columns: 1.8em 1fr auto; gap: 10px; } .d3-acc details > div { padding-inline-start: calc(1.8em + 22px); } }

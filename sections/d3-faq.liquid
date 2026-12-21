@@ -1,5 +1,5 @@
 <section class="d3 " id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
-  <div class="container-x grid gap-10 lg:grid-cols-12"><h2 class="d3-h d3-hl lg:col-span-5" data-d3-mask><span class="d3-mask"><span class="d3-m">{{ section.settings.heading }}</span></span></h2><div class="d3-acc lg:col-span-7">{%- for block in section.blocks -%}<details {% if forloop.first %}open{% endif %} {{ block.shopify_attributes }}><summary>{{ block.settings.question }}</summary><div>{{ block.settings.answer }}</div></details>{%- endfor -%}</div></div>
+  <div class="container-x grid gap-10 lg:grid-cols-12"><h2 class="d3-h d3-hl lg:col-span-5" data-d3-mask><span class="d3-mask"><span class="d3-m">{{ section.settings.heading }}</span></span></h2><div class="d3-acc lg:col-span-7">{%- for block in section.blocks -%}<details name="faq-{{ section.id }}" {% if forloop.first %}open{% endif %} {{ block.shopify_attributes }}><summary>{{ block.settings.question }}</summary><div>{{ block.settings.answer }}</div></details>{%- endfor -%}</div></div>
 </section>
 {% schema %}
 {
