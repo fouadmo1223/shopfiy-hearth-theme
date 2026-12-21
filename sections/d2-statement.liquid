@@ -1,0 +1,68 @@
+<section class="d2 " id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="container-x text-center">
+    <div class="d2-orn mb-10" data-d2-rise><i></i></div>
+    <p class="d2-lab mb-10" data-d2-rise="0.1">{{ section.settings.eyebrow }}</p>
+    <p class="d2-h mx-auto max-w-[24ch] text-[clamp(30px,4.6vw,76px)]" data-scrub>{{ section.settings.text }}</p>
+    <p class="mt-12 text-[13px] tracking-[0.3em] text-muted uppercase" data-d2-rise>{{ section.settings.signature }}</p>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "D2 Statement",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Since 2009"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Statement",
+      "default": "We believe a home is composed, not decorated. Each piece is chosen to be lived with for decades, in rooms that grow richer with time."
+    },
+    {
+      "type": "text",
+      "id": "signature",
+      "label": "Signature",
+      "default": "— The Hearth atelier"
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "D2 Statement"
+    }
+  ]
+}
+{% endschema %}

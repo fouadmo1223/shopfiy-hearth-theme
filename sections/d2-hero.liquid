@@ -1,0 +1,101 @@
+<section class="d2 !py-0" id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="relative h-[100svh] min-h-[680px] overflow-hidden" data-d2-glow>
+    <div class="absolute inset-0" data-d2-iris>{% render 'd-img', image: section.settings.image, collection: section.settings.collection, cls: 'size-full object-cover', eager: true, width: 2400, sizes: '100vw', n: 1 %}</div>
+    <div class="d2-veil absolute inset-0"></div>
+    <div class="absolute inset-0 flex flex-col items-center justify-center px-6 text-center">
+      <p class="d2-lab mb-8" data-d2-rise>{{ section.settings.eyebrow }}</p>
+      <h1 class="d2-h d2-hxl max-w-[13ch]" data-d2-mask>{%- assign lines = section.settings.heading | newline_to_br | split: '<br />' -%}{%- for l in lines -%}<span class="d2-mask"><span class="d2-m">{{ l | strip }}</span></span>{%- endfor -%}</h1>
+      <div class="d2-orn my-9" data-d2-rise="0.5"><i></i></div>
+      <p class="max-w-md text-[16px] leading-[1.9] text-fg/80" data-d2-rise="0.7">{{ section.settings.text }}</p>
+      <a href="{{ section.settings.button_link }}" class="d2-btn mt-10" data-d2-rise="0.9" data-magnetic>{{ section.settings.button_label }}</a>
+    </div>
+    <div class="d2-lab absolute inset-x-0 bottom-8 flex flex-col items-center gap-3 !text-fg/60"><span>{{ section.settings.scroll_label }}</span><span class="block h-10 w-px bg-accent/60"></span></div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "D2 Cinematic hero",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Fallback collection image"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "The Autumn Residence"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Rooms made\nfor evenings"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Hand-finished furniture in deep, warm materials, built to be inherited."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Enter the collection"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "text",
+      "id": "scroll_label",
+      "label": "Scroll label",
+      "default": "Scroll"
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "D2 Cinematic hero"
+    }
+  ]
+}
+{% endschema %}

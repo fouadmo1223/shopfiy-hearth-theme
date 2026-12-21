@@ -1,0 +1,113 @@
+<section class="d2 " id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  {%- assign p = section.settings.product -%}
+  <div class="d2-glow container-x" data-d2-glow>
+    <div class="grid items-center gap-12 lg:grid-cols-12">
+      <div class="text-center lg:col-span-4 lg:text-start"><p class="d2-lab mb-5">{{ section.settings.eyebrow }}</p><h2 class="d2-h d2-hl" data-d2-mask><span class="d2-mask"><span class="d2-m">{{ p.title | default: 'Product' }}</span></span></h2><p class="mx-auto mt-6 max-w-sm leading-[1.9] text-muted lg:mx-0">{{ p.description | strip_html | truncate: 200 }}</p></div>
+      <div class="relative mx-auto aspect-square w-full max-w-[560px] lg:col-span-4">
+        <svg class="d2-ring absolute inset-[-8%] size-[116%] text-accent" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="r{{ section.id }}" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs><text font-size="7.5" letter-spacing="3.2" fill="currentColor"><textPath href="#r{{ section.id }}">{{ section.settings.ring_text | upcase }} · {{ section.settings.ring_text | upcase }} ·</textPath></text></svg>
+        <div class="d2-img absolute inset-[9%] rounded-full" data-d2-tilt3d>{% render 'd-img', product: p, image: section.settings.image, cls: 'size-full object-cover', width: 1200, sizes: '460px', n: 14 %}</div>
+      </div>
+      <div class="text-center lg:col-span-4 lg:text-end">
+        <p class="d2-h text-[clamp(30px,3.4vw,52px)] italic text-accent">{% if p != blank %}{% render 'price', product: p %}{% endif %}</p>
+        <ul class="mt-6 space-y-3 text-[13px] tracking-[0.2em] text-muted uppercase">{%- for b in section.blocks -%}<li class="border-b border-line pb-3" {{ b.shopify_attributes }}>{{ b.settings.text }}</li>{%- endfor -%}</ul>
+        {%- if p != blank -%}<div class="mt-10 flex flex-wrap justify-center gap-4 lg:justify-end">{%- if p.has_only_default_variant and p.available -%}<button type="button" class="d2-btn is-solid" data-add-to-cart="{{ p.selected_or_first_available_variant.id }}">{{ 'products.add_to_cart' | t }}</button>{%- endif -%}<a href="{{ p.url }}" class="d2-btn">{{ 'general.view' | t }}</a></div>{%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "D2 Product spotlight",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image override"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Piece of the season"
+    },
+    {
+      "type": "text",
+      "id": "ring_text",
+      "label": "Ring text",
+      "default": "Made to order"
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "spec",
+      "name": "Detail",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Solid European oak"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 5,
+  "presets": [
+    {
+      "name": "D2 Product spotlight",
+      "blocks": [
+        {
+          "type": "spec"
+        },
+        {
+          "type": "spec",
+          "settings": {
+            "text": "Hand-rubbed oil finish"
+          }
+        },
+        {
+          "type": "spec",
+          "settings": {
+            "text": "Ten-year guarantee"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,97 @@
+<section class="d2 !py-0" id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="d2-doors" data-d2-doors>
+    <div class="stick bg-bg">
+      <div class="core absolute inset-0 z-[1] flex flex-col items-center justify-center px-6 text-center opacity-0">
+        <p class="d2-lab mb-6">{{ section.settings.eyebrow }}</p>
+        <h2 class="d2-h d2-hl max-w-[16ch]">{{ section.settings.heading }}</h2>
+        <div class="d2-orn my-8"><i></i></div>
+        <p class="max-w-md leading-[1.9] text-muted">{{ section.settings.text }}</p>
+        <a href="{{ section.settings.button_link }}" class="d2-link mt-10">{{ section.settings.button_label }} {% render 'icon', name: 'arrow-right', class: 'size-4' %}</a>
+      </div>
+      <div class="a">{% render 'd-img', image: section.settings.image_a, cls: 'size-full object-cover', width: 1600, sizes: '50vw', n: 2 %}<div class="absolute inset-0 bg-black/20"></div></div>
+      <div class="b">{% render 'd-img', image: section.settings.image_b, cls: 'size-full object-cover', width: 1600, sizes: '50vw', n: 14 %}<div class="absolute inset-0 bg-black/20"></div></div>
+      <div class="pointer-events-none absolute inset-y-0 start-1/2 z-[3] w-px bg-accent/60"></div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "D2 Opening doors",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image_a",
+      "label": "Left image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_b",
+      "label": "Right image"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Our promise"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Open the door to a quieter home"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Every piece is made to order, delivered white-glove and placed by our team."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Discover the atelier"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "D2 Opening doors"
+    }
+  ]
+}
+{% endschema %}

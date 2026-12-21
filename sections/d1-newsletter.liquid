@@ -5,7 +5,8 @@
       <div class="lg:col-span-6"><p class="d1-lab mb-6">{{ section.settings.label }}</p><h2 class="d1-h d1-hxl !text-[clamp(44px,7vw,120px)]" data-d1-mask>{%- assign lines = section.settings.heading | newline_to_br | split: '<br />' -%}{%- for l in lines -%}<span class="d1-mask"><span class="d1-m">{{ l | strip }}</span></span>{%- endfor -%}</h2></div>
       <div class="self-end lg:col-span-5 lg:col-start-8">
         <p class="mb-8 max-w-sm text-[15px] leading-[1.8] text-muted">{{ section.settings.text }}</p>
-        {%- form 'customer', id: 'nl-' | append: section.id, class: 'relative' -%}
+        {%- assign nl_id = 'nl-' | append: section.id -%}
+        {%- form 'customer', id: nl_id, class: 'relative' -%}
           <input type="hidden" name="contact[tags]" value="newsletter">
           {%- if form.posted_successfully? -%}<p class="d1-h text-2xl text-accent">{{ section.settings.success }}</p>
           {%- else -%}
