@@ -34,38 +34,80 @@ export function destroyHearthFx(scope) {
   cleanups.delete(scope);
 }
 
-/* ---------- Entry curtain ---------- */
+/* ---------- Opening animation: one timeline per design ---------- */
 export function initCurtain() {
   const curtain = document.querySelector('[data-curtain]');
   if (!curtain) return;
-  const seen = (() => {
-    try {
-      return sessionStorage.getItem('hearth-curtain');
-    } catch (e) {
-      return '1';
-    }
-  })();
-  if (seen || motionOff() || (window.Shopify && window.Shopify.designMode)) {
-    curtain.remove();
-    return;
-  }
-  try {
-    sessionStorage.setItem('hearth-curtain', '1');
-  } catch (e) {
-    /* private mode */
-  }
+  let seen = null;
+  try { seen = sessionStorage.getItem('hearth-splash'); } catch (e) { seen = '1'; }
+  if (seen || motionOff() || (window.Shopify && window.Shopify.designMode)) { curtain.remove(); return; }
+  try { sessionStorage.setItem('hearth-splash', '1'); } catch (e) { /* private mode */ }
   document.body.style.overflow = 'hidden';
+  const d = curtain.dataset.design || 'd1';
   const mark = curtain.querySelector('[data-curtain-mark]');
-  const bar = curtain.querySelector('[data-curtain-bar]');
-  const run = async () => {
-    if (mark) await animate(mark, { opacity: [0, 1], y: [24, 0] }, { duration: 0.7, ease: EASE }).finished;
-    if (bar) await animate(bar, { scaleX: [0, 1] }, { duration: 0.7, ease: 'easeInOut' }).finished;
-    await animate(curtain, { clipPath: ['inset(0 0 0 0)', 'inset(0 0 100% 0)'] }, { duration: 0.9, ease: [0.76, 0, 0.18, 1] }).finished;
-    curtain.remove();
-    document.body.style.overflow = '';
-    document.dispatchEvent(new CustomEvent('hearth:ready'));
+  const line = curtain.querySelector('[data-curtain-bar]');
+  const sub = curtain.querySelector('[data-sp-sub]');
+  const count = curtain.querySelector('[data-sp-count]');
+  const words = curtain.querySelector('[data-sp-words]');
+  const blob = curtain.querySelector('[data-sp-blob]');
+  const strips = curtain.querySelector('[data-sp-strips]');
+  const done = () => { curtain.remove(); document.body.style.overflow = ''; document.dispatchEvent(new CustomEvent('hearth:ready')); };
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const makeStrips = (n) => { strips.innerHTML = '<i></i>'.repeat(n); return [...strips.children]; };
+  const letters = () => {
+    const text = mark.textContent; mark.textContent = '';
+    return [...text].map((ch) => { const s = document.createElement('span'); s.textContent = ch === ' ' ? '\u00a0' : ch; mark.appendChild(s); return s; });
   };
-  run();
+  const counter = (ms) => animate(0, 100, { duration: ms / 1000, ease: 'easeInOut', onUpdate: (v) => { if (count) count.textContent = String(Math.round(v)).padStart(3, '0'); } });
+  const run = async () => {
+    if (d === 'd1') {
+      const [l, r] = makeStrips(2);
+      const ls = letters();
+      animate(ls, { opacity: [0, 1], y: [18, 0] }, { delay: stagger(0.045), duration: 0.8, ease: EASE });
+      animate(line, { scaleX: [0, 1] }, { duration: 1.3, ease: 'easeInOut' });
+      if (sub) animate(sub, { opacity: [0, 0.7] }, { delay: 0.5, duration: 0.8 });
+      await counter(1400).finished; await wait(150);
+      mark.style.opacity = 0; line.style.opacity = 0; if (count) count.style.opacity = 0;
+      curtain.style.background = 'transparent';
+      animate(l, { transform: ['translateX(0)', 'translateX(-101%)'] }, { duration: 1.1, ease: [0.76, 0, 0.18, 1] });
+      await animate(r, { transform: ['translateX(0)', 'translateX(101%)'] }, { duration: 1.1, ease: [0.76, 0, 0.18, 1] }).finished;
+    } else if (d === 'd2') {
+      animate(line, { scaleX: [0, 1] }, { duration: 1.2, ease: 'easeInOut' });
+      await animate(mark, { opacity: [0, 1], scale: [1.08, 1], filter: ['blur(14px)', 'blur(0px)'] }, { duration: 1.4, ease: EASE }).finished;
+      if (sub) await animate(sub, { opacity: [0, 0.8] }, { duration: 0.5 }).finished;
+      await wait(250);
+      await animate(curtain, { clipPath: ['circle(150% at 50% 50%)', 'circle(0% at 50% 50%)'] }, { duration: 1.2, ease: [0.76, 0, 0.18, 1] }).finished;
+    } else if (d === 'd3') {
+      const rows = makeStrips(6); strips.style.flexDirection = 'column';
+      rows.forEach((x) => { x.style.background = 'var(--v-fg)'; });
+      const list = (words.dataset.words || '').split('|').concat([mark.textContent]);
+      const t0 = counter(1500);
+      for (const w of list) { words.textContent = w; await wait(w === list[list.length - 1] ? 400 : 190); }
+      await wait(150);
+      curtain.style.background = 'transparent'; words.style.opacity = 0; if (count) count.style.opacity = 0;
+      await animate(rows, { transform: ['translateY(0)', 'translateY(-101%)'] }, { delay: stagger(0.07), duration: 0.8, ease: [0.76, 0, 0.18, 1] }).finished;
+      t0.stop && t0.stop();
+    } else if (d === 'd4') {
+      animate(blob, { scale: [0.6, 1.6, 1], borderRadius: ['46% 54% 58% 42% / 52% 44% 56% 48%', '60% 40% 44% 56% / 44% 58% 42% 56%', '50%'] }, { duration: 2.2, ease: 'easeInOut' });
+      await animate(mark, { opacity: [0, 1], y: [30, 0] }, { duration: 1.2, ease: EASE }).finished;
+      if (sub) animate(sub, { opacity: [0, 0.8] }, { duration: 0.6 });
+      await wait(700);
+      await animate(curtain, { clipPath: ['circle(150% at 50% 100%)', 'circle(0% at 50% 100%)'] }, { duration: 1.3, ease: [0.65, 0, 0.35, 1] }).finished;
+    } else {
+      const cols = makeStrips(4);
+      cols.forEach((x, i) => { x.style.transform = 'translateY(-101%)'; });
+      curtain.style.background = 'var(--v-bg)';
+      const big = counter(1300);
+      await animate(cols, { transform: ['translateY(-101%)', 'translateY(0)'] }, { delay: stagger(0.12), duration: 0.7, ease: [0.76, 0, 0.18, 1] }).finished;
+      animate(mark, { opacity: [0, 1], y: ['60%', '0%'] }, { duration: 0.7, ease: EASE });
+      await wait(700);
+      curtain.style.background = 'transparent'; mark.style.opacity = 0; if (count) count.style.opacity = 0;
+      await animate(cols, { transform: ['translateY(0)', 'translateY(101%)'] }, { delay: stagger(0.1), duration: 0.8, ease: [0.76, 0, 0.18, 1] }).finished;
+      big.stop && big.stop();
+    }
+    done();
+  };
+  run().catch(done);
 }
 
 /* ---------- Scroll progress ---------- */

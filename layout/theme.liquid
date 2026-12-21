@@ -7,7 +7,7 @@
   endif
 -%}
 <!doctype html>
-<html lang="{{ request.locale.iso_code }}" dir="{{ dir }}">
+<html lang="{{ request.locale.iso_code }}" dir="{{ dir }}" data-design="{{ settings.design }}">
   <head>
     <script>
       document.documentElement.classList.add('js');
@@ -26,6 +26,15 @@
     {%- endif -%}
 
     <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    {%- case settings.design -%}
+      {%- when 'd2' -%}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&family=Noto+Kufi+Arabic:wght@300;400;600&display=swap">
+      {%- when 'd3' -%}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Space+Mono:wght@400;700&family=Noto+Kufi+Arabic:wght@400;700&display=swap">
+      {%- when 'd4' -%}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=DM+Sans:wght@400;500;700&family=Noto+Kufi+Arabic:wght@300;400;600&display=swap">
+      {%- when 'd5' -%}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;700&family=Noto+Kufi+Arabic:wght@400;700&display=swap">
+      {%- else -%}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Inter:wght@400;500&family=Noto+Kufi+Arabic:wght@300;400;600&display=swap">
+    {%- endcase -%}
     {% render 'css-variables' %}
     {{ 'theme.css' | asset_url | stylesheet_tag: preload: true }}
 
@@ -47,12 +56,9 @@
     {{ content_for_header }}
   </head>
 
-  <body class="min-h-screen">
+  <body class="min-h-screen d-{{ settings.design }}">
     <div class="h-progress" data-scroll-progress aria-hidden="true"></div>
-    <div class="h-curtain" data-curtain aria-hidden="true">
-      <span class="h-curtain__mark" data-curtain-mark>{{ settings.logo_text | default: shop.name }}</span>
-      <span class="h-curtain__bar" data-curtain-bar></span>
-    </div>
+    {%- if settings.splash -%}{% render 'splash' %}{%- endif -%}
     <div class="h-cursor" data-cursor-label aria-hidden="true"><span>View</span></div>
     <a href="#MainContent" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-[100] btn-accent">
       {{- 'general.skip_to_content' | t -}}

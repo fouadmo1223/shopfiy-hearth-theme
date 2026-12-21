@@ -1,0 +1,36 @@
+{% doc %}
+  Image with fallbacks. Picks the first available: image, product, collection, stock.
+  @param {image} [image] - image_picker value
+  @param {product} [product]
+  @param {collection} [collection]
+  @param {number} [n] - stock index 1..12 used when nothing is set
+  @param {string} [cls]
+  @param {string} [sizes]
+  @param {number} [width]
+  @param {boolean} [eager]
+  @param {string} [alt]
+{% enddoc %}
+{%- liquid
+  assign img = image
+  if img == blank and product != blank
+    assign img = product.featured_image
+  endif
+  if img == blank and collection != blank
+    assign img = collection.image
+    if img == blank and collection.products.size > 0
+      assign img = collection.products.first.featured_image
+    endif
+  endif
+  assign w = width | default: 1600
+  assign load = 'lazy'
+  if eager
+    assign load = 'eager'
+  endif
+-%}
+{%- if img != blank -%}
+  {{ img | image_url: width: w | image_tag: widths: '400, 800, 1200, 1600, 2000', sizes: sizes | default: '100vw', class: cls, loading: load, alt: alt | default: img.alt }}
+{%- else -%}
+  <div class="d-ph {{ cls }}" role="img" aria-label="{{ alt }}" style="--n: {{ n | default: 1 }}">
+    {{- 'image' | placeholder_svg_tag: 'd-ph__svg' -}}
+  </div>
+{%- endif -%}

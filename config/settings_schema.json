@@ -8,6 +8,52 @@
     "theme_support_url": "https://support.shopify.com/"
   },
   {
+    "name": "Design",
+    "settings": [
+      {
+        "type": "select",
+        "id": "design",
+        "label": "Design direction",
+        "default": "d1",
+        "options": [
+          {
+            "value": "d1",
+            "label": "01 Architectural Minimalism"
+          },
+          {
+            "value": "d2",
+            "label": "02 Contemporary Luxury"
+          },
+          {
+            "value": "d3",
+            "label": "03 Experimental Editorial"
+          },
+          {
+            "value": "d4",
+            "label": "04 Organic Contemporary"
+          },
+          {
+            "value": "d5",
+            "label": "05 Bold Modern"
+          }
+        ],
+        "info": "Changes palette, fonts, header, footer, product cards and the opening animation. The home page sections come from templates/index.json (run npm run design -- d2 to load another design's home page)."
+      },
+      {
+        "type": "checkbox",
+        "id": "splash",
+        "label": "Show opening animation",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "use_custom_colors",
+        "label": "Use the custom colors below instead of the design palette",
+        "default": false
+      }
+    ]
+  },
+  {
     "name": "t:settings.colors.name",
     "settings": [
       {

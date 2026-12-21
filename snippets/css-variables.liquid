@@ -13,7 +13,23 @@
   {{ body_bold | font_face: font_display: 'swap' }}
   {{ body_medium | font_face: font_display: 'swap' }}
 
+  {%- liquid
+    case settings.design
+      when 'd2'
+        assign t = '#14100E|#EDE3D3|#C29A5B|#14100E|#1E1814|#2A211B|#3A2F27|#A39683|#D9704A|0|0|Cormorant Garamond|Jost'
+      when 'd3'
+        assign t = '#E8E4DA|#101010|#FF4A1C|#101010|#DAD5C8|#101010|#101010|#55524B|#FF4A1C|0|0|Syne|Space Mono'
+      when 'd4'
+        assign t = '#EEE8DC|#2B2A22|#5C6B3F|#F4EFE3|#E0D7C3|#D2C7AD|#C8BD9F|#6F6B58|#B5532D|30|999|Fraunces|DM Sans'
+      when 'd5'
+        assign t = '#F3F0E8|#0B0B14|#2437FF|#FFFFFF|#FFD23F|#E4E0D3|#0B0B14|#4B4B5E|#FF3D5A|18|999|Space Grotesk|Inter'
+      else
+        assign t = '#EFEBE4|#1D1C1A|#8A6F4D|#FBF8F2|#E4DED3|#D6CEBF|#CFC6B6|#7A746A|#B4501F|0|0|Jost|Inter'
+    endcase
+    assign tk = t | split: '|'
+  -%}
   :root {
+    {%- if settings.use_custom_colors -%}
     --v-bg: {{ settings.color_bg }};
     --v-fg: {{ settings.color_fg }};
     --v-accent: {{ settings.color_accent }};
@@ -23,14 +39,25 @@
     --v-line: {{ settings.color_line }};
     --v-muted: {{ settings.color_muted }};
     --v-sale: {{ settings.color_sale }};
-    --v-font-heading: {{ heading_font.family }}, {{ heading_font.fallback_families }};
+    {%- else -%}
+    --v-bg: {{ tk[0] }};
+    --v-fg: {{ tk[1] }};
+    --v-accent: {{ tk[2] }};
+    --v-on-accent: {{ tk[3] }};
+    --v-surface: {{ tk[4] }};
+    --v-surface-2: {{ tk[5] }};
+    --v-line: {{ tk[6] }};
+    --v-muted: {{ tk[7] }};
+    --v-sale: {{ tk[8] }};
+    {%- endif -%}
+    --v-font-heading: '{{ tk[11] }}', {{ heading_font.family }}, {{ heading_font.fallback_families }};
     --v-font-heading-weight: {{ heading_font.weight }};
-    --v-font-body: {{ body_font.family }}, {{ body_font.fallback_families }};
+    --v-font-body: '{{ tk[12] }}', {{ body_font.family }}, {{ body_font.fallback_families }};
     --v-font-body-weight: {{ body_font.weight }};
     --v-heading-case: {{ settings.heading_case }};
     --v-page-width: {{ settings.page_width }};
-    --v-radius: {{ settings.card_radius }}px;
-    --v-radius-btn: {{ settings.button_radius }}px;
+    --v-radius: {{ tk[9] }}px;
+    --v-radius-btn: {{ tk[10] }}px;
     --v-card-ratio: {{ settings.card_image_ratio }};
   }
 
