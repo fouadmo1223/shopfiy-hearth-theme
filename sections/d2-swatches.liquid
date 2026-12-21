@@ -1,0 +1,118 @@
+<section class="d2 " id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="container-x" data-d2-tabs>
+    <div class="grid items-center gap-14 lg:grid-cols-2">
+      <div class="d2-img d2-arch relative mx-auto w-full max-w-[520px]" style="aspect-ratio: 4 / 5">
+        {%- for block in section.blocks -%}<div class="d2-panel absolute inset-0 !block opacity-0 transition-opacity duration-1000 [&.on]:opacity-100" data-d2-panel>{%- assign nn = forloop.index | plus: 16 -%}{% render 'd-img', image: block.settings.image, cls: 'size-full object-cover', width: 1000, sizes: '520px', n: nn %}</div>{%- endfor -%}
+      </div>
+      <div class="text-center lg:text-start"><p class="d2-lab mb-5">{{ section.settings.eyebrow }}</p><h2 class="d2-h d2-hl">{{ section.settings.heading }}</h2>
+        <div class="mt-10 flex flex-wrap justify-center gap-5 lg:justify-start" role="tablist">{%- for block in section.blocks -%}<button type="button" role="tab" class="d2-swatch" data-d2-tab aria-selected="false" aria-label="{{ block.settings.name | escape }}" style="{% if block.settings.image %}background-image:url('{{ block.settings.image | image_url: width: 160 }}'){% else %}background:{{ block.settings.color }}{% endif %}" {{ block.shopify_attributes }}></button>{%- endfor -%}</div>
+        {%- for block in section.blocks -%}<div class="d2-panel mt-10" data-d2-panel><h3 class="d2-h text-3xl italic">{{ block.settings.name }}</h3><p class="mt-3 max-w-md leading-[1.9] text-muted lg:max-w-md">{{ block.settings.text }}</p></div>{%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "D2 Finish swatches",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Finishes"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Choose your material"
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "finish",
+      "name": "Finish",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Smoked oak"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Deep, warm and matte, with the grain left to show."
+        },
+        {
+          "type": "color",
+          "id": "color",
+          "label": "Colour",
+          "default": "#4a3626"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "D2 Finish swatches",
+      "blocks": [
+        {
+          "type": "finish"
+        },
+        {
+          "type": "finish",
+          "settings": {
+            "name": "Natural walnut",
+            "color": "#6b4a32"
+          }
+        },
+        {
+          "type": "finish",
+          "settings": {
+            "name": "Ivory linen",
+            "color": "#d8cdb8"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

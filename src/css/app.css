@@ -6,6 +6,7 @@
 @import "swiper/css";
 @import "./hearth.css";
 @import "./d1.css";
+@import "./d2.css";
 
 @source "../../layout/**/*.liquid";
 @source "../../sections/**/*.liquid";

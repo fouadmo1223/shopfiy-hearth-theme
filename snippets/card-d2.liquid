@@ -1,0 +1,23 @@
+{% doc %} Design 02 card: arch-topped image, centred serif caption, gold underline on hover. {% enddoc %}
+{%- assign sizes = sizes | default: '(min-width: 1200px) 25vw, (min-width: 750px) 40vw, 80vw' -%}
+<article class="d2-card group relative text-center" data-cursor="{{ 'general.view' | t }}">
+  {%- if product != blank -%}
+    <a href="{{ product.url }}" class="block" aria-label="{{ product.title | escape }}">
+      <div class="d2-img d2-arch relative" style="aspect-ratio: 3 / 4">
+        {%- if product.featured_media -%}
+          {{ product.featured_media | image_url: width: 1000 | image_tag: loading: 'lazy', sizes: sizes, widths: '400, 600, 800, 1000', class: 'absolute inset-0 size-full object-cover transition-transform duration-[2000ms] ease-out group-hover:scale-[1.06]', alt: product.featured_media.alt }}
+          {%- if product.media[1] -%}{{ product.media[1] | image_url: width: 1000 | image_tag: loading: 'lazy', sizes: sizes, widths: '400, 600, 800, 1000', class: 'absolute inset-0 size-full object-cover opacity-0 transition-opacity duration-[900ms] group-hover:opacity-100', alt: '' }}{%- endif -%}
+        {%- else -%}{{ 'product-1' | placeholder_svg_tag: 'absolute inset-0 size-full fill-muted/30' }}{%- endif -%}
+        {%- if product.available == false -%}<span class="d2-lab absolute inset-x-0 bottom-5 !text-fg">{{ 'products.sold_out' | t }}</span>{%- endif -%}
+      </div>
+      <h3 class="d2-h mt-6 text-[clamp(20px,1.8vw,26px)]">{{ product.title }}</h3>
+      <div class="mt-2 text-[14px] tracking-[0.12em] text-muted">{% render 'price', product: product %}</div>
+    </a>
+    {%- if settings.card_quick_add and product.available and product.has_only_default_variant -%}
+      <button type="button" class="d2-link mt-5 text-[10px]" data-add-to-cart="{{ product.selected_or_first_available_variant.id }}">{{ 'products.quick_add' | t }}</button>
+    {%- endif -%}
+  {%- else -%}
+    <div class="d2-img d2-arch" style="aspect-ratio: 3 / 4">{{ 'product-1' | placeholder_svg_tag: 'size-full fill-muted/30' }}</div>
+    <h3 class="d2-h mt-6 text-xl">{{ 'products.placeholder_title' | t }}</h3>
+  {%- endif -%}
+</article>

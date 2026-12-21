@@ -1,0 +1,75 @@
+<section class="d2 " id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="container-x">
+    <div class="grid items-start gap-14 lg:grid-cols-12">
+      <div class="lg:sticky lg:top-32 lg:col-span-4"><p class="d2-lab mb-5">{{ section.settings.eyebrow }}</p><h2 class="d2-h d2-hl" data-d2-mask><span class="d2-mask"><span class="d2-m">{{ section.settings.heading }}</span></span></h2><p class="mt-6 max-w-sm leading-[1.9] text-muted">{{ section.settings.text }}</p>{%- if section.settings.collection != blank -%}<a href="{{ section.settings.collection.url }}" class="d2-link mt-10">{{ 'general.view_all' | t }} {% render 'icon', name: 'arrow-right', class: 'size-4' %}</a>{%- endif -%}</div>
+      <div class="grid grid-cols-2 gap-x-6 gap-y-16 lg:col-span-8">
+        {%- for product in section.settings.collection.products limit: 6 -%}<div class="{% cycle '', 'mt-16' %}">{% render 'product-card', product: product, index: forloop.index %}</div>{%- else -%}{%- for i in (1..4) -%}<div class="{% cycle '', 'mt-16' %}">{% render 'product-card' %}</div>{%- endfor -%}{%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "D2 New arrivals",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Just arrived"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "New this season"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Fresh from the workshop. Each piece is limited and numbered."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "D2 New arrivals"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,68 @@
+<section class="d2 !py-0" id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="relative h-[130svh]">
+    <div class="sticky top-0 flex h-[100svh] items-center justify-center overflow-hidden">
+      <div class="absolute inset-0 origin-center" data-d2-zoom="1.5">{% render 'd-img', image: section.settings.image, cls: 'size-full object-cover', width: 2400, sizes: '100vw', n: 15 %}</div>
+      <div class="absolute inset-0 bg-black/45"></div>
+      <div class="relative px-6 text-center"><p class="d2-lab mb-6">{{ section.settings.eyebrow }}</p><h2 class="d2-h d2-hxl max-w-[12ch]" data-d2-mask>{%- assign lines = section.settings.heading | newline_to_br | split: '<br />' -%}{%- for l in lines -%}<span class="d2-mask"><span class="d2-m">{{ l | strip }}</span></span>{%- endfor -%}</h2></div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "D2 Zoom reveal",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "The fireside"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Warmth,\nby design"
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "D2 Zoom reveal"
+    }
+  ]
+}
+{% endschema %}

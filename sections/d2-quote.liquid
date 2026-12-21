@@ -1,0 +1,93 @@
+<section class="d2 " id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="container-x text-center" data-d2-quotes>
+    <div class="d2-orn mb-12"><i></i></div>
+    <div class="d2-quote mx-auto grid max-w-[1000px]">
+      {%- for block in section.blocks -%}
+        <figure {{ block.shopify_attributes }}><blockquote class="d2-h text-[clamp(28px,4vw,62px)] italic">“{{ block.settings.quote }}”</blockquote><figcaption class="mt-10"><span class="d2-lab">{{ block.settings.name }}</span><span class="mt-2 block text-[13px] text-muted">{{ block.settings.place }}</span></figcaption></figure>
+      {%- endfor -%}
+    </div>
+    <div class="mt-14 flex items-center justify-center gap-6"><button type="button" class="d2-arrow" data-d2-prev aria-label="{{ 'general.slider.previous' | t }}">{% render 'icon', name: 'arrow-left', class: 'size-4' %}</button><span class="d2-lab !text-muted tabular-nums" data-d2-qnum>01</span><button type="button" class="d2-arrow" data-d2-next aria-label="{{ 'general.slider.next' | t }}">{% render 'icon', name: 'arrow-right', class: 'size-4' %}</button></div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "D2 Grand quote",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "quote",
+      "name": "Quote",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Quote",
+          "default": "Quietly extraordinary. Our living room finally feels finished."
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Nour A."
+        },
+        {
+          "type": "text",
+          "id": "place",
+          "label": "Place",
+          "default": "Sheikh Zayed"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "D2 Grand quote",
+      "blocks": [
+        {
+          "type": "quote"
+        },
+        {
+          "type": "quote",
+          "settings": {
+            "quote": "The oak table has a presence that photographs cannot capture.",
+            "name": "Karim S.",
+            "place": "Zamalek"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

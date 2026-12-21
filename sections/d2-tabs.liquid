@@ -1,0 +1,102 @@
+<section class="d2 " id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="container-x" data-d2-tabs>
+    <div class="grid items-center gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-5"><p class="d2-lab mb-6">{{ section.settings.eyebrow }}</p>
+        <div role="tablist" class="flex flex-col border-s border-line">
+          {%- for block in section.blocks -%}<button type="button" role="tab" class="d2-tab" data-d2-tab aria-selected="false" {{ block.shopify_attributes }}>{{ block.settings.collection.title }}</button>{%- endfor -%}
+        </div></div>
+      <div class="lg:col-span-7">
+        {%- for block in section.blocks -%}
+          {%- assign c = block.settings.collection -%}
+          <div role="tabpanel" class="d2-panel" data-d2-panel>
+            <div class="grid gap-6 sm:grid-cols-[1.2fr_1fr]">
+              <div class="d2-img d2-arch" style="aspect-ratio: 3 / 4">{%- assign nn = forloop.index | plus: 6 -%}{% render 'd-img', image: block.settings.image, collection: c, cls: 'size-full object-cover', width: 1000, sizes: '(min-width:1024px) 30vw, 90vw', n: nn %}</div>
+              <div class="flex flex-col justify-end gap-5">
+                {%- for p in c.products limit: 3 -%}<a href="{{ p.url }}" class="group flex items-center gap-4 border-b border-line pb-4"><span class="d2-img size-16 shrink-0 rounded-full">{% render 'd-img', product: p, cls: 'size-full', width: 200, sizes: '64px', n: forloop.index %}</span><span class="d2-h text-lg leading-tight transition group-hover:text-accent">{{ p.title }}</span></a>{%- endfor -%}
+                <a href="{{ c.url }}" class="d2-link self-start">{{ 'general.view_all' | t }} {% render 'icon', name: 'arrow-right', class: 'size-4' %}</a>
+              </div>
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "D2 Collection tabs",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Explore"
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Tab",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "D2 Collection tabs",
+      "blocks": [
+        {
+          "type": "tab"
+        },
+        {
+          "type": "tab"
+        },
+        {
+          "type": "tab"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

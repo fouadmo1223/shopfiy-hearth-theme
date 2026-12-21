@@ -121,6 +121,136 @@ function d1(scope) {
   });
 }
 
+/*
+ * Generic effects shared by designs 02 to 05. Attribute prefix is the design id, e.g. data-d2-rise.
+ *   rise="delay"   Fade up with a soft blur.
+ *   iris           Element opens as a circle from the centre (image scales back).
+ *   wipe           Image opens left to right (same as design 01).
+ *   mask           Lines .X-m rise out of a mask.
+ *   rule           Hairline draws itself.
+ *   par="0.1"      Parallax inside the parent.
+ *   zoom="1.35"    Image scales down to 1 while its section scrolls through.
+ *   glow           Pointer spotlight: sets --mx and --my on the element.
+ *   doors          Two halves (.a, .b) slide apart while the tall box scrolls.
+ *   tabs           [data-X-tab] buttons switch [data-X-panel] panels.
+ *   slider         Track [data-X-track] with [data-X-prev] and [data-X-next].
+ *   quotes         Quote slider: children of .X-quote, [data-X-prev], [data-X-next], [data-X-qnum].
+ *   drag           Drag rail like design 01.
+ *   tilt3d         Card leans toward the pointer.
+ *   cursor-stripes Hover reveals stripes (CSS only, no JS).
+ */
+function gen(scope, p) {
+  const off = motionOff();
+  const key = (n) => p + n[0].toUpperCase() + n.slice(1);
+  const sel = (n) => `[data-${p}-${n}]`;
+  all(scope, sel('rise')).forEach((el) => {
+    if (off) return;
+    el.style.opacity = 0;
+    const d = parseFloat(el.dataset[key('rise')]) || 0;
+    keep(scope, inView(el, () => animate(el, { opacity: [0, 1], transform: ['translateY(34px)', 'translateY(0)'], filter: ['blur(10px)', 'blur(0px)'] }, { duration: 1.4, delay: d, ease: EASE }), { amount: 0.15 }));
+  });
+  all(scope, sel('iris')).forEach((el) => {
+    if (off) return;
+    const img = el.querySelector('img, video, .d-ph');
+    el.style.clipPath = 'circle(0% at 50% 50%)';
+    keep(scope, inView(el.parentElement || el, () => {
+      animate(el, { clipPath: ['circle(0% at 50% 50%)', 'circle(75% at 50% 50%)'] }, { duration: 2, ease: [0.65, 0, 0.35, 1] });
+      if (img) animate(img, { scale: [1.3, 1] }, { duration: 2.6, ease: EASE });
+    }, { amount: 0.1 }));
+  });
+  all(scope, sel('wipe')).forEach((el) => {
+    if (off) return;
+    const img = el.querySelector('img, video, .d-ph');
+    el.style.clipPath = rtl() ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)';
+    keep(scope, inView(el.parentElement || el, () => {
+      animate(el, { clipPath: [el.style.clipPath, 'inset(0 0% 0 0%)'] }, { duration: 1.4, ease: [0.76, 0, 0.18, 1] });
+      if (img) animate(img, { scale: [1.2, 1] }, { duration: 1.8, ease: EASE });
+    }, { amount: 0.15 }));
+  });
+  all(scope, sel('mask')).forEach((el) => {
+    if (off) return;
+    const lines = [...el.querySelectorAll(`.${p}-m`)];
+    lines.forEach((l) => (l.style.transform = 'translateY(110%)'));
+    keep(scope, inView(el, () => animate(lines, { transform: ['translateY(110%)', 'translateY(0%)'] }, { duration: 1.1, delay: stagger(0.09), ease: EASE }), { amount: 0.3 }));
+  });
+  all(scope, sel('rule')).forEach((el) => {
+    if (off) return;
+    el.style.transform = 'scaleX(0)';
+    keep(scope, inView(el, () => animate(el, { transform: ['scaleX(0)', 'scaleX(1)'] }, { duration: 1.4, ease: [0.65, 0, 0.35, 1] }), { amount: 1 }));
+  });
+  all(scope, sel('par')).forEach((el) => {
+    if (off) return;
+    const k = parseFloat(el.dataset[key('par')]) || 0.12;
+    const h = () => el.getBoundingClientRect().height * k;
+    keep(scope, scroll(animate(el, { transform: [`translateY(${-h()}px)`, `translateY(${h()}px)`] }, { ease: 'linear' }), { target: el.parentElement || el, offset: ['start end', 'end start'] }));
+  });
+  all(scope, sel('zoom')).forEach((el) => {
+    if (off) return;
+    const from = parseFloat(el.dataset[key('zoom')]) || 1.3;
+    keep(scope, scroll(animate(el, { transform: [`scale(${from})`, 'scale(1)'] }, { ease: 'linear' }), { target: el.parentElement || el, offset: ['start end', 'center center'] }));
+  });
+  all(scope, sel('glow')).forEach((el) => {
+    if (!fine() || off) return;
+    el.addEventListener('pointermove', (e) => { const r = el.getBoundingClientRect(); el.style.setProperty('--mx', `${e.clientX - r.left}px`); el.style.setProperty('--my', `${e.clientY - r.top}px`); });
+  });
+  all(scope, sel('doors')).forEach((box) => {
+    if (off) return;
+    const a = box.querySelector('.a'), b = box.querySelector('.b'), core = box.querySelector('.core');
+    const dir = rtl() ? -1 : 1;
+    keep(scope, scroll((v) => {
+      const t = Math.min(1, v / 0.7);
+      if (a) a.style.transform = `translateX(${-dir * t * 100}%)`;
+      if (b) b.style.transform = `translateX(${dir * t * 100}%)`;
+      if (core) { core.style.opacity = Math.max(0, (v - 0.25) / 0.45); core.style.transform = `scale(${0.9 + 0.1 * Math.min(1, v / 0.7)})`; }
+    }, { target: box, offset: ['start start', 'end end'] }));
+  });
+  all(scope, sel('tabs')).forEach((box) => {
+    const tabs = [...box.querySelectorAll(sel('tab'))];
+    const panels = [...box.querySelectorAll(sel('panel'))];
+    const show = (i) => { tabs.forEach((t, j) => { t.setAttribute('aria-selected', j === i); t.tabIndex = j === i ? 0 : -1; }); panels.forEach((pn, j) => pn.classList.toggle('on', j === i)); };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => show(i));
+      t.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { show((i + 1) % tabs.length); tabs[(i + 1) % tabs.length].focus(); } if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { show((i - 1 + tabs.length) % tabs.length); tabs[(i - 1 + tabs.length) % tabs.length].focus(); } });
+    });
+    show(0);
+  });
+  all(scope, sel('slider')).forEach((box) => {
+    const track = box.querySelector(sel('track'));
+    if (!track) return;
+    const step = () => (track.firstElementChild ? track.firstElementChild.getBoundingClientRect().width + 24 : 300) * (rtl() ? -1 : 1);
+    box.querySelector(sel('prev'))?.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+    box.querySelector(sel('next'))?.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+  });
+  all(scope, sel('quotes')).forEach((box) => {
+    const items = [...box.querySelectorAll(`.${p}-quote > *`)];
+    const num = box.querySelector(sel('qnum'));
+    let i = 0, timer;
+    const show = (n) => { i = (n + items.length) % items.length; items.forEach((q, j) => q.classList.toggle('on', j === i)); if (num) num.textContent = String(i + 1).padStart(2, '0'); };
+    const auto = () => { clearInterval(timer); if (!off && items.length > 1) timer = setInterval(() => show(i + 1), 7000); };
+    box.querySelector(sel('prev'))?.addEventListener('click', () => { show(i - 1); auto(); });
+    box.querySelector(sel('next'))?.addEventListener('click', () => { show(i + 1); auto(); });
+    show(0); auto();
+    keep(scope, () => clearInterval(timer));
+  });
+  all(scope, sel('drag')).forEach((rail) => {
+    const prog = rail.parentElement.querySelector(`${sel('prog')} > i`);
+    const upd = () => { if (prog) { const m = rail.scrollWidth - rail.clientWidth; prog.style.transform = `scaleX(${m > 0 ? Math.min(1, Math.abs(rail.scrollLeft) / m) : 1})`; } };
+    rail.addEventListener('scroll', upd, { passive: true }); upd();
+    if (!fine()) return;
+    let down = false, sx = 0, sl = 0, moved = 0;
+    rail.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; down = true; moved = 0; sx = e.clientX; sl = rail.scrollLeft; rail.classList.add('is-drag'); });
+    window.addEventListener('pointermove', (e) => { if (!down) return; const dx = e.clientX - sx; moved = Math.max(moved, Math.abs(dx)); rail.scrollLeft = sl - dx; });
+    window.addEventListener('pointerup', () => { down = false; rail.classList.remove('is-drag'); });
+    rail.addEventListener('click', (e) => { if (moved > 6) e.preventDefault(); }, true);
+  });
+  all(scope, sel('tilt3d')).forEach((el) => {
+    if (!fine() || off) return;
+    el.addEventListener('pointermove', (e) => { const r = el.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - 0.5; const y = (e.clientY - r.top) / r.height - 0.5; el.style.transform = `perspective(900px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg)`; });
+    el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+  });
+}
+
 export function initDesignFx(scope = document) {
   d1(scope);
+  ['d2', 'd3', 'd4', 'd5'].forEach((p) => gen(scope, p));
 }

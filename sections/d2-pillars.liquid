@@ -1,0 +1,136 @@
+<section class="d2 " id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="container-x">
+    <div class="grid gap-px border-y border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+      {%- for block in section.blocks -%}
+        <div class="group bg-bg px-8 py-14 text-center transition-colors duration-700 hover:bg-surface" data-d2-rise="{{ forloop.index0 | times: 0.1 }}" {{ block.shopify_attributes }}>
+          <span class="mx-auto mb-6 grid size-14 place-items-center rounded-full border border-accent/50 text-accent transition-transform duration-700 group-hover:scale-110">{% render 'icon', name: block.settings.icon, class: 'size-6' %}</span>
+          <h3 class="d2-h text-[26px]">{{ block.settings.title }}</h3><p class="mx-auto mt-3 max-w-[26ch] text-[14px] leading-[1.8] text-muted">{{ block.settings.text }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "D2 Service pillars",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "pillar",
+      "name": "Pillar",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "truck",
+              "label": "Delivery"
+            },
+            {
+              "value": "shield",
+              "label": "Guarantee"
+            },
+            {
+              "value": "return",
+              "label": "Returns"
+            },
+            {
+              "value": "leaf",
+              "label": "Materials"
+            },
+            {
+              "value": "chat",
+              "label": "Concierge"
+            },
+            {
+              "value": "box",
+              "label": "Packaging"
+            }
+          ],
+          "default": "truck"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "White-glove delivery"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Placed in your room and unpacked by our team."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "D2 Service pillars",
+      "blocks": [
+        {
+          "type": "pillar"
+        },
+        {
+          "type": "pillar",
+          "settings": {
+            "icon": "shield",
+            "title": "Ten-year guarantee",
+            "text": "Frames and joinery covered for a decade."
+          }
+        },
+        {
+          "type": "pillar",
+          "settings": {
+            "icon": "leaf",
+            "title": "Honest materials",
+            "text": "Solid wood, natural fibres and low-impact oils."
+          }
+        },
+        {
+          "type": "pillar",
+          "settings": {
+            "icon": "chat",
+            "title": "Private concierge",
+            "text": "Advice from a designer, by appointment or chat."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

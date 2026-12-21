@@ -1,0 +1,81 @@
+<section class="d2 " id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="container-x">
+    <header class="mb-14 text-center"><p class="d2-lab mb-5" data-d2-rise>{{ section.settings.eyebrow }}</p><h2 class="d2-h d2-hl" data-d2-rise="0.1">{{ section.settings.heading }}</h2></header>
+    <div class="grid grid-cols-2 gap-x-5 gap-y-14 lg:grid-cols-4">
+      {%- for product in section.settings.collection.products limit: section.settings.limit -%}
+        <div data-d2-rise="{{ forloop.index0 | modulo: 4 | times: 0.1 }}" class="{% cycle '', 'lg:mt-12', '', 'lg:mt-12' %}">{% render 'product-card', product: product, index: forloop.index %}</div>
+      {%- else -%}
+        {%- for i in (1..4) -%}<div>{% render 'product-card' %}</div>{%- endfor -%}
+      {%- endfor -%}
+    </div>
+    {%- if section.settings.collection != blank -%}<p class="mt-16 text-center"><a href="{{ section.settings.collection.url }}" class="d2-btn">{{ 'general.view_all' | t }}</a></p>{%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "D2 Best sellers",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Most loved"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The signature pieces"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "Products",
+      "min": 4,
+      "max": 12,
+      "step": 2,
+      "default": 4
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "D2 Best sellers"
+    }
+  ]
+}
+{% endschema %}

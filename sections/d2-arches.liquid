@@ -5,7 +5,7 @@
       {%- for block in section.blocks -%}
         {%- assign c = block.settings.collection -%}
         <a href="{{ c.url | default: block.settings.link }}" class="group block {% if forloop.index == 2 %}md:-translate-y-12{% endif %}" data-d2-rise="{{ forloop.index0 | times: 0.15 }}" {{ block.shopify_attributes }}>
-          <div class="d2-img d2-arch d2-frame" style="aspect-ratio: 3 / 4.4">{% render 'd-img', image: block.settings.image, collection: c, cls: 'size-full object-cover transition-transform duration-[2200ms] group-hover:scale-105', width: 1000, sizes: '(min-width:768px) 30vw, 90vw', n: forloop.index | plus: 2 %}</div>
+          <div class="d2-img d2-arch d2-frame" style="aspect-ratio: 3 / 4.4">{%- assign nn = forloop.index | plus: 2 -%}{% render 'd-img', image: block.settings.image, collection: c, cls: 'size-full object-cover transition-transform duration-[2200ms] group-hover:scale-105', width: 1000, sizes: '(min-width:768px) 30vw, 90vw', n: nn %}</div>
           <h3 class="d2-h mt-7 text-center text-[clamp(26px,2.6vw,38px)]">{{ block.settings.title | default: c.title }}</h3>
           <p class="mt-2 text-center text-[13px] tracking-[0.2em] text-muted uppercase">{{ c.products_count }} {{ 'general.pieces' | t }}</p>
         </a>

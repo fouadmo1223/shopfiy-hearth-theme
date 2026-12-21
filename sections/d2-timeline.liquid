@@ -1,0 +1,121 @@
+<section class="d2 " id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="container-x">
+    <header class="mb-20 text-center"><p class="d2-lab mb-5" data-d2-rise>{{ section.settings.eyebrow }}</p><h2 class="d2-h d2-hl" data-d2-rise="0.1">{{ section.settings.heading }}</h2></header>
+    <div class="d2-time relative space-y-24">
+      {%- for block in section.blocks -%}
+        <div class="relative grid items-center gap-8 ps-10 md:grid-cols-2 md:gap-24 md:ps-0" {{ block.shopify_attributes }}>
+          <span class="absolute start-[7px] top-6 size-[11px] rotate-45 border border-accent bg-bg md:start-1/2 md:-ms-[5px]"></span>
+          <div class="{% cycle '', 'md:order-2' %}" data-d2-rise><div class="d2-img d2-frame" style="aspect-ratio: 5 / 4">{%- assign nn = forloop.index | plus: 10 -%}{% render 'd-img', image: block.settings.image, cls: 'size-full object-cover', width: 1000, sizes: '(min-width:768px) 40vw, 90vw', n: nn %}</div></div>
+          <div class="{% cycle 'md:text-start', 'md:order-1 md:text-end' %}" data-d2-rise="0.15"><p class="d2-h text-[clamp(60px,7vw,110px)] italic leading-none text-accent/80">{{ block.settings.year }}</p><h3 class="d2-h mt-3 text-[clamp(26px,2.6vw,40px)]">{{ block.settings.title }}</h3><p class="mt-4 max-w-md leading-[1.9] text-muted md:inline-block">{{ block.settings.text }}</p></div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "D2 Heritage timeline",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Heritage"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "A house built slowly"
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "moment",
+      "name": "Moment",
+      "settings": [
+        {
+          "type": "text",
+          "id": "year",
+          "label": "Year",
+          "default": "2009"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "The first workshop"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Two carpenters, one bench and a promise to make fewer, better things."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "D2 Heritage timeline",
+      "blocks": [
+        {
+          "type": "moment"
+        },
+        {
+          "type": "moment",
+          "settings": {
+            "year": "2016",
+            "title": "A showroom in Cairo",
+            "text": "Our first space where you can sit, touch and take samples home."
+          }
+        },
+        {
+          "type": "moment",
+          "settings": {
+            "year": "Today",
+            "title": "Made to order",
+            "text": "Each piece is built for one home, finished by hand and delivered with care."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
