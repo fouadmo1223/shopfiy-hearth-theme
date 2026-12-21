@@ -172,10 +172,10 @@
 {%- comment -%} Side menu: dark index on one side, concierge panel on the other {%- endcomment -%}
 <div id="MenuDrawer" class="v-menu fixed inset-0 z-[80]" data-drawer role="dialog" aria-modal="true" aria-label="{{ 'general.menu' | t }}">
   <div class="v-menu__backdrop absolute inset-0 bg-fg/70 backdrop-blur-sm" data-drawer-close></div>
-  <div class="v-menu__panel absolute inset-y-0 start-0 flex w-full flex-col overflow-hidden bg-fg text-bg lg:flex-row" data-drawer-panel>
+  <div class="v-menu__panel absolute inset-y-0 start-0 flex w-full flex-col overflow-y-auto overscroll-contain bg-fg text-bg lg:flex-row lg:overflow-hidden" data-drawer-panel>
 
-    <div class="flex min-h-0 flex-1 flex-col">
-      <div class="flex items-center justify-between px-6 pt-5 lg:px-14 lg:pt-8">
+    <div class="flex flex-none flex-col lg:min-h-0 lg:flex-1">
+      <div class="sticky top-0 z-10 flex items-center justify-between bg-fg px-6 pb-3 pt-5 lg:static lg:px-14 lg:pt-8">
         <a href="{{ routes.root_url }}" class="text-[26px] leading-none text-bg">{%- if settings.design == 'd1' -%}{% render 'logo-img', tone: 'light', cls: 'max-h-10' %}{%- else -%}{% render 'logo' %}{%- endif -%}</a>
         <button type="button" class="group/x flex h-11 items-center gap-3 rounded-full border border-bg/25 ps-5 pe-1.5 text-[12px] font-medium tracking-[0.16em] uppercase transition hover:bg-bg hover:text-fg" data-drawer-close aria-label="{{ 'general.close' | t }}">
           <span>{{ 'general.close' | t }}</span>
@@ -183,7 +183,7 @@
         </button>
       </div>
 
-      <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pt-8 pb-10 lg:px-14 lg:pt-10" data-lenis-prevent>
+      <div class="px-6 pt-4 pb-8 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:overscroll-contain lg:px-14 lg:pt-10 lg:pb-10" data-lenis-prevent>
         <nav aria-label="{{ 'general.main_menu' | t }}">
           <ul class="flex flex-col" role="list">
             {%- for link in menu.links -%}
@@ -206,7 +206,7 @@
       </div>
     </div>
 
-    <aside class="flex shrink-0 flex-col gap-6 overflow-y-auto bg-bg px-6 py-8 text-fg lg:w-[min(36vw,520px)] lg:px-12 lg:py-10" data-lenis-prevent>
+    <aside class="flex shrink-0 flex-col gap-6 bg-bg lg:overflow-y-auto px-6 py-8 text-fg lg:w-[min(36vw,520px)] lg:px-12 lg:py-10" data-lenis-prevent>
       <form action="{{ routes.search_url }}" method="get" role="search" class="v-menu__item flex h-14 items-center gap-3 border-b border-fg/30 transition focus-within:border-fg" data-menu-item>
         {% render 'icon', name: 'search', class: 'size-5 text-muted' %}
         <label for="MenuSearch" class="sr-only">{{ 'general.search' | t }}</label>
