@@ -4,7 +4,13 @@
       "type": "d5-hero",
       "settings": {
         "image": "shopify://shop_images/photo-1705326701287-346fc37a2c86.jpg",
-        "collection": "living-room"
+        "collection": "living-room",
+        "chip": "New season, new noise",
+        "heading": "Furniture\nwith a\nloud voice.",
+        "text": "Bold shapes, honest materials and colours that make a room talk back.",
+        "button_label": "Shop the drop",
+        "link_label": "All rooms",
+        "sticker": "Free\ndelivery\nover 5k"
       },
       "blocks": {
         "b0": {
@@ -27,11 +33,16 @@
     },
     "d502": {
       "type": "d5-ticker",
-      "settings": {}
+      "settings": {
+        "words": "Made to be noticed\nSolid wood\nFree assembly\nTen-year guarantee"
+      }
     },
     "d503": {
       "type": "d5-bento",
-      "settings": {},
+      "settings": {
+        "heading": "Pick a room.",
+        "tag": "06 collections"
+      },
       "blocks": {
         "b0": {
           "type": "tile",
@@ -91,7 +102,11 @@
       "blocks": {
         "b0": {
           "type": "stat",
-          "settings": {}
+          "settings": {
+            "value": "12000",
+            "suffix": "+",
+            "label": "Homes furnished"
+          }
         },
         "b1": {
           "type": "stat",
@@ -127,12 +142,16 @@
     },
     "d505": {
       "type": "d5-stack",
-      "settings": {},
+      "settings": {
+        "heading": "Four rules we never break."
+      },
       "blocks": {
         "b0": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/photo-1736506159776-22ca388780fa.jpg"
+            "image": "shopify://shop_images/photo-1736506159776-22ca388780fa.jpg",
+            "title": "Solid, never veneer",
+            "text": "Every surface is the real thing, so it ages beautifully."
           }
         },
         "b1": {
@@ -171,12 +190,17 @@
       "type": "d5-pop",
       "settings": {
         "product": "arch-dining-table",
-        "image": "shopify://shop_images/photo-1765021098997-9dad0afba661.jpg"
+        "image": "shopify://shop_images/photo-1765021098997-9dad0afba661.jpg",
+        "tag": "Product of the week",
+        "button_label": "See it in the flesh",
+        "sticker": "Only\nthis week"
       },
       "blocks": {
         "b0": {
           "type": "feat",
-          "settings": {}
+          "settings": {
+            "text": "Solid oak"
+          }
         },
         "b1": {
           "type": "feat",
@@ -201,19 +225,28 @@
       "type": "d5-rail",
       "settings": {
         "collection": "all",
-        "limit": 8
+        "limit": 8,
+        "heading": "Grab and drag."
       }
     },
     "d508": {
       "type": "d5-split",
       "settings": {
         "image_a": "shopify://shop_images/photo-1550581190-9c1c48d21d6c.jpg",
-        "image_b": "shopify://shop_images/photo-1785528266148-c5fe8a2470a4.jpg"
+        "image_b": "shopify://shop_images/photo-1785528266148-c5fe8a2470a4.jpg",
+        "heading_a": "Sit\ndown.",
+        "text_a": "Sofas and armchairs built deep, firm and made to be flopped on.",
+        "label_a": "Seating",
+        "heading_b": "Eat\nup.",
+        "text_b": "Tables and chairs that survive Friday lunch and Sunday homework.",
+        "label_b": "Dining"
       }
     },
     "d509": {
       "type": "d5-list",
-      "settings": {},
+      "settings": {
+        "heading": "Browse by room"
+      },
       "blocks": {
         "b0": {
           "type": "item",
@@ -262,12 +295,19 @@
     "d510": {
       "type": "d5-promo",
       "settings": {
-        "collection": "living-room"
+        "collection": "living-room",
+        "big": "SALE",
+        "heading": "Up to 30% off\nthe whole living room.",
+        "text": "Until the weekend is over. No codes, no catches.",
+        "button_label": "Grab it",
+        "sticker": "-30%"
       }
     },
     "d511": {
       "type": "d5-tabs",
-      "settings": {},
+      "settings": {
+        "heading": "Shop it by type."
+      },
       "blocks": {
         "b0": {
           "type": "tab",
@@ -298,7 +338,8 @@
       "type": "d5-best",
       "settings": {
         "collection": "best-sellers",
-        "limit": 8
+        "limit": 8,
+        "heading": "Crowd favourites"
       }
     },
     "d513": {
@@ -307,7 +348,10 @@
       "blocks": {
         "b0": {
           "type": "perk",
-          "settings": {}
+          "settings": {
+            "title": "Free delivery",
+            "text": "On every order over 5,000 EGP, straight to your door."
+          }
         },
         "b1": {
           "type": "perk",
@@ -343,12 +387,16 @@
     },
     "d514": {
       "type": "d5-steps",
-      "settings": {},
+      "settings": {
+        "heading": "Easy as 1, 2, 3."
+      },
       "blocks": {
         "b0": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/photo-1736506159776-22ca388780fa.jpg"
+            "image": "shopify://shop_images/photo-1736506159776-22ca388780fa.jpg",
+            "title": "Pick",
+            "text": "Choose your piece, size and finish."
           }
         },
         "b1": {
@@ -376,11 +424,19 @@
     },
     "d515": {
       "type": "d5-compare",
-      "settings": {},
+      "settings": {
+        "heading": "Us vs the flat-pack.",
+        "text": "Same price tag, a completely different life expectancy.",
+        "us": "Hearth",
+        "them": "Typical store"
+      },
       "blocks": {
         "b0": {
           "type": "row",
-          "settings": {}
+          "settings": {
+            "row": "Frame",
+            "other": "Particle board"
+          }
         },
         "b1": {
           "type": "row",
@@ -426,7 +482,10 @@
         "b0": {
           "type": "quote",
           "settings": {
-            "avatar": "shopify://shop_images/photo-1612196808214-b8e1d6145a8c.jpg"
+            "avatar": "shopify://shop_images/photo-1612196808214-b8e1d6145a8c.jpg",
+            "quote": "It arrived on time, it was heavier than expected, and it looks better than the photos.",
+            "name": "Sara A.",
+            "place": "Cairo"
           }
         },
         "b1": {
@@ -456,11 +515,18 @@
     },
     "d517": {
       "type": "d5-faq",
-      "settings": {},
+      "settings": {
+        "eyebrow": "Questions",
+        "heading": "Ask away.",
+        "text": "Cannot find it? Message us and a real person replies the same day."
+      },
       "blocks": {
         "b0": {
           "type": "qa",
-          "settings": {}
+          "settings": {
+            "question": "How long does delivery take?",
+            "answer": "Most pieces arrive within 5 to 10 working days across Egypt."
+          }
         },
         "b1": {
           "type": "qa",
@@ -493,7 +559,10 @@
     },
     "d518": {
       "type": "d5-gallery",
-      "settings": {},
+      "settings": {
+        "heading": "Real rooms.",
+        "tag": "From our customers"
+      },
       "blocks": {
         "b0": {
           "type": "image",
@@ -616,29 +685,43 @@
     "d520": {
       "type": "d5-arrivals",
       "settings": {
-        "collection": "all"
+        "collection": "all",
+        "heading": "Fresh off the truck."
       }
     },
     "d521": {
       "type": "d5-drop",
       "settings": {
-        "collection": "best-sellers"
+        "collection": "best-sellers",
+        "big": "NEW DROP",
+        "heading": "Autumn pieces, now live.",
+        "text": "Limited runs, made in small batches. When they are gone, they are gone.",
+        "button_label": "Get yours"
       }
     },
     "d522": {
       "type": "d5-journal",
-      "settings": {}
+      "settings": {
+        "heading": "The loud journal."
+      }
     },
     "d523": {
       "type": "d5-cta",
       "settings": {
         "image_a": "shopify://shop_images/photo-1759722667550-81316a23d723.jpg",
-        "image_b": "shopify://shop_images/photo-1666713838610-bbfe08cc930f.jpg"
+        "image_b": "shopify://shop_images/photo-1666713838610-bbfe08cc930f.jpg",
+        "heading": "Make it\nyours.",
+        "text": "Choose your finish, your fabric and your size. We build it in our workshop.",
+        "button_label": "Start customising",
+        "link_label": "Talk to us"
       }
     },
     "d524": {
       "type": "d5-social",
-      "settings": {},
+      "settings": {
+        "heading": "Tag us at home.",
+        "handle": "@hearth.eg"
+      },
       "blocks": {
         "b0": {
           "type": "image",
@@ -688,7 +771,14 @@
     },
     "d525": {
       "type": "d5-newsletter",
-      "settings": {}
+      "settings": {
+        "heading": "Get the loud list.",
+        "text": "New drops, early access and 10% off your first order.",
+        "placeholder": "you@email.com",
+        "button_label": "Count me in",
+        "success": "You are in. Check your inbox.",
+        "sticker": "-10%\nfirst\norder"
+      }
     }
   },
   "order": [

@@ -4,16 +4,26 @@
       "type": "d3-hero",
       "settings": {
         "image": "shopify://shop_images/photo-1646987916641-1f3c8992daa2.jpg",
-        "collection": "living-room"
+        "collection": "living-room",
+        "label_a": "Hearth / Issue 05",
+        "label_b": "Furniture for loud rooms",
+        "heading": "Sit\nDown\nProperly",
+        "sticker": "New drop",
+        "text": "Furniture with opinions. Solid wood, honest joints, shapes that start a conversation.",
+        "button_label": "Shop all"
       }
     },
     "d302": {
       "type": "d3-tape",
-      "settings": {}
+      "settings": {
+        "words": "Free delivery\nMade to order\nTen year guarantee\nNo flat packs"
+      }
     },
     "d303": {
       "type": "d3-index",
-      "settings": {},
+      "settings": {
+        "heading": "Index"
+      },
       "blocks": {
         "b0": {
           "type": "row",
@@ -63,16 +73,22 @@
       "type": "d3-grid",
       "settings": {
         "collection": "best-sellers",
-        "limit": 8
+        "limit": 8,
+        "heading": "Best sellers"
       }
     },
     "d305": {
       "type": "d3-manifesto",
-      "settings": {}
+      "settings": {
+        "label": "Manifesto",
+        "text": "Furniture should not whisper. It should hold your weight, your friends and your opinions. Buy fewer things. Make them loud, solid and permanent."
+      }
     },
     "d306": {
       "type": "d3-collage",
-      "settings": {},
+      "settings": {
+        "text": "Make room"
+      },
       "blocks": {
         "b0": {
           "type": "photo",
@@ -122,7 +138,8 @@
       "type": "d3-feature",
       "settings": {
         "product": "dune-sofa",
-        "image": "shopify://shop_images/photo-1705326701287-346fc37a2c86.jpg"
+        "image": "shopify://shop_images/photo-1705326701287-346fc37a2c86.jpg",
+        "label": "Cover story"
       },
       "blocks": {
         "b0": {
@@ -149,7 +166,11 @@
       "blocks": {
         "b0": {
           "type": "stat",
-          "settings": {}
+          "settings": {
+            "value": "100",
+            "suffix": "%",
+            "label": "Solid wood"
+          }
         },
         "b1": {
           "type": "stat",
@@ -186,7 +207,9 @@
     "d309": {
       "type": "d3-rail",
       "settings": {
-        "collection": "all"
+        "collection": "all",
+        "heading": "New in, drag me",
+        "hint": "← Drag →"
       }
     },
     "d310": {
@@ -215,11 +238,16 @@
     },
     "d311": {
       "type": "d3-steps",
-      "settings": {},
+      "settings": {
+        "heading": "How it gets made"
+      },
       "blocks": {
         "b0": {
           "type": "step",
-          "settings": {}
+          "settings": {
+            "title": "Pick",
+            "text": "Choose a piece, a wood and a finish."
+          }
         },
         "b1": {
           "type": "step",
@@ -254,12 +282,16 @@
       "type": "d3-spec",
       "settings": {
         "product": "arch-dining-table",
-        "image": "shopify://shop_images/photo-1765021098997-9dad0afba661.jpg"
+        "image": "shopify://shop_images/photo-1765021098997-9dad0afba661.jpg",
+        "label": "Pick of the issue"
       },
       "blocks": {
         "b0": {
           "type": "row",
-          "settings": {}
+          "settings": {
+            "key": "Material",
+            "value": "Solid oak, hard-wax oil"
+          }
         },
         "b1": {
           "type": "row",
@@ -285,7 +317,9 @@
     "d313": {
       "type": "d3-overlay",
       "settings": {
-        "image": "shopify://shop_images/photo-1641159930908-e9eb9ccdc002.jpg"
+        "image": "shopify://shop_images/photo-1641159930908-e9eb9ccdc002.jpg",
+        "heading": "Built\nto be loud",
+        "caption": "Fig. 9 — The workshop"
       }
     },
     "d314": {
@@ -295,7 +329,9 @@
         "b0": {
           "type": "strip",
           "settings": {
-            "image": "shopify://shop_images/photo-1550581190-9c1c48d21d6c.jpg"
+            "image": "shopify://shop_images/photo-1550581190-9c1c48d21d6c.jpg",
+            "title": "Sofas",
+            "caption": "Fig. A"
           }
         },
         "b1": {
@@ -323,7 +359,13 @@
     },
     "d315": {
       "type": "d3-sticker-promo",
-      "settings": {}
+      "settings": {
+        "label": "Limited run",
+        "heading": "20% off\nthe loud ones",
+        "sticker": "Ends soon",
+        "text": "Select dining pieces, this month only. Code is applied at checkout.",
+        "button_label": "Grab it"
+      }
     },
     "d316": {
       "type": "d3-mosaic",
@@ -377,7 +419,9 @@
     },
     "d317": {
       "type": "d3-tabs",
-      "settings": {},
+      "settings": {
+        "heading": "Pick a room"
+      },
       "blocks": {
         "b0": {
           "type": "tab",
@@ -410,7 +454,11 @@
       "blocks": {
         "b0": {
           "type": "quote",
-          "settings": {}
+          "settings": {
+            "quote": "Finally a sofa that does not apologise for taking up space.",
+            "name": "Mona",
+            "place": "Cairo"
+          }
         },
         "b1": {
           "type": "quote",
@@ -428,11 +476,17 @@
     },
     "d319": {
       "type": "d3-materials",
-      "settings": {},
+      "settings": {
+        "heading": "What it is made of"
+      },
       "blocks": {
         "b0": {
           "type": "material",
-          "settings": {}
+          "settings": {
+            "name": "Oak",
+            "text": "Hard, dense, forgiving of daily life.",
+            "origin": "Europe"
+          }
         },
         "b1": {
           "type": "material",
@@ -472,7 +526,10 @@
       "blocks": {
         "b0": {
           "type": "value",
-          "settings": {}
+          "settings": {
+            "title": "Solid",
+            "text": "Real wood, real joints, real weight."
+          }
         },
         "b1": {
           "type": "value",
@@ -497,11 +554,16 @@
     },
     "d321": {
       "type": "d3-faq",
-      "settings": {},
+      "settings": {
+        "heading": "Ask us"
+      },
       "blocks": {
         "b0": {
           "type": "qa",
-          "settings": {}
+          "settings": {
+            "question": "Do you deliver?",
+            "answer": "Yes, to your room, assembled. Free over a set order value."
+          }
         },
         "b1": {
           "type": "qa",
@@ -526,11 +588,16 @@
     },
     "d322": {
       "type": "d3-journal",
-      "settings": {}
+      "settings": {
+        "heading": "Notes"
+      }
     },
     "d323": {
       "type": "d3-social",
-      "settings": {},
+      "settings": {
+        "heading": "Spotted",
+        "handle": "@hearth.loud"
+      },
       "blocks": {
         "b0": {
           "type": "image",
@@ -566,11 +633,21 @@
     },
     "d324": {
       "type": "d3-newsletter",
-      "settings": {}
+      "settings": {
+        "label": "Mailing list",
+        "heading": "Get the\ndrops first",
+        "text": "New pieces and restocks, before everyone else. No spam, promise.",
+        "placeholder": "you@email.com",
+        "button_label": "Sign me up",
+        "success": "You are in."
+      }
     },
     "d325": {
       "type": "d3-contact",
-      "settings": {}
+      "settings": {
+        "label": "Questions?",
+        "text": "Say hello ↗"
+      }
     }
   },
   "order": [

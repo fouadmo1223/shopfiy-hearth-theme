@@ -1,6 +1,6 @@
 {% doc %} Opening animation. Look and timing change with settings.design (see initCurtain in hearth-fx.js). {% enddoc %}
 {%- liquid
-  assign words = 'Sofas,Tables,Lamps,Chairs,Beds' | split: ','
+  assign words = 'splash.words' | t | split: ','
 -%}
 <div class="h-curtain" data-curtain data-design="{{ settings.design }}" aria-hidden="true">
   <div class="sp-strips" data-sp-strips></div>

@@ -4,19 +4,26 @@
       "type": "d4-hero",
       "settings": {
         "image": "shopify://shop_images/photo-1705326701287-346fc37a2c86.jpg",
-        "collection": "living-room"
+        "collection": "living-room",
+        "chip": "New: the Autumn Edit",
+        "heading": "Furniture that\nfeels like home",
+        "text": "Soft shapes, natural materials and colours borrowed from the garden.",
+        "button_label": "Shop the edit",
+        "link_label": "Our story"
       },
       "blocks": {
         "b0": {
           "type": "float",
           "settings": {
-            "product": "oslo-armchair"
+            "product": "oslo-armchair",
+            "label": "Featured"
           }
         },
         "b1": {
           "type": "float",
           "settings": {
-            "product": "ember-floor-lamp"
+            "product": "ember-floor-lamp",
+            "label": "Featured"
           }
         }
       },
@@ -27,19 +34,28 @@
     },
     "d402": {
       "type": "d4-ticker",
-      "settings": {}
+      "settings": {
+        "words": "Solid wood\nNatural fibres\nMade to order\nFree delivery\nTen-year guarantee"
+      }
     },
     "d403": {
       "type": "d4-intro",
       "settings": {
         "image_a": "shopify://shop_images/photo-1750420556288-d0e32a6f517b.jpg",
         "image_b": "shopify://shop_images/photo-1612196808214-b8e1d6145a8c.jpg",
-        "image_c": "shopify://shop_images/photo-1759722667550-81316a23d723.jpg"
+        "image_c": "shopify://shop_images/photo-1759722667550-81316a23d723.jpg",
+        "eyebrow": "Hello",
+        "heading": "Made slowly, from things that grow",
+        "text": "We work with sustainably grown oak and walnut, natural linen and plant-based oils, so your home feels calm and smells like wood.",
+        "button_label": "Read our story"
       }
     },
     "d404": {
       "type": "d4-circles",
-      "settings": {},
+      "settings": {
+        "eyebrow": "Shop by room",
+        "heading": "Where will it live?"
+      },
       "blocks": {
         "b0": {
           "type": "circle",
@@ -88,7 +104,9 @@
     "d405": {
       "type": "d4-carousel",
       "settings": {
-        "collection": "all"
+        "collection": "all",
+        "eyebrow": "Fresh picks",
+        "heading": "Loved this season"
       }
     },
     "d406": {
@@ -97,7 +115,10 @@
       "blocks": {
         "b0": {
           "type": "benefit",
-          "settings": {}
+          "settings": {
+            "title": "Natural materials",
+            "text": "Solid wood, linen and plant-based oils."
+          }
         },
         "b1": {
           "type": "benefit",
@@ -135,12 +156,15 @@
       "type": "d4-feature",
       "settings": {
         "product": "round-coffee-table",
-        "image": "shopify://shop_images/photo-1646987916641-1f3c8992daa2.jpg"
+        "image": "shopify://shop_images/photo-1646987916641-1f3c8992daa2.jpg",
+        "eyebrow": "Staff favourite"
       },
       "blocks": {
         "b0": {
           "type": "tag",
-          "settings": {}
+          "settings": {
+            "text": "Solid oak"
+          }
         },
         "b1": {
           "type": "tag",
@@ -164,13 +188,17 @@
     "d408": {
       "type": "d4-sticky-story",
       "settings": {
-        "image": "shopify://shop_images/photo-1785528266148-c5fe8a2470a4.jpg"
+        "image": "shopify://shop_images/photo-1785528266148-c5fe8a2470a4.jpg",
+        "eyebrow": "How we work",
+        "heading": "Slow furniture, kindly made"
       },
       "blocks": {
         "b0": {
           "type": "chapter",
           "settings": {
-            "image": "shopify://shop_images/photo-1736506159776-22ca388780fa.jpg"
+            "image": "shopify://shop_images/photo-1736506159776-22ca388780fa.jpg",
+            "title": "Grown, not forced",
+            "text": "We buy timber from managed forests and season it for a full year."
           }
         },
         "b1": {
@@ -198,33 +226,41 @@
     },
     "d409": {
       "type": "d4-materials",
-      "settings": {},
+      "settings": {
+        "heading": "Materials you can feel",
+        "text": "Hover to see what each one is like to live with."
+      },
       "blocks": {
         "b0": {
           "type": "material",
           "settings": {
-            "image": "shopify://shop_images/photo-1736506159776-22ca388780fa.jpg"
+            "image": "shopify://shop_images/photo-1736506159776-22ca388780fa.jpg",
+            "name": "Oak",
+            "text": "Hard-wearing, with a grain that deepens over time."
           }
         },
         "b1": {
           "type": "material",
           "settings": {
             "name": "Linen",
-            "image": "shopify://shop_images/photo-1528458909336-e7a0adfed0a5.jpg"
+            "image": "shopify://shop_images/photo-1528458909336-e7a0adfed0a5.jpg",
+            "text": "Hard-wearing, with a grain that deepens over time."
           }
         },
         "b2": {
           "type": "material",
           "settings": {
             "name": "Ceramic",
-            "image": "shopify://shop_images/photo-1572853566597-b83cde546912.jpg"
+            "image": "shopify://shop_images/photo-1572853566597-b83cde546912.jpg",
+            "text": "Hard-wearing, with a grain that deepens over time."
           }
         },
         "b3": {
           "type": "material",
           "settings": {
             "name": "Plaster",
-            "image": "shopify://shop_images/photo-1591899916532-fc91c9d7fc01.jpg"
+            "image": "shopify://shop_images/photo-1591899916532-fc91c9d7fc01.jpg",
+            "text": "Hard-wearing, with a grain that deepens over time."
           }
         }
       },
@@ -237,7 +273,9 @@
     },
     "d410": {
       "type": "d4-tabs",
-      "settings": {},
+      "settings": {
+        "heading": "Room by room"
+      },
       "blocks": {
         "b0": {
           "type": "tab",
@@ -267,14 +305,19 @@
     "d411": {
       "type": "d4-banner",
       "settings": {
-        "image": "shopify://shop_images/photo-1698517486200-e89403ea2738.jpg"
+        "image": "shopify://shop_images/photo-1698517486200-e89403ea2738.jpg",
+        "eyebrow": "The living collection",
+        "heading": "Gather around softness",
+        "button_label": "Shop living"
       }
     },
     "d412": {
       "type": "d4-bestsellers",
       "settings": {
         "collection": "best-sellers",
-        "limit": 8
+        "limit": 8,
+        "eyebrow": "Most loved",
+        "heading": "Our best sellers"
       }
     },
     "d413": {
@@ -304,7 +347,10 @@
     "d414": {
       "type": "d4-room-set",
       "settings": {
-        "image": "shopify://shop_images/photo-1550581190-9c1c48d21d6c.jpg"
+        "image": "shopify://shop_images/photo-1550581190-9c1c48d21d6c.jpg",
+        "eyebrow": "Get the look",
+        "heading": "The calm living room",
+        "button_label": "Shop the whole room"
       },
       "blocks": {
         "b0": {
@@ -335,16 +381,26 @@
     "d415": {
       "type": "d4-arrivals",
       "settings": {
-        "collection": "all"
+        "collection": "all",
+        "eyebrow": "Just landed",
+        "heading": "New in the studio"
       }
     },
     "d416": {
       "type": "d4-green",
-      "settings": {},
+      "settings": {
+        "eyebrow": "Kind to the planet",
+        "heading": "Furniture that gives back",
+        "text": "For every piece we make, we plant ten trees with local partners.",
+        "button_label": "Our promise"
+      },
       "blocks": {
         "b0": {
           "type": "fact",
-          "settings": {}
+          "settings": {
+            "value": "10x",
+            "label": "Trees planted per piece"
+          }
         },
         "b1": {
           "type": "fact",
@@ -366,7 +422,10 @@
         "b0": {
           "type": "quote",
           "settings": {
-            "avatar": "shopify://shop_images/photo-1612196808214-b8e1d6145a8c.jpg"
+            "avatar": "shopify://shop_images/photo-1612196808214-b8e1d6145a8c.jpg",
+            "quote": "It made our living room feel warm for the first time.",
+            "name": "Salma",
+            "place": "Zamalek"
           }
         },
         "b1": {
@@ -390,7 +449,11 @@
       "blocks": {
         "b0": {
           "type": "stat",
-          "settings": {}
+          "settings": {
+            "value": "12",
+            "suffix": "k",
+            "label": "Happy homes"
+          }
         },
         "b1": {
           "type": "stat",
@@ -417,12 +480,16 @@
     },
     "d419": {
       "type": "d4-process",
-      "settings": {},
+      "settings": {
+        "heading": "From forest to your room"
+      },
       "blocks": {
         "b0": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/photo-1736506159776-22ca388780fa.jpg"
+            "image": "shopify://shop_images/photo-1736506159776-22ca388780fa.jpg",
+            "title": "Chosen",
+            "text": "Timber from managed forests, seasoned for a year."
           }
         },
         "b1": {
@@ -500,30 +567,41 @@
     },
     "d421": {
       "type": "d4-makers",
-      "settings": {},
+      "settings": {
+        "eyebrow": "The people",
+        "heading": "Meet the makers"
+      },
       "blocks": {
         "b0": {
           "type": "maker",
           "settings": {
-            "image": "shopify://shop_images/photo-1612196808214-b8e1d6145a8c.jpg"
+            "image": "shopify://shop_images/photo-1612196808214-b8e1d6145a8c.jpg",
+            "name": "Ahmed",
+            "role": "Master carpenter"
           }
         },
         "b1": {
           "type": "maker",
           "settings": {
-            "image": "shopify://shop_images/photo-1528458909336-e7a0adfed0a5.jpg"
+            "image": "shopify://shop_images/photo-1528458909336-e7a0adfed0a5.jpg",
+            "name": "Ahmed",
+            "role": "Master carpenter"
           }
         },
         "b2": {
           "type": "maker",
           "settings": {
-            "image": "shopify://shop_images/photo-1736506159776-22ca388780fa.jpg"
+            "image": "shopify://shop_images/photo-1736506159776-22ca388780fa.jpg",
+            "name": "Ahmed",
+            "role": "Master carpenter"
           }
         },
         "b3": {
           "type": "maker",
           "settings": {
-            "image": "shopify://shop_images/photo-1572853566597-b83cde546912.jpg"
+            "image": "shopify://shop_images/photo-1572853566597-b83cde546912.jpg",
+            "name": "Ahmed",
+            "role": "Master carpenter"
           }
         }
       },
@@ -536,11 +614,18 @@
     },
     "d422": {
       "type": "d4-faq",
-      "settings": {},
+      "settings": {
+        "eyebrow": "Good to know",
+        "heading": "Questions we hear often",
+        "text": "Cannot find it? Write to us, we reply the same day."
+      },
       "blocks": {
         "b0": {
           "type": "qa",
-          "settings": {}
+          "settings": {
+            "question": "How long is delivery?",
+            "answer": "In-stock pieces arrive in a week, made-to-order in four to six."
+          }
         },
         "b1": {
           "type": "qa",
@@ -565,11 +650,16 @@
     },
     "d423": {
       "type": "d4-journal",
-      "settings": {}
+      "settings": {
+        "heading": "From the journal"
+      }
     },
     "d424": {
       "type": "d4-circles-social",
-      "settings": {},
+      "settings": {
+        "heading": "Seen at home",
+        "handle": "@hearth.home"
+      },
       "blocks": {
         "b0": {
           "type": "image",
@@ -619,7 +709,14 @@
     },
     "d425": {
       "type": "d4-newsletter",
-      "settings": {}
+      "settings": {
+        "eyebrow": "Stay close",
+        "heading": "Come grow with us",
+        "text": "Seasonal edits, care tips and first access to new pieces.",
+        "placeholder": "Your email",
+        "button_label": "Join us",
+        "success": "Thank you, welcome in."
+      }
     }
   },
   "order": [

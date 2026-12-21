@@ -264,5 +264,8 @@
   },
   "blogs": {
     "sample_title": "Journal entry"
+  },
+  "splash": {
+    "words": "Sofas,Tables,Lamps,Chairs,Beds"
   }
 }

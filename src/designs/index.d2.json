@@ -4,16 +4,28 @@
       "type": "d2-hero",
       "settings": {
         "image": "shopify://shop_images/photo-1705326701287-346fc37a2c86.jpg",
-        "collection": "living-room"
+        "collection": "living-room",
+        "eyebrow": "The Autumn Residence",
+        "heading": "Rooms made\nfor evenings",
+        "text": "Hand-finished furniture in deep, warm materials, built to be inherited.",
+        "button_label": "Enter the collection",
+        "scroll_label": "Scroll"
       }
     },
     "d202": {
       "type": "d2-statement",
-      "settings": {}
+      "settings": {
+        "eyebrow": "Since 2009",
+        "text": "We believe a home is composed, not decorated. Each piece is chosen to be lived with for decades, in rooms that grow richer with time.",
+        "signature": "— The Hearth atelier"
+      }
     },
     "d203": {
       "type": "d2-arches",
-      "settings": {},
+      "settings": {
+        "eyebrow": "Collections",
+        "heading": "Three rooms, three moods"
+      },
       "blocks": {
         "b0": {
           "type": "arch",
@@ -47,12 +59,19 @@
       "type": "d2-doors",
       "settings": {
         "image_a": "shopify://shop_images/photo-1759722667550-81316a23d723.jpg",
-        "image_b": "shopify://shop_images/photo-1666713838610-bbfe08cc930f.jpg"
+        "image_b": "shopify://shop_images/photo-1666713838610-bbfe08cc930f.jpg",
+        "eyebrow": "Our promise",
+        "heading": "Open the door to a quieter home",
+        "text": "Every piece is made to order, delivered white-glove and placed by our team.",
+        "button_label": "Discover the atelier"
       }
     },
     "d205": {
       "type": "d2-carousel",
-      "settings": {},
+      "settings": {
+        "eyebrow": "Browse by room",
+        "heading": "Every room, composed"
+      },
       "blocks": {
         "b0": {
           "type": "slide",
@@ -109,12 +128,16 @@
     "d206": {
       "type": "d2-spotlight",
       "settings": {
-        "product": "arch-dining-table"
+        "product": "arch-dining-table",
+        "eyebrow": "Piece of the season",
+        "ring_text": "Made to order"
       },
       "blocks": {
         "b0": {
           "type": "spec",
-          "settings": {}
+          "settings": {
+            "text": "Solid European oak"
+          }
         },
         "b1": {
           "type": "spec",
@@ -137,7 +160,9 @@
     },
     "d207": {
       "type": "d2-tabs",
-      "settings": {},
+      "settings": {
+        "eyebrow": "Explore"
+      },
       "blocks": {
         "b0": {
           "type": "tab",
@@ -171,18 +196,25 @@
       "type": "d2-bestsellers",
       "settings": {
         "collection": "best-sellers",
-        "limit": 4
+        "limit": 4,
+        "eyebrow": "Most loved",
+        "heading": "The signature pieces"
       }
     },
     "d209": {
       "type": "d2-zoom",
       "settings": {
-        "image": "shopify://shop_images/photo-1666713838610-bbfe08cc930f.jpg"
+        "image": "shopify://shop_images/photo-1666713838610-bbfe08cc930f.jpg",
+        "eyebrow": "The fireside",
+        "heading": "Warmth,\nby design"
       }
     },
     "d210": {
       "type": "d2-reel",
-      "settings": {},
+      "settings": {
+        "eyebrow": "Lookbook",
+        "heading": "Interiors we love"
+      },
       "blocks": {
         "b0": {
           "type": "frame",
@@ -230,12 +262,18 @@
     },
     "d211": {
       "type": "d2-timeline",
-      "settings": {},
+      "settings": {
+        "eyebrow": "Heritage",
+        "heading": "A house built slowly"
+      },
       "blocks": {
         "b0": {
           "type": "moment",
           "settings": {
-            "image": "shopify://shop_images/photo-1736506159776-22ca388780fa.jpg"
+            "image": "shopify://shop_images/photo-1736506159776-22ca388780fa.jpg",
+            "year": "2009",
+            "title": "The first workshop",
+            "text": "Two carpenters, one bench and a promise to make fewer, better things."
           }
         },
         "b1": {
@@ -265,7 +303,10 @@
     },
     "d212": {
       "type": "d2-duo",
-      "settings": {},
+      "settings": {
+        "eyebrow": "A pair",
+        "heading": "Made to be together"
+      },
       "blocks": {
         "b0": {
           "type": "item",
@@ -293,7 +334,11 @@
       "blocks": {
         "b0": {
           "type": "quote",
-          "settings": {}
+          "settings": {
+            "quote": "Quietly extraordinary. Our living room finally feels finished.",
+            "name": "Nour A.",
+            "place": "Sheikh Zayed"
+          }
         },
         "b1": {
           "type": "quote",
@@ -315,7 +360,10 @@
       "blocks": {
         "b0": {
           "type": "pillar",
-          "settings": {}
+          "settings": {
+            "title": "White-glove delivery",
+            "text": "Placed in your room and unpacked by our team."
+          }
         },
         "b1": {
           "type": "pillar",
@@ -351,12 +399,17 @@
     },
     "d215": {
       "type": "d2-swatches",
-      "settings": {},
+      "settings": {
+        "eyebrow": "Finishes",
+        "heading": "Choose your material"
+      },
       "blocks": {
         "b0": {
           "type": "finish",
           "settings": {
-            "image": "shopify://shop_images/photo-1736506159776-22ca388780fa.jpg"
+            "image": "shopify://shop_images/photo-1736506159776-22ca388780fa.jpg",
+            "name": "Smoked oak",
+            "text": "Deep, warm and matte, with the grain left to show."
           }
         },
         "b1": {
@@ -364,7 +417,8 @@
           "settings": {
             "name": "Natural walnut",
             "color": "#6b4a32",
-            "image": "shopify://shop_images/photo-1528458909336-e7a0adfed0a5.jpg"
+            "image": "shopify://shop_images/photo-1528458909336-e7a0adfed0a5.jpg",
+            "text": "Deep, warm and matte, with the grain left to show."
           }
         },
         "b2": {
@@ -372,7 +426,8 @@
           "settings": {
             "name": "Ivory linen",
             "color": "#d8cdb8",
-            "image": "shopify://shop_images/photo-1612196808214-b8e1d6145a8c.jpg"
+            "image": "shopify://shop_images/photo-1612196808214-b8e1d6145a8c.jpg",
+            "text": "Deep, warm and matte, with the grain left to show."
           }
         }
       },
@@ -385,14 +440,21 @@
     "d216": {
       "type": "d2-arrivals",
       "settings": {
-        "collection": "all"
+        "collection": "all",
+        "eyebrow": "Just arrived",
+        "heading": "New this season",
+        "text": "Fresh from the workshop. Each piece is limited and numbered."
       }
     },
     "d217": {
       "type": "d2-atelier",
       "settings": {
         "image_a": "shopify://shop_images/photo-1785528266148-c5fe8a2470a4.jpg",
-        "image_b": "shopify://shop_images/photo-1736506159776-22ca388780fa.jpg"
+        "image_b": "shopify://shop_images/photo-1736506159776-22ca388780fa.jpg",
+        "eyebrow": "The atelier",
+        "heading": "Where wood becomes heirloom",
+        "text": "Our makers cut, join and finish every frame by hand. A single chair can take three weeks, and it is made to last for three generations.",
+        "button_label": "Meet the makers"
       }
     },
     "d218": {
@@ -401,7 +463,11 @@
       "blocks": {
         "b0": {
           "type": "stat",
-          "settings": {}
+          "settings": {
+            "value": "15",
+            "suffix": "+",
+            "label": "Years of craft"
+          }
         },
         "b1": {
           "type": "stat",
@@ -437,27 +503,46 @@
     },
     "d219": {
       "type": "d2-press",
-      "settings": {}
+      "settings": {
+        "names": "Architectural Digest\nElle Decor\nVogue Living\nDwell\nWallpaper"
+      }
     },
     "d220": {
       "type": "d2-private",
       "settings": {
-        "image": "shopify://shop_images/photo-1750420556288-d0e32a6f517b.jpg"
+        "image": "shopify://shop_images/photo-1750420556288-d0e32a6f517b.jpg",
+        "eyebrow": "By appointment",
+        "heading": "A private consultation with our designers",
+        "text": "Bring your floor plan or a few photographs. We will propose a composed room, piece by piece.",
+        "button_label": "Book a visit",
+        "phone": "+20 100 000 0000"
       }
     },
     "d221": {
       "type": "d2-sale",
       "settings": {
-        "image": "shopify://shop_images/photo-1646987916641-1f3c8992daa2.jpg"
+        "image": "shopify://shop_images/photo-1646987916641-1f3c8992daa2.jpg",
+        "eyebrow": "Members only",
+        "heading": "The Winter Sale",
+        "text": "Up to 20% on selected pieces, until the last day of the month.",
+        "end_date": "2027-01-31",
+        "button_label": "Shop the sale"
       }
     },
     "d222": {
       "type": "d2-faq",
-      "settings": {},
+      "settings": {
+        "eyebrow": "Concierge",
+        "heading": "Questions, answered",
+        "text": "Anything else, our team replies within a day."
+      },
       "blocks": {
         "b0": {
           "type": "qa",
-          "settings": {}
+          "settings": {
+            "question": "How long does delivery take?",
+            "answer": "Made-to-order pieces ship in four to six weeks. In-stock pieces arrive within a week."
+          }
         },
         "b1": {
           "type": "qa",
@@ -482,11 +567,17 @@
     },
     "d223": {
       "type": "d2-journal",
-      "settings": {}
+      "settings": {
+        "eyebrow": "The journal",
+        "heading": "Notes on living well"
+      }
     },
     "d224": {
       "type": "d2-gallery",
-      "settings": {},
+      "settings": {
+        "heading": "In your homes",
+        "handle": "@hearth.residence"
+      },
       "blocks": {
         "b0": {
           "type": "image",
@@ -529,7 +620,14 @@
     },
     "d225": {
       "type": "d2-newsletter",
-      "settings": {}
+      "settings": {
+        "eyebrow": "The Hearth letter",
+        "heading": "Receive our private previews",
+        "text": "New collections and invitations, a few times a year.",
+        "placeholder": "Your email address",
+        "button_label": "Subscribe",
+        "success": "Welcome. We will be in touch."
+      }
     }
   },
   "order": [

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Writes templates/index.json for one design:  python3 scripts/design.py d1
 Images use files already uploaded to the store (shopify://shop_images/...)."""
-import json, sys
+import json, sys, re, os
 def img(k): return f"shopify://shop_images/photo-{k}.jpg"
 IM = {
  'living1':'1550581190-9c1c48d21d6c','living2':'1705326701287-346fc37a2c86','living3':'1646987916641-1f3c8992daa2',
@@ -21,6 +21,30 @@ def build(name, items):
     for i, (t, d) in enumerate(items):
         k = f"{name}{i+1:02d}"; sections[k] = d; order.append(k)
     return {"sections": sections, "order": order}
+
+
+TEXT_TYPES = {'text', 'textarea', 'richtext', 'inline_richtext'}
+_schemas = {}
+def schema_of(t):
+    if t not in _schemas:
+        src = open(os.path.join('sections', t + '.liquid'), encoding='utf-8').read()
+        m = re.search(r'\{%-?\s*schema\s*-?%\}(.*?)\{%-?\s*endschema', src, re.S)
+        _schemas[t] = json.loads(m.group(1)) if m else {}
+    return _schemas[t]
+def defaults(settings_schema):
+    return {x['id']: x['default'] for x in settings_schema or []
+            if x.get('type') in TEXT_TYPES and x.get('id') and x.get('default')}
+def fill_text(out):
+    """Write each text default from the section schema into the template, so Shopify can translate it."""
+    for sec in out['sections'].values():
+        sc = schema_of(sec['type'])
+        for k, v in defaults(sc.get('settings')).items():
+            sec['settings'].setdefault(k, v)
+        bs = {b['type']: defaults(b.get('settings')) for b in sc.get('blocks', [])}
+        for b in sec.get('blocks', {}).values():
+            for k, v in bs.get(b['type'], {}).items():
+                b['settings'].setdefault(k, v)
+    return out
 
 D1 = [
  ('hero', S('d1-hero', image=I('living2'), collection='living-room')),
@@ -161,6 +185,6 @@ DESIGNS = {'d1': D1, 'd2': D2, 'd3': D3, 'd4': D4, 'd5': D5}
 if __name__ == '__main__':
     d = sys.argv[1] if len(sys.argv) > 1 else 'd1'
     # replace handle strings with real handles only where the setting is a resource: Shopify stores the handle
-    out = build(d, DESIGNS[d])
+    out = fill_text(build(d, DESIGNS[d]))
     json.dump(out, open(f'src/designs/index.{d}.json', 'w'), indent=2, ensure_ascii=False)
     print('wrote src/designs/index.'+d+'.json for', d, len(DESIGNS[d]), 'sections')

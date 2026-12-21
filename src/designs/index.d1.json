@@ -4,7 +4,14 @@
       "type": "d1-hero",
       "settings": {
         "image": "shopify://shop_images/photo-1705326701287-346fc37a2c86.jpg",
-        "collection": "living-room"
+        "collection": "living-room",
+        "eyebrow": "Furniture for quiet rooms",
+        "heading": "Rooms made of\nlight and oak",
+        "text": "Thoughtful pieces in solid wood, linen and wool, drawn in the studio and built to be lived with.",
+        "button_label": "Enter the collection",
+        "coord_a": "Studio 01 / Cairo",
+        "coord_b": "30.0444 N, 31.2357 E",
+        "season": "Collection 2027"
       }
     },
     "d102": {
@@ -13,35 +20,59 @@
         "image_a": "shopify://shop_images/photo-1550581190-9c1c48d21d6c.jpg",
         "image_b": "shopify://shop_images/photo-1759722667550-81316a23d723.jpg",
         "product": "oslo-armchair",
-        "collection": "living-room"
+        "collection": "living-room",
+        "index": "01",
+        "label": "The studio",
+        "heading": "Made slowly,\nplaced carefully",
+        "text": "Every piece starts as a drawing on paper. We choose the timber ourselves and finish it by hand, so that it ages the way good rooms do.",
+        "button_label": "Our approach",
+        "caption_a": "Oak, linen, afternoon light",
+        "caption_b": "Detail"
       }
     },
     "d103": {
       "type": "d1-showcase",
       "settings": {
-        "product": "dune-sofa"
+        "product": "dune-sofa",
+        "label": "02 — Featured piece",
+        "width_note": "W 220 cm",
+        "spec_1_k": "Frame",
+        "spec_1_v": "Kiln-dried oak",
+        "spec_2_k": "Cover",
+        "spec_2_v": "Washed linen",
+        "spec_3_k": "Lead time",
+        "spec_3_v": "4 weeks"
       }
     },
     "d104": {
       "type": "d1-marquee",
-      "settings": {}
+      "settings": {
+        "words": "Solid oak\nWashed linen\nMade to order\nPlaced in your room"
+      }
     },
     "d105": {
       "type": "d1-asym-grid",
       "settings": {
         "collection": "best-sellers",
-        "limit": 6
+        "limit": 6,
+        "heading": "Selected pieces",
+        "link_label": "View all"
       }
     },
     "d106": {
       "type": "d1-collection-gallery",
       "settings": {
-        "collection": "living-room"
+        "collection": "living-room",
+        "label": "03 — Collection",
+        "fallback_title": "Living room",
+        "link_label": "Enter collection"
       }
     },
     "d107": {
       "type": "d1-rooms",
-      "settings": {},
+      "settings": {
+        "label": "04 — Shop by room"
+      },
       "blocks": {
         "b0": {
           "type": "room",
@@ -84,7 +115,10 @@
     },
     "d108": {
       "type": "d1-categories",
-      "settings": {},
+      "settings": {
+        "heading": "By category",
+        "label": "05 — Index"
+      },
       "blocks": {
         "b0": {
           "type": "category",
@@ -146,7 +180,11 @@
     },
     "d109": {
       "type": "d1-gallery-x",
-      "settings": {},
+      "settings": {
+        "heading": "Rooms we have furnished",
+        "hint": "Scroll to explore",
+        "cursor": "Drag"
+      },
       "blocks": {
         "b0": {
           "type": "image",
@@ -218,7 +256,10 @@
     },
     "d110": {
       "type": "d1-stack",
-      "settings": {},
+      "settings": {
+        "label": "07 — Signature pieces",
+        "heading": "Three pieces we would keep"
+      },
       "blocks": {
         "b0": {
           "type": "card",
@@ -248,12 +289,19 @@
     "d111": {
       "type": "d1-fullbleed",
       "settings": {
-        "image": "shopify://shop_images/photo-1785528266148-c5fe8a2470a4.jpg"
+        "image": "shopify://shop_images/photo-1785528266148-c5fe8a2470a4.jpg",
+        "caption": "Light moves through the room all day.",
+        "credit": "Living room, Maadi",
+        "fig": "04",
+        "note": "Dune sofa, Oslo armchair, Round coffee table"
       }
     },
     "d112": {
       "type": "d1-materials",
-      "settings": {},
+      "settings": {
+        "label": "09 — Materials",
+        "heading": "Honest materials, left to age"
+      },
       "blocks": {
         "b0": {
           "type": "material",
@@ -297,7 +345,10 @@
     },
     "d113": {
       "type": "d1-philosophy",
-      "settings": {},
+      "settings": {
+        "label": "10 — Philosophy",
+        "statement": "We design fewer things,\nand we make them to last.\nA room should feel calm\nlong after the day is done."
+      },
       "blocks": {
         "b0": {
           "type": "principle",
@@ -329,7 +380,10 @@
     },
     "d114": {
       "type": "d1-craft",
-      "settings": {},
+      "settings": {
+        "label": "11 — Craft",
+        "heading": "From timber to table"
+      },
       "blocks": {
         "b0": {
           "type": "step",
@@ -366,14 +420,18 @@
       "type": "d1-bestsellers",
       "settings": {
         "collection": "best-sellers",
-        "limit": 8
+        "limit": 8,
+        "heading": "Most loved",
+        "link_label": "All best sellers"
       }
     },
     "d116": {
       "type": "d1-new-arrivals",
       "settings": {
         "collection": "all",
-        "limit": 8
+        "limit": 8,
+        "label": "13 — Just in",
+        "heading": "New arrivals"
       }
     },
     "d117": {
@@ -382,19 +440,32 @@
         "image_1": "shopify://shop_images/photo-1750420556288-d0e32a6f517b.jpg",
         "image_2": "shopify://shop_images/photo-1759722667550-81316a23d723.jpg",
         "image_3": "shopify://shop_images/photo-1765021098997-9dad0afba661.jpg",
-        "image_4": "shopify://shop_images/photo-1644057501622-dfa7dd26dbfb.jpg"
+        "image_4": "shopify://shop_images/photo-1644057501622-dfa7dd26dbfb.jpg",
+        "label": "14 — Lookbook",
+        "heading": "Spring rooms",
+        "text": "Four rooms, one palette. Soft oak, bone linen and a little black.",
+        "cap_1": "Living room",
+        "cap_2": "Reading corner",
+        "cap_3": "Dining room",
+        "cap_4": "Bedroom"
       }
     },
     "d118": {
       "type": "d1-type-image",
       "settings": {
-        "image": "shopify://shop_images/photo-1705326701287-346fc37a2c86.jpg"
+        "image": "shopify://shop_images/photo-1705326701287-346fc37a2c86.jpg",
+        "label": "15 — Proportion",
+        "word": "Calm",
+        "heading": "Proportion over ornament",
+        "text": "Low lines, generous seats and quiet colours. We draw every piece so that it fits the room before it fills it.",
+        "button_label": "Read the story"
       }
     },
     "d119": {
       "type": "d1-spotlight",
       "settings": {
-        "product": "round-coffee-table"
+        "product": "round-coffee-table",
+        "label": "18 — In focus"
       },
       "blocks": {
         "b0": {
@@ -413,7 +484,9 @@
     "d120": {
       "type": "d1-hotspots",
       "settings": {
-        "image": "shopify://shop_images/photo-1646987916641-1f3c8992daa2.jpg"
+        "image": "shopify://shop_images/photo-1646987916641-1f3c8992daa2.jpg",
+        "label": "19 — Shop the room",
+        "heading": "Everything in this room"
       },
       "blocks": {
         "b0": {
@@ -449,11 +522,17 @@
     },
     "d121": {
       "type": "d1-testimonials",
-      "settings": {},
+      "settings": {
+        "label": "20 — Words from homes"
+      },
       "blocks": {
         "b0": {
           "type": "quote",
-          "settings": {}
+          "settings": {
+            "quote": "The sofa arrived on a Tuesday and by Wednesday it felt like it had always been there.",
+            "name": "Salma R.",
+            "place": "Zamalek, Cairo"
+          }
         },
         "b1": {
           "type": "quote",
@@ -480,11 +559,17 @@
     },
     "d122": {
       "type": "d1-journal",
-      "settings": {}
+      "settings": {
+        "heading": "Journal",
+        "link_label": "All stories"
+      }
     },
     "d123": {
       "type": "d1-instagram",
-      "settings": {},
+      "settings": {
+        "heading": "In your homes",
+        "handle": "@hearth.studio"
+      },
       "blocks": {
         "b0": {
           "type": "image",
@@ -535,12 +620,28 @@
     "d124": {
       "type": "d1-sale",
       "settings": {
-        "image": "shopify://shop_images/photo-1646987916641-1f3c8992daa2.jpg"
+        "image": "shopify://shop_images/photo-1646987916641-1f3c8992daa2.jpg",
+        "eyebrow": "Members only",
+        "heading": "The Winter Sale",
+        "text": "Up to 20% on selected pieces, until the last day of the month.",
+        "end_date": "2027-01-31",
+        "button_label": "Shop the sale",
+        "label_days": "Days",
+        "label_hours": "Hours",
+        "label_minutes": "Minutes",
+        "label_seconds": "Seconds"
       }
     },
     "d125": {
       "type": "d1-newsletter",
-      "settings": {}
+      "settings": {
+        "label": "25 — Letters",
+        "heading": "Notes from\nthe studio",
+        "text": "One quiet email a month. New pieces, restocks and a little about how we work.",
+        "placeholder": "Your email",
+        "button_label": "Subscribe",
+        "success": "Thank you. See you in your inbox."
+      }
     }
   },
   "order": [
