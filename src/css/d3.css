@@ -23,7 +23,7 @@
 @keyframes d3-spin { to { transform: rotate(348deg); } }
 .d3-vert { writing-mode: vertical-rl; transform: rotate(180deg); }
 [dir="rtl"] .d3-vert { transform: none; }
-.d3-out { color: transparent; -webkit-text-stroke: 2px var(--v-fg); }
+.d3-out { color: var(--v-bg); -webkit-text-stroke: 4px var(--v-fg); paint-order: stroke fill; }
 .d3-tape { background: var(--v-accent); border-block: 2px solid var(--v-fg); }
 .d3-card { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
 .d3-card:hover { transform: rotate(-1.2deg) translateY(-6px); }
