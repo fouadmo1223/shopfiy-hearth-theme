@@ -1,7 +1,12 @@
 <section class="d1 relative !p-0" id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
   <div class="relative h-[100svh] min-h-[640px] overflow-hidden bg-surface-2 text-[#fbf8f2]">
     <div class="absolute -inset-y-[8%] inset-x-0" data-d1-par="0.08">
-      {% render 'd-img', image: section.settings.image, collection: section.settings.collection, cls: 'size-full object-cover', eager: true, width: 2400, sizes: '100vw', n: 1 %}
+      {%- if section.settings.image_mobile != blank -%}
+        <div class="absolute inset-0 md:hidden">{% render 'd-img', image: section.settings.image_mobile, cls: 'absolute inset-0 size-full object-cover', eager: true, width: 1200, sizes: '100vw', n: 1 %}</div>
+        <div class="absolute inset-0 hidden md:block">{% render 'd-img', image: section.settings.image, collection: section.settings.collection, cls: 'absolute inset-0 size-full object-cover', eager: true, width: 2400, sizes: '100vw', n: 1 %}</div>
+      {%- else -%}
+        {% render 'd-img', image: section.settings.image, collection: section.settings.collection, cls: 'absolute inset-0 size-full object-cover', eager: true, width: 2400, sizes: '100vw', n: 1 %}
+      {%- endif -%}
     </div>
     <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-black/25"></div>
     <div class="d1-marks d1-frame pointer-events-none absolute inset-6 text-white md:inset-10"><svg class="absolute inset-0 size-full overflow-visible" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="100%" height="100%" pathLength="1" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/></svg></div>
@@ -31,7 +36,13 @@
     {
       "type": "image_picker",
       "id": "image",
-      "label": "Image"
+      "label": "Desktop image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Mobile image",
+      "info": "Portrait photo shown on phones. Falls back to the desktop image."
     },
     {
       "type": "collection",
