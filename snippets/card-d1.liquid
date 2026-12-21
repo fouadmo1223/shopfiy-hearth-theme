@@ -15,7 +15,7 @@
         {%- if product.available == false -%}<span class="d1-tag absolute top-3 start-3">{{ 'products.sold_out' | t }}</span>{%- endif -%}
         <span class="d1-peek" aria-hidden="true"><span class="d1-lab !text-current">{{ 'general.view' | t }}</span>{% render 'icon', name: 'arrow-right', class: 'size-4', flip: true %}</span>
       </div>
-      <div class="d1-cap mt-5 grid grid-cols-[auto_1fr_auto] items-baseline gap-x-4 pt-4">
+      <div class="d1-ccap mt-5 grid grid-cols-[auto_1fr_auto] items-baseline gap-x-4 pt-4">
         <span class="d1-lab d1-idx">{%- if index -%}{{ index | prepend: '00' | slice: -2, 2 }}{%- else -%}—{%- endif -%}</span>
         <div class="d1-cap-t min-w-0"><h3 class="truncate text-[16px] font-normal leading-snug">{{ product.title }}</h3>{%- if product.type != blank -%}<p class="d1-lab mt-1 !text-[10px]">{{ product.type }}</p>{%- endif -%}</div>
         {% render 'price', product: product, class: 'text-[14px] text-fg' %}

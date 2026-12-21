@@ -84,10 +84,10 @@
 /* ---- premium product card + asymmetric grid ---- */
 .d1-peek { position: absolute; inset-inline: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; color: var(--v-fg); background: color-mix(in srgb, var(--v-bg) 88%, transparent); backdrop-filter: blur(10px); transform: translateY(101%); transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
 .d1-card:hover .d1-peek, .d1-card:focus-within .d1-peek { transform: none; }
-.d1-cap { position: relative; border-top: 1px solid var(--v-line); }
-.d1-cap::before { content: ""; position: absolute; inset-inline: 0; top: -1px; height: 1px; background: var(--v-fg); transform: scaleX(0); transform-origin: left; transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
-[dir="rtl"] .d1-cap::before { transform-origin: right; }
-.d1-card:hover .d1-cap::before { transform: scaleX(1); }
+.d1-ccap { position: relative; border-top: 1px solid var(--v-line); }
+.d1-ccap::before { content: ""; position: absolute; inset-inline: 0; top: -1px; height: 1px; background: var(--v-fg); transform: scaleX(0); transform-origin: left; transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+[dir="rtl"] .d1-ccap::before { transform-origin: right; }
+.d1-card:hover .d1-ccap::before { transform: scaleX(1); }
 .d1-cap-t { transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
 .d1-card:hover .d1-cap-t { transform: translateX(8px); }
 [dir="rtl"] .d1-card:hover .d1-cap-t { transform: translateX(-8px); }
