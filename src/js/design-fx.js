@@ -224,6 +224,18 @@ function gen(scope, p) {
     const step = () => (track.firstElementChild ? track.firstElementChild.getBoundingClientRect().width + 24 : 300) * (rtl() ? -1 : 1);
     box.querySelector(sel('prev'))?.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
     box.querySelector(sel('next'))?.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+    track.addEventListener('dragstart', (e) => e.preventDefault());
+    if (!fine()) return;
+    let down = false, sx = 0, sl = 0, moved = 0;
+    track.addEventListener('pointerdown', (e) => { if (e.button !== 0) return; down = true; moved = 0; sx = e.clientX; sl = track.scrollLeft; });
+    window.addEventListener('pointermove', (e) => {
+      if (!down) return;
+      const dx = e.clientX - sx; moved = Math.max(moved, Math.abs(dx));
+      if (moved > 4) { track.classList.add('is-drag'); track.scrollLeft = sl - dx; }
+    });
+    const up = () => { if (!down) return; down = false; track.classList.remove('is-drag'); };
+    window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+    track.addEventListener('click', (e) => { if (moved > 6) { e.preventDefault(); e.stopPropagation(); moved = 0; } }, true);
   });
   all(scope, sel('quotes')).forEach((box) => {
     const items = [...box.querySelectorAll(`.${p}-quote > *`)];
