@@ -1,0 +1,85 @@
+<section class="d3 " id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="container-x"><div class="grid gap-10 md:grid-cols-3">{%- for block in section.blocks -%}<div class="d3-bt pt-5" data-d3-rise="{{ forloop.index0 | times: 0.12 }}" {{ block.shopify_attributes }}><p class="d3-lab mb-4">{{ forloop.index | prepend: '0' }} / {{ section.blocks.size | prepend: '0' }}</p><h3 class="d3-h text-[clamp(44px,6vw,100px)]">{{ block.settings.title }}</h3><p class="mt-4 max-w-xs text-[14px] leading-[1.7]">{{ block.settings.text }}</p></div>{%- endfor -%}</div></div>
+</section>
+{% schema %}
+{
+  "name": "D3 Three values",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "value",
+      "name": "Value",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Solid"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Real wood, real joints, real weight."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "D3 Three values",
+      "blocks": [
+        {
+          "type": "value"
+        },
+        {
+          "type": "value",
+          "settings": {
+            "title": "Loud",
+            "text": "Shapes that start conversations."
+          }
+        },
+        {
+          "type": "value",
+          "settings": {
+            "title": "Forever",
+            "text": "A ten-year guarantee, in writing."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

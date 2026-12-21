@@ -1,0 +1,105 @@
+<section class="d3 " id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  {%- assign p = section.settings.product -%}
+  <div class="container-x"><div class="d3-bd grid lg:grid-cols-2"><div class="d3-img d3-bb lg:border-b-0 lg:border-e-2 lg:border-fg" style="aspect-ratio: 1 / 1" data-d3-wipe>{% render 'd-img', product: p, image: section.settings.image, cls: 'size-full object-cover', width: 1400, sizes: '(min-width:1024px) 50vw, 100vw', n: 14 %}</div>
+    <div class="flex flex-col"><div class="d3-bb p-6 md:p-10"><p class="d3-lab mb-3">{{ section.settings.label }}</p><h2 class="d3-h d3-hm">{{ p.title | default: 'Product' }}</h2><p class="mt-4 text-[22px] font-bold">{% if p != blank %}{% render 'price', product: p %}{% endif %}</p></div>
+      <dl class="flex-1">{%- for block in section.blocks -%}<div class="d3-bb grid grid-cols-[1fr_2fr] gap-4 px-6 py-3 md:px-10" {{ block.shopify_attributes }}><dt class="d3-lab">{{ block.settings.key }}</dt><dd class="text-[14px]">{{ block.settings.value }}</dd></div>{%- endfor -%}</dl>
+      <div class="flex flex-wrap gap-4 p-6 md:p-10">{%- if p != blank -%}{%- if p.has_only_default_variant and p.available -%}<button type="button" class="d3-btn is-acc" data-add-to-cart="{{ p.selected_or_first_available_variant.id }}">{{ 'products.add_to_cart' | t }} +</button>{%- endif -%}<a href="{{ p.url }}" class="d3-btn">{{ 'general.view' | t }} ↗</a>{%- endif -%}</div></div></div></div>
+</section>
+{% schema %}
+{
+  "name": "D3 Spec sheet",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image override"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "Pick of the issue"
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Spec row",
+      "settings": [
+        {
+          "type": "text",
+          "id": "key",
+          "label": "Key",
+          "default": "Material"
+        },
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Value",
+          "default": "Solid oak, hard-wax oil"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "D3 Spec sheet",
+      "blocks": [
+        {
+          "type": "row"
+        },
+        {
+          "type": "row",
+          "settings": {
+            "key": "Joinery",
+            "value": "Mortise and tenon, no screws"
+          }
+        },
+        {
+          "type": "row",
+          "settings": {
+            "key": "Lead time",
+            "value": "4 to 6 weeks"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

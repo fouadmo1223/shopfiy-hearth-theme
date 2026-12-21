@@ -1,0 +1,64 @@
+<section class="d3 !px-0" id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div style="--rail-pad: max(20px, calc((100vw - 1440px) / 2 + 20px))"><div class="container-x mb-8 flex items-end justify-between"><h2 class="d3-h d3-hm">{{ section.settings.heading }}</h2><span class="d3-lab hidden md:block">{{ section.settings.hint }}</span></div>
+    <div class="d3-track" data-d3-drag>{%- for product in section.settings.collection.products limit: 10 -%}<div class="w-[min(72vw,320px)]">{% render 'product-card', product: product, index: forloop.index %}</div>{%- else -%}{%- for i in (1..4) -%}<div class="w-[min(72vw,320px)]">{% render 'product-card' %}</div>{%- endfor -%}{%- endfor -%}</div>
+    <div class="container-x mt-8"><div class="d3-prog" data-d3-prog><i></i></div></div></div>
+</section>
+{% schema %}
+{
+  "name": "D3 Drag rail",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "New in, drag me"
+    },
+    {
+      "type": "text",
+      "id": "hint",
+      "label": "Hint",
+      "default": "← Drag →"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "D3 Drag rail"
+    }
+  ]
+}
+{% endschema %}

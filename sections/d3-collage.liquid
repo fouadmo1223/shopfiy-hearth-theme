@@ -1,0 +1,103 @@
+<section class="d3 " id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="container-x"><div class="relative mx-auto grid min-h-[130vw] max-w-[1300px] md:block md:min-h-[820px]">
+    {%- assign pos = 'left:0;top:6%;width:34%;rotate:-3deg|left:30%;top:0;width:26%;rotate:2deg|left:58%;top:12%;width:38%;rotate:-1.5deg|left:12%;top:52%;width:30%;rotate:3deg|left:48%;top:56%;width:34%;rotate:-2.5deg' | split: '|' -%}
+    {%- for block in section.blocks -%}<figure class="d3-img d3-bd md:absolute max-md:mb-6" style="{{ pos[forloop.index0] }}; aspect-ratio: {% cycle '4/5', '1/1', '5/4', '4/5', '4/3' %}" data-d3-par="0.12" {{ block.shopify_attributes }}>{%- assign nn = forloop.index | plus: 4 -%}{% render 'd-img', image: block.settings.image, cls: 'size-full object-cover', width: 900, sizes: '(min-width:768px) 35vw, 90vw', n: nn %}<figcaption class="d3-lab absolute bottom-0 start-0 border-e-2 border-t-2 border-fg bg-bg px-2 py-1">{{ block.settings.caption }}</figcaption></figure>{%- endfor -%}
+    <p class="d3-h d3-hl pointer-events-none absolute start-[8%] top-[40%] z-[3] hidden mix-blend-difference text-white md:block">{{ section.settings.text }}</p></div></div>
+</section>
+{% schema %}
+{
+  "name": "D3 Photo collage",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Overlay words",
+      "default": "Make room"
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "photo",
+      "name": "Photo",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Caption",
+          "default": "Fig. 1"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 5,
+  "presets": [
+    {
+      "name": "D3 Photo collage",
+      "blocks": [
+        {
+          "type": "photo"
+        },
+        {
+          "type": "photo",
+          "settings": {
+            "caption": "Fig. 2"
+          }
+        },
+        {
+          "type": "photo",
+          "settings": {
+            "caption": "Fig. 3"
+          }
+        },
+        {
+          "type": "photo",
+          "settings": {
+            "caption": "Fig. 4"
+          }
+        },
+        {
+          "type": "photo",
+          "settings": {
+            "caption": "Fig. 5"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

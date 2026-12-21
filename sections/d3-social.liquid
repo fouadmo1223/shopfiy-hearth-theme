@@ -1,0 +1,90 @@
+<section class="d3 " id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="container-x"><div class="mb-8 flex items-end justify-between"><h2 class="d3-h d3-hm">{{ section.settings.heading }}</h2><a href="{{ section.settings.link }}" class="d3-link">{{ section.settings.handle }} ↗</a></div><div class="grid grid-cols-2 gap-4 md:grid-cols-4">{%- for block in section.blocks -%}<a href="{{ section.settings.link }}" class="d3-img d3-bd block transition-transform duration-300 hover:z-10 {% cycle 'rotate-[-2deg]', 'rotate-[1.5deg]', 'rotate-[-1deg]', 'rotate-[2.5deg]' %} hover:rotate-0 hover:scale-105" style="aspect-ratio: 1 / 1" {{ block.shopify_attributes }}>{% render 'd-img', image: block.settings.image, cls: 'size-full object-cover', width: 600, sizes: '25vw', n: forloop.index %}</a>{%- endfor -%}</div></div>
+</section>
+{% schema %}
+{
+  "name": "D3 Social tilt",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Spotted"
+    },
+    {
+      "type": "text",
+      "id": "handle",
+      "label": "Handle",
+      "default": "@hearth.loud"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Profile link"
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "D3 Social tilt",
+      "blocks": [
+        {
+          "type": "image"
+        },
+        {
+          "type": "image"
+        },
+        {
+          "type": "image"
+        },
+        {
+          "type": "image"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

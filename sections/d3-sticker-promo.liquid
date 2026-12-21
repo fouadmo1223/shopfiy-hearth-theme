@@ -1,0 +1,80 @@
+<section class="d3 " id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="container-x"><div class="d3-bd relative overflow-hidden bg-accent p-8 md:p-16"><span class="d3-sticker d3-spin absolute end-6 top-6 !bg-bg md:end-16 md:top-10 md:!size-[150px]">{{ section.settings.sticker }}</span><p class="d3-lab mb-4">{{ section.settings.label }}</p><h2 class="d3-h d3-hxl max-w-[10ch]" data-d3-mask>{%- assign lines = section.settings.heading | newline_to_br | split: '<br />' -%}{%- for l in lines -%}<span class="d3-mask"><span class="d3-m">{{ l | strip }}</span></span>{%- endfor -%}</h2><p class="mt-6 max-w-md text-[15px]">{{ section.settings.text }}</p><a href="{{ section.settings.button_link }}" class="d3-btn mt-8" data-magnetic>{{ section.settings.button_label }} →</a></div></div>
+</section>
+{% schema %}
+{
+  "name": "D3 Sticker promo",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "Limited run"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "20% off\nthe loud ones"
+    },
+    {
+      "type": "text",
+      "id": "sticker",
+      "label": "Sticker",
+      "default": "Ends soon"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Select dining pieces, this month only. Code is applied at checkout."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Grab it"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "D3 Sticker promo"
+    }
+  ]
+}
+{% endschema %}

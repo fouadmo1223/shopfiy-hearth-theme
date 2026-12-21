@@ -76,7 +76,34 @@ D2 = [
  ('gallery', S('d2-gallery', [B('image', image=I(k)) for k in ['living1','bed1','dine1','cab','chair']])),
  ('news', S('d2-newsletter')),
 ]
-DESIGNS = {'d1': D1, 'd2': D2}
+D3 = [
+ ('hero', S('d3-hero', image=I('living3'), collection='living-room')),
+ ('tape', S('d3-tape')),
+ ('index', S('d3-index', [B('row', collection=c, image=I(k)) for c,k in [('living-room','living2'),('bedroom','bed2'),('dining','dine1'),('workspace','shelf'),('entryway','side')]])),
+ ('grid', S('d3-grid', collection='best-sellers', limit=8)),
+ ('manifesto', S('d3-manifesto')),
+ ('collage', S('d3-collage', [B('photo', image=I(k), caption=f'Fig. {i+1}') for i,k in enumerate(['living1','chair','dine2','bed3','fire'])])),
+ ('feature', S('d3-feature', [B('small', product='oslo-armchair'), B('small', product='ember-floor-lamp')], product='dune-sofa', image=I('living2'))),
+ ('stats', S('d3-stats', [B('stat'), B('stat', value='10', suffix='yr', label='Guarantee'), B('stat', value='0', suffix='', label='Flat packs'), B('stat', value='4200', suffix='+', label='Rooms furnished')])),
+ ('rail', S('d3-rail', collection='all')),
+ ('halves', S('d3-halves', [B('half', collection='dining', image=I('dine2')), B('half', collection='bedroom', image=I('bed1'))])),
+ ('steps', S('d3-steps', [B('step'), B('step', title='Build', text='We cut, join and finish it by hand.'), B('step', title='Ship', text='Wrapped, delivered and placed.'), B('step', title='Live', text='Use it hard. We guarantee it for ten years.')])),
+ ('spec', S('d3-spec', [B('row'), B('row', key='Joinery', value='Mortise and tenon, no screws'), B('row', key='Lead time', value='4 to 6 weeks')], product='arch-dining-table', image=I('dine1'))),
+ ('overlay', S('d3-overlay', image=I('room'))),
+ ('strips', S('d3-strip', [B('strip', image=I('living1')), B('strip', title='Tables', caption='Fig. B', image=I('dine2')), B('strip', title='Beds', caption='Fig. C', image=I('bed1'))])),
+ ('promo', S('d3-sticker-promo')),
+ ('mosaic', S('d3-mosaic', [B('tile', image=I(k)) for k in ['living1','cab','bed2','side','dine1','shelf']])),
+ ('tabs', S('d3-tabs', [B('tab', collection=c) for c in ['living-room','bedroom','dining']])),
+ ('quote', S('d3-quote', [B('quote'), B('quote', quote='Heavy, honest and built like a tank. Ten out of ten.', name='Hassan', place='Giza')])),
+ ('materials', S('d3-materials', [B('material'), B('material', name='Walnut', text='Dark, warm and fine-grained.', origin='N. America'), B('material', name='Linen', text='Washed until soft.', origin='Belgium'), B('material', name='Steel', text='Powder-coated black.', origin='Egypt')])),
+ ('values', S('d3-values', [B('value'), B('value', title='Loud', text='Shapes that start conversations.'), B('value', title='Forever', text='A ten-year guarantee, in writing.')])),
+ ('faq', S('d3-faq', [B('qa'), B('qa', question='Can I return it?', answer='Within 14 days for stock pieces.'), B('qa', question='What wood is it?', answer='European oak and walnut, sustainably sourced.')])),
+ ('journal', S('d3-journal')),
+ ('social', S('d3-social', [B('image', image=I(k)) for k in ['living1','bed1','dine1','chair']])),
+ ('news', S('d3-newsletter')),
+ ('contact', S('d3-contact')),
+]
+DESIGNS = {'d1': D1, 'd2': D2, 'd3': D3}
 if __name__ == '__main__':
     d = sys.argv[1] if len(sys.argv) > 1 else 'd1'
     # replace handle strings with real handles only where the setting is a resource: Shopify stores the handle

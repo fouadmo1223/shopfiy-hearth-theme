@@ -1,0 +1,95 @@
+<section class="d3 " id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="container-x"><div class="grid gap-4 md:grid-cols-3 md:gap-6">{%- for block in section.blocks -%}<a href="{{ block.settings.link }}" class="group relative block {% cycle '', 'md:mt-16', 'md:mt-6' %}" {{ block.shopify_attributes }}><div class="d3-img d3-bd" style="aspect-ratio: 3 / 4.4">{%- assign nn = forloop.index | plus: 6 -%}{% render 'd-img', image: block.settings.image, cls: 'size-full object-cover grayscale transition duration-500 group-hover:grayscale-0 group-hover:scale-105', width: 900, sizes: '(min-width:768px) 33vw, 95vw', n: nn %}</div><span class="d3-lab d3-vert absolute -end-6 top-0 hidden md:block">{{ block.settings.caption }}</span><h3 class="d3-h mt-3 text-[clamp(24px,3vw,44px)]">{{ block.settings.title }}</h3></a>{%- endfor -%}</div></div>
+</section>
+{% schema %}
+{
+  "name": "D3 Image strips",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "strip",
+      "name": "Strip",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Sofas"
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Side caption",
+          "default": "Fig. A"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 3,
+  "presets": [
+    {
+      "name": "D3 Image strips",
+      "blocks": [
+        {
+          "type": "strip"
+        },
+        {
+          "type": "strip",
+          "settings": {
+            "title": "Tables",
+            "caption": "Fig. B"
+          }
+        },
+        {
+          "type": "strip",
+          "settings": {
+            "title": "Beds",
+            "caption": "Fig. C"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

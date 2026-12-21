@@ -1,0 +1,98 @@
+<section class="d3 " id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="container-x"><h2 class="d3-h d3-hl mb-10">{{ section.settings.heading }}</h2><div class="d3-bt grid md:grid-cols-4">{%- for block in section.blocks -%}<div class="group relative border-fg p-6 transition-colors hover:bg-fg hover:text-bg md:p-8 max-md:d3-bb {% unless forloop.last %}md:border-e-2{% endunless %}" data-d3-rise {{ block.shopify_attributes }}><p class="d3-h text-[clamp(80px,10vw,180px)] text-transparent [-webkit-text-stroke:2px_currentColor] group-hover:text-accent">{{ forloop.index | prepend: '0' }}</p><h3 class="d3-h mt-4 text-2xl">{{ block.settings.title }}</h3><p class="mt-3 text-[14px] leading-[1.7]">{{ block.settings.text }}</p></div>{%- endfor -%}</div><div class="d3-bt"></div></div>
+</section>
+{% schema %}
+{
+  "name": "D3 Process steps",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "How it gets made"
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Pick"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Choose a piece, a wood and a finish."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "D3 Process steps",
+      "blocks": [
+        {
+          "type": "step"
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "Build",
+            "text": "We cut, join and finish it by hand."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "Ship",
+            "text": "Wrapped, delivered and placed."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "Live",
+            "text": "Use it hard. We guarantee it for ten years."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

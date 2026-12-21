@@ -1,0 +1,57 @@
+<section class="d3 " id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="container-x"><p class="d3-lab mb-6">{{ section.settings.label }}</p><p class="d3-h text-[clamp(34px,6.4vw,120px)] leading-[0.95]" data-scrub>{{ section.settings.text }}</p></div>
+</section>
+{% schema %}
+{
+  "name": "D3 Manifesto",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "Manifesto"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Furniture should not whisper. It should hold your weight, your friends and your opinions. Buy fewer things. Make them loud, solid and permanent."
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "D3 Manifesto"
+    }
+  ]
+}
+{% endschema %}

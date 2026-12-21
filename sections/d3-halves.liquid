@@ -1,0 +1,77 @@
+<section class="d3 !py-0" id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="grid md:grid-cols-2">{%- for block in section.blocks -%}{%- assign c = block.settings.collection -%}<a href="{{ c.url }}" class="group relative block overflow-hidden border-fg max-md:border-b-2 {% if forloop.first %}md:border-e-2{% endif %}" style="aspect-ratio: 1 / 1.1" {{ block.shopify_attributes }}>{%- assign nn = forloop.index | plus: 8 -%}{% render 'd-img', image: block.settings.image, collection: c, cls: 'size-full object-cover transition duration-700 group-hover:scale-110', width: 1400, sizes: '50vw', n: nn %}<div class="absolute inset-0 grid place-items-center bg-accent/0 transition-colors duration-500 group-hover:bg-accent/60"><span class="d3-h d3-hl text-bg mix-blend-difference transition-transform duration-500 group-hover:-rotate-3 group-hover:scale-110">{{ block.settings.title | default: c.title }}</span></div></a>{%- endfor -%}</div>
+</section>
+{% schema %}
+{
+  "name": "D3 Split halves",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "half",
+      "name": "Half",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title override"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 2,
+  "presets": [
+    {
+      "name": "D3 Split halves",
+      "blocks": [
+        {
+          "type": "half"
+        },
+        {
+          "type": "half"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,79 @@
+<section class="d3 " id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="container-x"><div class="grid auto-rows-[140px] grid-cols-4 gap-3 md:auto-rows-[200px] md:grid-cols-6 md:gap-4">{%- assign spans = 'col-span-2 row-span-3|col-span-2 row-span-2|col-span-2 row-span-2|col-span-2 row-span-3 md:col-span-1|col-span-2 row-span-2 md:col-span-3|col-span-2 row-span-2 md:col-span-2' | split: '|' -%}{%- for block in section.blocks -%}<div class="d3-img d3-bd {{ spans[forloop.index0] }}" data-d3-wipe {{ block.shopify_attributes }}>{%- assign nn = forloop.index | plus: 12 -%}{% render 'd-img', image: block.settings.image, cls: 'size-full object-cover', width: 900, sizes: '(min-width:768px) 33vw, 50vw', n: nn %}</div>{%- endfor -%}</div></div>
+</section>
+{% schema %}
+{
+  "name": "D3 Mosaic",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Tile",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "D3 Mosaic",
+      "blocks": [
+        {
+          "type": "tile"
+        },
+        {
+          "type": "tile"
+        },
+        {
+          "type": "tile"
+        },
+        {
+          "type": "tile"
+        },
+        {
+          "type": "tile"
+        },
+        {
+          "type": "tile"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,85 @@
+<section class="d3 " id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="container-x" data-d3-quotes><div class="d3-bd bg-accent p-8 md:p-16"><div class="d3-quote grid">{%- for block in section.blocks -%}<figure {{ block.shopify_attributes }}><blockquote class="d3-h text-[clamp(28px,5vw,88px)] leading-[0.98]">“{{ block.settings.quote }}”</blockquote><figcaption class="d3-lab mt-8">— {{ block.settings.name }}, {{ block.settings.place }}</figcaption></figure>{%- endfor -%}</div><div class="mt-10 flex items-center gap-3"><button type="button" class="d3-btn !p-3" data-d3-prev aria-label="{{ 'general.slider.previous' | t }}">←</button><button type="button" class="d3-btn !p-3" data-d3-next aria-label="{{ 'general.slider.next' | t }}">→</button><span class="d3-lab ms-3" data-d3-qnum>01</span></div></div></div>
+</section>
+{% schema %}
+{
+  "name": "D3 Loud quotes",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "quote",
+      "name": "Quote",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Quote",
+          "default": "Finally a sofa that does not apologise for taking up space."
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Mona"
+        },
+        {
+          "type": "text",
+          "id": "place",
+          "label": "Place",
+          "default": "Cairo"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "D3 Loud quotes",
+      "blocks": [
+        {
+          "type": "quote"
+        },
+        {
+          "type": "quote",
+          "settings": {
+            "quote": "Heavy, honest and built like a tank. Ten out of ten.",
+            "name": "Hassan",
+            "place": "Giza"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

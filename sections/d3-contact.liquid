@@ -1,0 +1,62 @@
+<section class="d3 !pb-0" id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="container-x text-center"><p class="d3-lab mb-4">{{ section.settings.label }}</p><a href="{{ section.settings.link }}" class="d3-h block text-[clamp(60px,15vw,280px)] leading-[0.85] transition-colors hover:text-accent hover:[-webkit-text-stroke:0] d3-out" data-d3-rise>{{ section.settings.text }}</a></div>
+</section>
+{% schema %}
+{
+  "name": "D3 Big contact link",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "Questions?"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Big text",
+      "default": "Say hello ↗"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "D3 Big contact link"
+    }
+  ]
+}
+{% endschema %}

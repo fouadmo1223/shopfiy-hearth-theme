@@ -1,0 +1,103 @@
+<section class="d3 !pt-0 !pb-0" id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="container-x relative pt-8 md:pt-12">
+    <div class="d3-lab mb-4 flex justify-between"><span>{{ section.settings.label_a }}</span><span>{{ section.settings.label_b }}</span></div>
+    <h1 class="d3-h d3-hxl relative z-[2] mix-blend-multiply" data-d3-mask>{%- assign lines = section.settings.heading | newline_to_br | split: '<br />' -%}{%- for l in lines -%}<span class="d3-mask"><span class="d3-m {% cycle '', 'ps-[8vw]', 'd3-out' %}">{{ l | strip }}</span></span>{%- endfor -%}</h1>
+    <div class="relative -mt-[6vw] grid items-end gap-6 md:grid-cols-12">
+      <div class="d3-img d3-bd md:col-span-7" style="aspect-ratio: 16 / 10" data-d3-wipe>{% render 'd-img', image: section.settings.image, collection: section.settings.collection, cls: 'size-full object-cover', eager: true, width: 2000, sizes: '(min-width:768px) 60vw, 100vw', n: 1 %}</div>
+      <div class="relative md:col-span-5"><span class="d3-sticker d3-spin absolute -top-24 end-4 hidden md:grid">{{ section.settings.sticker }}</span><p class="max-w-sm text-[15px] leading-[1.6]">{{ section.settings.text }}</p><a href="{{ section.settings.button_link }}" class="d3-btn mt-6" data-magnetic>{{ section.settings.button_label }} →</a></div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "D3 Type hero",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Fallback collection image"
+    },
+    {
+      "type": "text",
+      "id": "label_a",
+      "label": "Top left",
+      "default": "Hearth / Issue 05"
+    },
+    {
+      "type": "text",
+      "id": "label_b",
+      "label": "Top right",
+      "default": "Furniture for loud rooms"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Sit\nDown\nProperly"
+    },
+    {
+      "type": "text",
+      "id": "sticker",
+      "label": "Sticker",
+      "default": "New drop"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Furniture with opinions. Solid wood, honest joints, shapes that start a conversation."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Shop all"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "D3 Type hero"
+    }
+  ]
+}
+{% endschema %}

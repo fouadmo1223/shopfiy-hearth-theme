@@ -1,0 +1,93 @@
+<section class="d3 " id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="container-x"><div class="mb-8 flex items-end justify-between"><h2 class="d3-h d3-hm">{{ section.settings.heading }}</h2><span class="d3-lab">{{ section.blocks.size }} {{ 'general.pieces' | t }}</span></div>
+    <ul class="d3-bt" role="list">
+      {%- for block in section.blocks -%}{%- assign c = block.settings.collection -%}
+        <li class="d3-bb group relative" {{ block.shopify_attributes }}><a href="{{ c.url }}" class="grid grid-cols-[48px_1fr_auto] items-center gap-4 py-4 transition-all duration-300 hover:bg-accent hover:ps-4 md:grid-cols-[80px_1fr_auto]"><span class="d3-lab">{{ forloop.index | prepend: '0' }}</span><span class="d3-h text-[clamp(36px,7vw,120px)]">{{ c.title }}</span><span class="d3-lab hidden md:block">{{ c.products_count }} {{ 'general.pieces' | t }} ↗</span></a>
+          <div class="d3-img d3-bd pointer-events-none absolute end-[14%] top-1/2 z-10 hidden w-[240px] -translate-y-1/2 rotate-3 scale-75 opacity-0 transition-all duration-300 group-hover:scale-100 group-hover:opacity-100 lg:block" style="aspect-ratio: 4 / 5">{%- assign nn = forloop.index | plus: 3 -%}{% render 'd-img', image: block.settings.image, collection: c, cls: 'size-full object-cover', width: 600, sizes: '240px', n: nn %}</div></li>
+      {%- endfor -%}
+    </ul></div>
+</section>
+{% schema %}
+{
+  "name": "D3 Collection index",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Index"
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Collection",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Hover image"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "D3 Collection index",
+      "blocks": [
+        {
+          "type": "row"
+        },
+        {
+          "type": "row"
+        },
+        {
+          "type": "row"
+        },
+        {
+          "type": "row"
+        },
+        {
+          "type": "row"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

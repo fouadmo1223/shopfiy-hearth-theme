@@ -7,6 +7,7 @@
 @import "./hearth.css";
 @import "./d1.css";
 @import "./d2.css";
+@import "./d3.css";
 
 @source "../../layout/**/*.liquid";
 @source "../../sections/**/*.liquid";

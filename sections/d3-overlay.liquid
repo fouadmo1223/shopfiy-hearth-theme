@@ -1,0 +1,62 @@
+<section class="d3 !py-0" id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="relative h-[90svh] min-h-[560px] overflow-hidden border-y-2 border-fg"><div class="absolute inset-0" data-d3-par="0.1">{% render 'd-img', image: section.settings.image, cls: 'size-full object-cover grayscale', width: 2400, sizes: '100vw', n: 13 %}</div><div class="absolute inset-0 grid place-items-center px-4 text-center mix-blend-difference text-white"><h2 class="d3-h text-[clamp(60px,16vw,300px)]" data-d3-mask>{%- assign lines = section.settings.heading | newline_to_br | split: '<br />' -%}{%- for l in lines -%}<span class="d3-mask"><span class="d3-m">{{ l | strip }}</span></span>{%- endfor -%}</h2></div><p class="d3-lab absolute bottom-4 start-4 border-2 border-fg bg-bg px-2 py-1">{{ section.settings.caption }}</p></div>
+</section>
+{% schema %}
+{
+  "name": "D3 Overlay statement",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Built\nto be loud"
+    },
+    {
+      "type": "text",
+      "id": "caption",
+      "label": "Caption",
+      "default": "Fig. 9 — The workshop"
+    },
+    {
+      "type": "header",
+      "content": "Spacing and motion"
+    },
+    {
+      "type": "range",
+      "id": "pad_t",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "pad_b",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "anim",
+      "label": "Enable animations",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "D3 Overlay statement"
+    }
+  ]
+}
+{% endschema %}

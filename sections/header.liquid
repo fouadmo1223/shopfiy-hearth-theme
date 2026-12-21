@@ -40,6 +40,16 @@
     </div>
   </div>
 </header>
+  {%- when 'd3' -%}
+<header class="d3-hd sticky top-0 z-50 border-b-2 border-fg bg-bg" data-sticky-header>
+  <div class="grid h-[64px] grid-cols-[auto_1fr_auto] items-stretch">
+    <a href="{{ routes.root_url }}" class="d3-h flex items-center border-e-2 border-fg px-5 text-[26px] leading-none" aria-label="{{ shop.name | escape }}">{{ settings.logo_text | default: shop.name }}</a>
+    <nav aria-label="{{ 'general.main_menu' | t }}" class="hidden xl:flex"><ul class="flex" role="list">{%- for link in menu.links limit: 5 -%}<li class="border-e-2 border-fg"><a href="{{ link.url }}" class="d3-lab flex h-full items-center px-6 font-bold transition-colors hover:bg-accent {% if link.active %}bg-fg !text-bg{% endif %}">{{ link.title }}</a></li>{%- endfor -%}</ul></nav>
+    <div class="col-start-3 flex items-stretch xl:col-start-3"><button type="button" class="d3-lab flex items-center gap-2 border-s-2 border-fg px-5 font-bold transition-colors hover:bg-accent xl:hidden" data-drawer-open="MenuDrawer" aria-controls="MenuDrawer" aria-expanded="false" aria-label="{{ 'general.menu' | t }}">{{ 'general.menu' | t }} +</button>
+      {%- if section.settings.show_search -%}<a href="{{ routes.search_url }}" class="d3-lab hidden items-center border-s-2 border-fg px-5 font-bold transition-colors hover:bg-accent sm:flex">{{ 'general.search' | t }}</a>{%- endif -%}
+      <a href="{{ routes.cart_url }}" class="d3-lab flex items-center gap-2 border-s-2 border-fg bg-accent px-5 font-bold transition-colors hover:bg-fg hover:text-bg" data-cart-open>{{ 'general.cart' | t }} (<span data-cart-count>{{ cart.item_count }}</span>)</a></div>
+  </div>
+</header>
   {%- else -%}
 <header class="group/hd sticky top-0 z-50 border-b border-transparent bg-bg/85 backdrop-blur-xl transition-colors data-[scrolled]:border-line" data-sticky-header>
   <div class="container-x">
