@@ -1,0 +1,50 @@
+<section class="d1 !p-0" id="s-{{ section.id }}" data-anim="{{ section.settings.anim }}" style="--pt:{{ section.settings.pad_t }}px;--pb:{{ section.settings.pad_b }}px">
+  <div class="relative isolate overflow-hidden bg-surface-2 text-[#fbf8f2]" data-sale>
+    <div class="absolute -inset-y-[10%] inset-x-0 -z-10" data-d1-par="0.08">{% render 'd-img', image: section.settings.image, cls: 'absolute inset-0 size-full object-cover', width: 2400, sizes: '100vw', n: 7 %}</div>
+    <div class="absolute inset-0 -z-10 bg-[#14110e]/60"></div>
+    <div class="d1-sale-ring pointer-events-none absolute inset-5 -z-10 border border-white/25 md:inset-10" aria-hidden="true"></div>
+    <div class="container-x relative mx-auto flex min-h-[620px] max-w-4xl flex-col items-center justify-center gap-0 py-28 text-center md:py-36" data-stagger="0.14">
+      <p class="d1-lab !text-[#e6d3b3]">{{ section.settings.eyebrow }}</p>
+      <h2 class="d1-h mt-6 text-[clamp(52px,9vw,148px)] text-white">{{ section.settings.heading }}</h2>
+      <p class="mx-auto mt-6 max-w-md text-[15px] leading-[1.8] text-white/80">{{ section.settings.text }}</p>
+      <div class="mt-10 flex flex-wrap items-stretch justify-center gap-3 md:gap-4" data-sale-count data-end="{{ section.settings.end_date }}">
+        {%- assign keys = 'days,hours,minutes,seconds' | split: ',' -%}
+        {%- assign labels = section.settings.label_days | append: ',' | append: section.settings.label_hours | append: ',' | append: section.settings.label_minutes | append: ',' | append: section.settings.label_seconds | split: ',' -%}
+        {%- for k in keys -%}
+          <div class="min-w-[76px] border border-white/30 bg-white/5 px-4 py-4 backdrop-blur-sm md:min-w-[96px] md:py-5">
+            <span class="d1-h block h-[1.1em] overflow-hidden text-[34px] md:text-[44px]"><b class="d1-sale-n block font-light" data-unit="{{ k }}">00</b></span>
+            <span class="d1-lab mt-2 block !text-[9px] !text-white/65">{{ labels[forloop.index0] }}</span>
+          </div>
+        {%- endfor -%}
+      </div>
+      <a href="{{ section.settings.button_link | default: routes.all_products_collection_url }}" class="group mt-12 inline-flex items-center gap-4 bg-[#fbf8f2] px-10 py-4 text-[12px] font-medium uppercase tracking-[0.22em] text-[#1c1a17] transition-colors duration-500 hover:bg-accent hover:text-white">
+        {{ section.settings.button_label }}{% render 'icon', name: 'arrow-right', class: 'size-4 transition-transform duration-500 group-hover:translate-x-1.5 rtl:rotate-180' %}
+      </a>
+    </div>
+    <script>(function(){var s=document.getElementById('s-{{ section.id }}');var b=s&&s.querySelector('[data-sale-count]');var e=b&&Date.parse(b.dataset.end);if(!e)return;var last={};function t(){var d=Math.max(0,e-Date.now());var v={days:Math.floor(d/864e5),hours:Math.floor(d%864e5/36e5),minutes:Math.floor(d%36e5/6e4),seconds:Math.floor(d%6e4/1e3)};for(var k in v){var n=b.querySelector('[data-unit="'+k+'"]');var x=String(v[k]).padStart(2,'0');if(n&&last[k]!==x){n.textContent=x;if(last[k]!==undefined){n.classList.remove('tick');void n.offsetWidth;n.classList.add('tick');}last[k]=x;}}}t();setInterval(t,1000);})();</script>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "D1 Sale countdown",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Members only" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "The Winter Sale" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Up to 20% on selected pieces, until the last day of the month." },
+    { "type": "text", "id": "end_date", "label": "End date (YYYY-MM-DD)", "default": "2027-01-31" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop the sale" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "header", "content": "Countdown labels" },
+    { "type": "text", "id": "label_days", "label": "Days", "default": "Days" },
+    { "type": "text", "id": "label_hours", "label": "Hours", "default": "Hours" },
+    { "type": "text", "id": "label_minutes", "label": "Minutes", "default": "Minutes" },
+    { "type": "text", "id": "label_seconds", "label": "Seconds", "default": "Seconds" },
+    { "type": "header", "content": "Spacing and motion" },
+    { "type": "range", "id": "pad_t", "label": "Top spacing", "min": 0, "max": 200, "step": 8, "unit": "px", "default": 96 },
+    { "type": "range", "id": "pad_b", "label": "Bottom spacing", "min": 0, "max": 200, "step": 8, "unit": "px", "default": 96 },
+    { "type": "checkbox", "id": "anim", "label": "Enable animations", "default": true }
+  ],
+  "presets": [ { "name": "D1 Sale countdown" } ]
+}
+{% endschema %}

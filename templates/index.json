@@ -1,99 +1,137 @@
 {
   "sections": {
-    "d201": {
-      "type": "d2-hero",
+    "d101": {
+      "type": "d1-hero",
       "settings": {
         "image": "shopify://shop_images/photo-1705326701287-346fc37a2c86.jpg",
         "collection": "living-room"
       }
     },
-    "d202": {
-      "type": "d2-statement",
+    "d102": {
+      "type": "d1-split-hero",
+      "settings": {
+        "image_a": "shopify://shop_images/photo-1550581190-9c1c48d21d6c.jpg",
+        "image_b": "shopify://shop_images/photo-1759722667550-81316a23d723.jpg",
+        "product": "oslo-armchair",
+        "collection": "living-room"
+      }
+    },
+    "d103": {
+      "type": "d1-showcase",
+      "settings": {
+        "product": "dune-sofa"
+      }
+    },
+    "d104": {
+      "type": "d1-marquee",
       "settings": {}
     },
-    "d203": {
-      "type": "d2-arches",
+    "d105": {
+      "type": "d1-asym-grid",
+      "settings": {
+        "collection": "best-sellers",
+        "limit": 6
+      }
+    },
+    "d106": {
+      "type": "d1-collection-gallery",
+      "settings": {
+        "collection": "living-room"
+      }
+    },
+    "d107": {
+      "type": "d1-rooms",
       "settings": {},
       "blocks": {
         "b0": {
-          "type": "arch",
+          "type": "room",
           "settings": {
-            "collection": "living-room",
-            "image": "shopify://shop_images/photo-1550581190-9c1c48d21d6c.jpg"
+            "collection": "living-room"
           }
         },
         "b1": {
-          "type": "arch",
+          "type": "room",
           "settings": {
-            "collection": "dining",
-            "image": "shopify://shop_images/photo-1785528266148-c5fe8a2470a4.jpg"
+            "collection": "bedroom"
           }
         },
         "b2": {
-          "type": "arch",
+          "type": "room",
           "settings": {
-            "collection": "bedroom",
-            "image": "shopify://shop_images/photo-1750420556288-d0e32a6f517b.jpg"
+            "collection": "dining"
+          }
+        },
+        "b3": {
+          "type": "room",
+          "settings": {
+            "collection": "workspace"
+          }
+        },
+        "b4": {
+          "type": "room",
+          "settings": {
+            "collection": "entryway"
           }
         }
       },
       "block_order": [
         "b0",
         "b1",
-        "b2"
+        "b2",
+        "b3",
+        "b4"
       ]
     },
-    "d204": {
-      "type": "d2-doors",
-      "settings": {
-        "image_a": "shopify://shop_images/photo-1759722667550-81316a23d723.jpg",
-        "image_b": "shopify://shop_images/photo-1666713838610-bbfe08cc930f.jpg"
-      }
-    },
-    "d205": {
-      "type": "d2-carousel",
+    "d108": {
+      "type": "d1-categories",
       "settings": {},
       "blocks": {
         "b0": {
-          "type": "slide",
+          "type": "category",
           "settings": {
             "collection": "living-room",
+            "title": "Seating",
             "image": "shopify://shop_images/photo-1646987916641-1f3c8992daa2.jpg"
           }
         },
         "b1": {
-          "type": "slide",
-          "settings": {
-            "collection": "bedroom",
-            "image": "shopify://shop_images/photo-1644057501622-dfa7dd26dbfb.jpg"
-          }
-        },
-        "b2": {
-          "type": "slide",
+          "type": "category",
           "settings": {
             "collection": "dining",
+            "title": "Tables",
             "image": "shopify://shop_images/photo-1765021098997-9dad0afba661.jpg"
           }
         },
+        "b2": {
+          "type": "category",
+          "settings": {
+            "collection": "bedroom",
+            "title": "Beds",
+            "image": "shopify://shop_images/photo-1698517486200-e89403ea2738.jpg"
+          }
+        },
         "b3": {
-          "type": "slide",
+          "type": "category",
           "settings": {
             "collection": "workspace",
+            "title": "Storage",
             "image": "shopify://shop_images/photo-1778088442532-2a3ed3767931.jpg"
           }
         },
         "b4": {
-          "type": "slide",
+          "type": "category",
           "settings": {
             "collection": "entryway",
-            "image": "shopify://shop_images/photo-1628152371231-936cf45eb8f3.jpg"
+            "title": "Benches",
+            "image": "shopify://shop_images/photo-1641159930908-e9eb9ccdc002.jpg"
           }
         },
         "b5": {
-          "type": "slide",
+          "type": "category",
           "settings": {
             "collection": "best-sellers",
-            "image": "shopify://shop_images/photo-1713810958247-01dbd76b4a61.jpg"
+            "title": "Lighting",
+            "image": "shopify://shop_images/photo-1666713838610-bbfe08cc930f.jpg"
           }
         }
       },
@@ -106,117 +144,64 @@
         "b5"
       ]
     },
-    "d206": {
-      "type": "d2-spotlight",
-      "settings": {
-        "product": "arch-dining-table"
-      },
-      "blocks": {
-        "b0": {
-          "type": "spec",
-          "settings": {}
-        },
-        "b1": {
-          "type": "spec",
-          "settings": {
-            "text": "Hand-rubbed oil finish"
-          }
-        },
-        "b2": {
-          "type": "spec",
-          "settings": {
-            "text": "Ten-year guarantee"
-          }
-        }
-      },
-      "block_order": [
-        "b0",
-        "b1",
-        "b2"
-      ]
-    },
-    "d207": {
-      "type": "d2-tabs",
+    "d109": {
+      "type": "d1-gallery-x",
       "settings": {},
       "blocks": {
         "b0": {
-          "type": "tab",
-          "settings": {
-            "collection": "living-room",
-            "image": "shopify://shop_images/photo-1705326701287-346fc37a2c86.jpg"
-          }
-        },
-        "b1": {
-          "type": "tab",
-          "settings": {
-            "collection": "bedroom",
-            "image": "shopify://shop_images/photo-1750420556288-d0e32a6f517b.jpg"
-          }
-        },
-        "b2": {
-          "type": "tab",
-          "settings": {
-            "collection": "dining",
-            "image": "shopify://shop_images/photo-1785528266148-c5fe8a2470a4.jpg"
-          }
-        }
-      },
-      "block_order": [
-        "b0",
-        "b1",
-        "b2"
-      ]
-    },
-    "d208": {
-      "type": "d2-bestsellers",
-      "settings": {
-        "collection": "best-sellers",
-        "limit": 4
-      }
-    },
-    "d209": {
-      "type": "d2-zoom",
-      "settings": {
-        "image": "shopify://shop_images/photo-1666713838610-bbfe08cc930f.jpg"
-      }
-    },
-    "d210": {
-      "type": "d2-reel",
-      "settings": {},
-      "blocks": {
-        "b0": {
-          "type": "frame",
+          "type": "image",
           "settings": {
             "image": "shopify://shop_images/photo-1550581190-9c1c48d21d6c.jpg",
-            "caption": "The sitting room"
+            "caption": "Living room, Zamalek"
           }
         },
         "b1": {
-          "type": "frame",
+          "type": "image",
           "settings": {
-            "image": "shopify://shop_images/photo-1765021098997-9dad0afba661.jpg",
-            "caption": "The long table"
+            "image": "shopify://shop_images/photo-1713810958247-01dbd76b4a61.jpg",
+            "caption": "Reading wall, Maadi"
           }
         },
         "b2": {
-          "type": "frame",
+          "type": "image",
           "settings": {
             "image": "shopify://shop_images/photo-1698517486200-e89403ea2738.jpg",
-            "caption": "The quiet bedroom"
+            "caption": "Bedroom, Sheikh Zayed"
           }
         },
         "b3": {
-          "type": "frame",
+          "type": "image",
           "settings": {
-            "image": "shopify://shop_images/photo-1713810958247-01dbd76b4a61.jpg",
-            "caption": "The reading wall"
+            "image": "shopify://shop_images/photo-1628152371231-936cf45eb8f3.jpg",
+            "caption": "Hallway, Heliopolis"
           }
         },
         "b4": {
-          "type": "frame",
+          "type": "image",
           "settings": {
             "image": "shopify://shop_images/photo-1759722667550-81316a23d723.jpg",
-            "caption": "The corner chair"
+            "caption": "Corner, New Cairo"
+          }
+        },
+        "b5": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/photo-1666713838610-bbfe08cc930f.jpg",
+            "caption": "Lounge, Garden City"
+          }
+        },
+        "b6": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/photo-1778088442532-2a3ed3767931.jpg",
+            "caption": "Study, Dokki"
+          }
+        },
+        "b7": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/photo-1644057501622-dfa7dd26dbfb.jpg",
+            "caption": "Guest room, Mohandessin"
           }
         }
       },
@@ -225,35 +210,32 @@
         "b1",
         "b2",
         "b3",
-        "b4"
+        "b4",
+        "b5",
+        "b6",
+        "b7"
       ]
     },
-    "d211": {
-      "type": "d2-timeline",
+    "d110": {
+      "type": "d1-stack",
       "settings": {},
       "blocks": {
         "b0": {
-          "type": "moment",
+          "type": "card",
           "settings": {
-            "image": "shopify://shop_images/photo-1736506159776-22ca388780fa.jpg"
+            "product": "dune-sofa"
           }
         },
         "b1": {
-          "type": "moment",
+          "type": "card",
           "settings": {
-            "year": "2016",
-            "title": "A showroom in Cairo",
-            "text": "Our first space where you can sit, touch and take samples home.",
-            "image": "shopify://shop_images/photo-1641159930908-e9eb9ccdc002.jpg"
+            "product": "arch-dining-table"
           }
         },
         "b2": {
-          "type": "moment",
+          "type": "card",
           "settings": {
-            "year": "Today",
-            "title": "Made to order",
-            "text": "Each piece is built for one home, finished by hand and delivered with care.",
-            "image": "shopify://shop_images/photo-1628152371231-936cf45eb8f3.jpg"
+            "product": "haven-bed-frame"
           }
         }
       },
@@ -263,82 +245,46 @@
         "b2"
       ]
     },
-    "d212": {
-      "type": "d2-duo",
-      "settings": {},
-      "blocks": {
-        "b0": {
-          "type": "item",
-          "settings": {
-            "product": "dune-sofa",
-            "label": "Living"
-          }
-        },
-        "b1": {
-          "type": "item",
-          "settings": {
-            "product": "arch-dining-table",
-            "label": "Dining"
-          }
-        }
-      },
-      "block_order": [
-        "b0",
-        "b1"
-      ]
+    "d111": {
+      "type": "d1-fullbleed",
+      "settings": {
+        "image": "shopify://shop_images/photo-1785528266148-c5fe8a2470a4.jpg"
+      }
     },
-    "d213": {
-      "type": "d2-quote",
+    "d112": {
+      "type": "d1-materials",
       "settings": {},
       "blocks": {
         "b0": {
-          "type": "quote",
-          "settings": {}
-        },
-        "b1": {
-          "type": "quote",
+          "type": "material",
           "settings": {
-            "quote": "The oak table has a presence that photographs cannot capture.",
-            "name": "Karim S.",
-            "place": "Zamalek"
+            "image": "shopify://shop_images/photo-1736506159776-22ca388780fa.jpg",
+            "name": "Solid oak",
+            "text": "Oiled, never lacquered, so scratches become patina."
           }
-        }
-      },
-      "block_order": [
-        "b0",
-        "b1"
-      ]
-    },
-    "d214": {
-      "type": "d2-pillars",
-      "settings": {},
-      "blocks": {
-        "b0": {
-          "type": "pillar",
-          "settings": {}
         },
         "b1": {
-          "type": "pillar",
+          "type": "material",
           "settings": {
-            "icon": "shield",
-            "title": "Ten-year guarantee",
-            "text": "Frames and joinery covered for a decade."
+            "image": "shopify://shop_images/photo-1528458909336-e7a0adfed0a5.jpg",
+            "name": "Washed linen",
+            "text": "Soft from the first day and easy to launder."
           }
         },
         "b2": {
-          "type": "pillar",
+          "type": "material",
           "settings": {
-            "icon": "leaf",
-            "title": "Honest materials",
-            "text": "Solid wood, natural fibres and low-impact oils."
+            "image": "shopify://shop_images/photo-1572853566597-b83cde546912.jpg",
+            "name": "Ceramic",
+            "text": "Hand-glazed in small batches."
           }
         },
         "b3": {
-          "type": "pillar",
+          "type": "material",
           "settings": {
-            "icon": "chat",
-            "title": "Private concierge",
-            "text": "Advice from a designer, by appointment or chat."
+            "image": "shopify://shop_images/photo-1591899916532-fc91c9d7fc01.jpg",
+            "name": "Plaster and stone",
+            "text": "Matte, cool and quietly architectural."
           }
         }
       },
@@ -349,30 +295,29 @@
         "b3"
       ]
     },
-    "d215": {
-      "type": "d2-swatches",
+    "d113": {
+      "type": "d1-philosophy",
       "settings": {},
       "blocks": {
         "b0": {
-          "type": "finish",
+          "type": "principle",
           "settings": {
-            "image": "shopify://shop_images/photo-1736506159776-22ca388780fa.jpg"
+            "title": "Fewer, better",
+            "text": "Every piece earns its place. Nothing is added for decoration."
           }
         },
         "b1": {
-          "type": "finish",
+          "type": "principle",
           "settings": {
-            "name": "Natural walnut",
-            "color": "#6b4a32",
-            "image": "shopify://shop_images/photo-1528458909336-e7a0adfed0a5.jpg"
+            "title": "Made by hand",
+            "text": "Joinery you can see and feel, finished one piece at a time."
           }
         },
         "b2": {
-          "type": "finish",
+          "type": "principle",
           "settings": {
-            "name": "Ivory linen",
-            "color": "#d8cdb8",
-            "image": "shopify://shop_images/photo-1612196808214-b8e1d6145a8c.jpg"
+            "title": "Built to stay",
+            "text": "Repairable, refinishable and covered for ten years."
           }
         }
       },
@@ -382,95 +327,117 @@
         "b2"
       ]
     },
-    "d216": {
-      "type": "d2-arrivals",
-      "settings": {
-        "collection": "all"
-      }
-    },
-    "d217": {
-      "type": "d2-atelier",
-      "settings": {
-        "image_a": "shopify://shop_images/photo-1785528266148-c5fe8a2470a4.jpg",
-        "image_b": "shopify://shop_images/photo-1736506159776-22ca388780fa.jpg"
-      }
-    },
-    "d218": {
-      "type": "d2-numbers",
+    "d114": {
+      "type": "d1-craft",
       "settings": {},
       "blocks": {
         "b0": {
-          "type": "stat",
-          "settings": {}
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/photo-1736506159776-22ca388780fa.jpg",
+            "title": "Select the timber",
+            "text": "We pick each board by hand for grain, colour and weight."
+          }
         },
         "b1": {
-          "type": "stat",
+          "type": "step",
           "settings": {
-            "value": "4200",
-            "suffix": "",
-            "label": "Homes furnished"
+            "image": "shopify://shop_images/photo-1628152371231-936cf45eb8f3.jpg",
+            "title": "Cut the joints",
+            "text": "Mortise and tenon, glued and pegged. No screws in the frame."
           }
         },
         "b2": {
-          "type": "stat",
+          "type": "step",
           "settings": {
-            "value": "12",
-            "suffix": "",
-            "label": "Master makers"
-          }
-        },
-        "b3": {
-          "type": "stat",
-          "settings": {
-            "value": "10",
-            "suffix": "-year",
-            "label": "Guarantee"
+            "image": "shopify://shop_images/photo-1713810958247-01dbd76b4a61.jpg",
+            "title": "Finish by hand",
+            "text": "Three coats of hard-wax oil, rubbed in and buffed."
           }
         }
       },
       "block_order": [
         "b0",
         "b1",
-        "b2",
-        "b3"
+        "b2"
       ]
     },
-    "d219": {
-      "type": "d2-press",
-      "settings": {}
-    },
-    "d220": {
-      "type": "d2-private",
+    "d115": {
+      "type": "d1-bestsellers",
       "settings": {
-        "image": "shopify://shop_images/photo-1750420556288-d0e32a6f517b.jpg"
+        "collection": "best-sellers",
+        "limit": 8
       }
     },
-    "d221": {
-      "type": "d2-sale",
+    "d116": {
+      "type": "d1-new-arrivals",
+      "settings": {
+        "collection": "all",
+        "limit": 8
+      }
+    },
+    "d117": {
+      "type": "d1-lookbook",
+      "settings": {
+        "image_1": "shopify://shop_images/photo-1750420556288-d0e32a6f517b.jpg",
+        "image_2": "shopify://shop_images/photo-1759722667550-81316a23d723.jpg",
+        "image_3": "shopify://shop_images/photo-1765021098997-9dad0afba661.jpg",
+        "image_4": "shopify://shop_images/photo-1644057501622-dfa7dd26dbfb.jpg"
+      }
+    },
+    "d118": {
+      "type": "d1-type-image",
+      "settings": {
+        "image": "shopify://shop_images/photo-1705326701287-346fc37a2c86.jpg"
+      }
+    },
+    "d119": {
+      "type": "d1-spotlight",
+      "settings": {
+        "product": "round-coffee-table"
+      },
+      "blocks": {
+        "b0": {
+          "type": "note",
+          "settings": {
+            "text": "Solid oak",
+            "x": 8,
+            "y": 14
+          }
+        }
+      },
+      "block_order": [
+        "b0"
+      ]
+    },
+    "d120": {
+      "type": "d1-hotspots",
       "settings": {
         "image": "shopify://shop_images/photo-1646987916641-1f3c8992daa2.jpg"
-      }
-    },
-    "d222": {
-      "type": "d2-faq",
-      "settings": {},
+      },
       "blocks": {
         "b0": {
-          "type": "qa",
-          "settings": {}
+          "type": "pin",
+          "settings": {
+            "product": "dune-sofa",
+            "x": 34,
+            "y": 62
+          }
         },
         "b1": {
-          "type": "qa",
+          "type": "pin",
           "settings": {
-            "question": "Can I see fabrics before I order?",
-            "answer": "Yes. We send up to six free samples to your door."
+            "product": "round-coffee-table",
+            "x": 55,
+            "y": 76
           }
         },
         "b2": {
-          "type": "qa",
+          "type": "pin",
           "settings": {
-            "question": "What is your return policy?",
-            "answer": "Stock pieces can be returned within 14 days. Made-to-order pieces are covered by our guarantee."
+            "product": "ember-floor-lamp",
+            "x": 82,
+            "y": 45
           }
         }
       },
@@ -480,12 +447,43 @@
         "b2"
       ]
     },
-    "d223": {
-      "type": "d2-journal",
+    "d121": {
+      "type": "d1-testimonials",
+      "settings": {},
+      "blocks": {
+        "b0": {
+          "type": "quote",
+          "settings": {}
+        },
+        "b1": {
+          "type": "quote",
+          "settings": {
+            "quote": "Quiet, solid and beautifully made. Our dining table is the centre of the house now.",
+            "name": "Omar K.",
+            "place": "New Cairo"
+          }
+        },
+        "b2": {
+          "type": "quote",
+          "settings": {
+            "quote": "They delivered, placed and took the packaging away. Nothing else compares.",
+            "name": "Layla M.",
+            "place": "Maadi"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2"
+      ]
+    },
+    "d122": {
+      "type": "d1-journal",
       "settings": {}
     },
-    "d224": {
-      "type": "d2-gallery",
+    "d123": {
+      "type": "d1-instagram",
       "settings": {},
       "blocks": {
         "b0": {
@@ -517,6 +515,12 @@
           "settings": {
             "image": "shopify://shop_images/photo-1759722667550-81316a23d723.jpg"
           }
+        },
+        "b5": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/photo-1778088442532-2a3ed3767931.jpg"
+          }
         }
       },
       "block_order": [
@@ -524,39 +528,46 @@
         "b1",
         "b2",
         "b3",
-        "b4"
+        "b4",
+        "b5"
       ]
     },
-    "d225": {
-      "type": "d2-newsletter",
+    "d124": {
+      "type": "d1-sale",
+      "settings": {
+        "image": "shopify://shop_images/photo-1646987916641-1f3c8992daa2.jpg"
+      }
+    },
+    "d125": {
+      "type": "d1-newsletter",
       "settings": {}
     }
   },
   "order": [
-    "d201",
-    "d202",
-    "d203",
-    "d204",
-    "d205",
-    "d206",
-    "d207",
-    "d208",
-    "d209",
-    "d210",
-    "d211",
-    "d212",
-    "d213",
-    "d214",
-    "d215",
-    "d216",
-    "d217",
-    "d218",
-    "d219",
-    "d220",
-    "d221",
-    "d222",
-    "d223",
-    "d224",
-    "d225"
+    "d101",
+    "d102",
+    "d103",
+    "d104",
+    "d105",
+    "d106",
+    "d107",
+    "d108",
+    "d109",
+    "d110",
+    "d111",
+    "d112",
+    "d113",
+    "d114",
+    "d115",
+    "d116",
+    "d117",
+    "d118",
+    "d119",
+    "d120",
+    "d121",
+    "d122",
+    "d123",
+    "d124",
+    "d125"
   ]
 }

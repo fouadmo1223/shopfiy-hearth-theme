@@ -46,7 +46,7 @@ D1 = [
  ('quote', S('d1-testimonials', [B('quote'), B('quote', quote='Quiet, solid and beautifully made. Our dining table is the centre of the house now.', name='Omar K.', place='New Cairo'), B('quote', quote='They delivered, placed and took the packaging away. Nothing else compares.', name='Layla M.', place='Maadi')])),
  ('journal', S('d1-journal')),
  ('ig', S('d1-instagram', [B('image', image=I(k)) for k in ['living1','bed1','dine1','cab','chair','shelf']])),
- ('promo', S('d1-promo', image=I('dine1'))),
+ ('sale', S('d1-sale', image=I('living3'))),
  ('news', S('d1-newsletter')),
 ]
 D2 = [
