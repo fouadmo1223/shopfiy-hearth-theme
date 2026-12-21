@@ -22,13 +22,15 @@
     endif
   endif
   assign w = width | default: 1600
+  assign sz = sizes | default: '100vw'
+  assign alt_text = alt | default: img.alt
   assign load = 'lazy'
   if eager
     assign load = 'eager'
   endif
 -%}
 {%- if img != blank -%}
-  {{ img | image_url: width: w | image_tag: widths: '400, 800, 1200, 1600, 2000', sizes: sizes | default: '100vw', class: cls, loading: load, alt: alt | default: img.alt }}
+  {{ img | image_url: width: w | image_tag: widths: '400, 800, 1200, 1600, 2000', sizes: sz, class: cls, loading: load, alt: alt_text }}
 {%- else -%}
   <div class="d-ph {{ cls }}" role="img" aria-label="{{ alt }}" style="--n: {{ n | default: 1 }}">
     {{- 'image' | placeholder_svg_tag: 'd-ph__svg' -}}
